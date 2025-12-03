@@ -1,0 +1,10 @@
+package com.mukesh.internSetuBe.enums;
+
+public enum Role {
+    STUDENT,
+    TEACHER,
+    TPO,
+    SUPER_ADMIN,
+    COLLEGE_ADMIN,
+    EMPLOYER
+}
