@@ -1,4 +1,4 @@
-package com.mukesh.internSetuBe.dto;
+package com.mukesh.internSetuBe.dto.request;
 
 
 import jakarta.validation.constraints.*;

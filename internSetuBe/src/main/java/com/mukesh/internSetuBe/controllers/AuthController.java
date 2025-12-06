@@ -1,8 +1,10 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.StudentRegisterReqDto;
-import com.mukesh.internSetuBe.security.AuthService;
+import com.mukesh.internSetuBe.dto.request.LoginReqDto;
+import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
+import com.mukesh.internSetuBe.dto.response.LoginResDto;
+import com.mukesh.internSetuBe.services.AuthService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -33,7 +35,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity
+    public ResponseEntity<LoginResDto> login(@Valid @RequestBody LoginReqDto loginReqDto) {
+        return ResponseEntity.ok(authService.login(loginReqDto));
+    }
 
 
 }

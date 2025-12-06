@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mukesh.internSetuBe.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -33,6 +34,7 @@ public class User implements UserDetails {
     @Column(unique = true, nullable = false)
     private String email;
 
+    @JsonIgnore
     private String password;
 
     @Enumerated(EnumType.STRING)
@@ -41,6 +43,7 @@ public class User implements UserDetails {
 
     private Boolean isActive;
 
+    @JsonIgnore
     private String activationToken;
 
     @CreationTimestamp

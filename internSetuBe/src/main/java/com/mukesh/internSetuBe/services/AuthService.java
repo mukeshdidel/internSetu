@@ -1,7 +1,9 @@
-package com.mukesh.internSetuBe.security;
+package com.mukesh.internSetuBe.services;
 
 
-import com.mukesh.internSetuBe.dto.StudentRegisterReqDto;
+import com.mukesh.internSetuBe.dto.request.LoginReqDto;
+import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
+import com.mukesh.internSetuBe.dto.response.LoginResDto;
 import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.models.College;
 import com.mukesh.internSetuBe.models.Student;
@@ -9,14 +11,13 @@ import com.mukesh.internSetuBe.models.User;
 import com.mukesh.internSetuBe.repository.CollegeRepo;
 import com.mukesh.internSetuBe.repository.StudentRepo;
 import com.mukesh.internSetuBe.repository.UserRepo;
-import com.mukesh.internSetuBe.services.EmailService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +33,8 @@ public class AuthService {
     private final CollegeRepo collegeRepo;
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
+    private final UserService userService;
+    private final AuthenticationManager authenticationManager;
 
 
 
@@ -78,6 +81,12 @@ public class AuthService {
             userRepo.save(profile);
             return true;
         }).orElse(false);
+    }
+
+    public LoginResDto login(LoginReqDto loginReqDto) {
+//        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginReqDto.getEmail(), loginReqDto.getPassword()));
+
+        System.out.println(userService.isActivated(loginReqDto.getEmail()));
     }
 
 
