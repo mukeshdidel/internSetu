@@ -3,7 +3,6 @@ package com.mukesh.internSetuBe.repository;
 import com.mukesh.internSetuBe.models.User;
 import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import jakarta.transaction.Transactional;
-import org.hibernate.sql.Update;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,7 +12,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 public interface UserRepo extends JpaRepository<User, Long> {
-    Optional<User> findByEmail(String email);
+    <T> Optional<T> findByEmail(String email, Class<T> type);
 
     Optional<User> findByActivationToken(String activationToken);
 

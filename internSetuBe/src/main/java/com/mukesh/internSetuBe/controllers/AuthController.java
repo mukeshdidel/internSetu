@@ -1,10 +1,8 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.request.ForgotPassEmailReqDto;
-import com.mukesh.internSetuBe.dto.request.LoginReqDto;
-import com.mukesh.internSetuBe.dto.request.ResetPasswordReqDto;
-import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
+import com.mukesh.internSetuBe.dto.request.*;
+import com.mukesh.internSetuBe.dto.response.EmployerRegisterResDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
 import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
 import com.mukesh.internSetuBe.services.AuthService;
@@ -57,5 +55,11 @@ public class AuthController {
         authService.resetPass(resetPasswordReqDto);
         return ResponseEntity.ok("password is changed");
     }
+
+    @PostMapping("/register/employer")
+    public ResponseEntity<EmployerRegisterResDto> registerEmployer(@Valid @RequestBody EmployerRegisterReqDto employerRegisterReqDto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerEmployer(employerRegisterReqDto));
+    }
+
 
 }
