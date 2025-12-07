@@ -1,10 +1,15 @@
 package com.mukesh.internSetuBe.repository;
 
 import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.projection.UserOnlyProjection;
+import jakarta.transaction.Transactional;
+import org.hibernate.sql.Update;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 public interface UserRepo extends JpaRepository<User, Long> {
@@ -15,4 +20,22 @@ public interface UserRepo extends JpaRepository<User, Long> {
     @Query("SELECT u.isActive FROM User u WHERE u.email = :email")
     Boolean findIsActiveByEmail(@Param("email") String email);
 
+    boolean existsByEmail(String email);
+
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE User u SET u.resetPassToken = :resetPassToken, u.resetPassTokenExpiry = :resetPassTokenExpiry WHERE u.email = :email")
+    void updatePassTokenByEmail(
+            @Param("resetPassToken") String resetPassToken,
+            @Param("resetPassTokenExpiry") LocalDateTime expiry,
+            @Param("email") String email
+    );
+
+    Optional<UserOnlyProjection> findByResetPassToken(String resetPassToken);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE User u SET u.password = :password WHERE u.email = :email")
+    void updatePasswordByEmail(@Param("password") String password, @Param("email") String email);
 }

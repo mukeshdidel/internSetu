@@ -1,15 +1,20 @@
 package com.mukesh.internSetuBe.controllers;
 
 
+import com.mukesh.internSetuBe.dto.request.ForgotPassEmailReqDto;
 import com.mukesh.internSetuBe.dto.request.LoginReqDto;
+import com.mukesh.internSetuBe.dto.request.ResetPasswordReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
+import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
 import com.mukesh.internSetuBe.services.AuthService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.io.NotActiveException;
 
 @RestController
 @AllArgsConstructor
@@ -19,8 +24,8 @@ public class AuthController {
     private AuthService authService;
 
     @PostMapping("/register/student")
-    public void registerStudent(@Valid @RequestBody StudentRegisterReqDto studentRegisterReqDto){
-        authService.registerStudent(studentRegisterReqDto);
+    public ResponseEntity<StudentRegisterResDto> registerStudent(@Valid @RequestBody StudentRegisterReqDto studentRegisterReqDto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerStudent(studentRegisterReqDto));
     }
 
     @GetMapping("/activate")
@@ -39,5 +44,18 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(loginReqDto));
     }
 
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<String> forgotPassword(@Valid @RequestBody ForgotPassEmailReqDto forgotPassEmailReqDto) {
+        authService.sendResetPassLink(forgotPassEmailReqDto.getEmail());
+        return ResponseEntity.ok("link sent");
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<String> resetPassword(@Valid @RequestBody ResetPasswordReqDto resetPasswordReqDto){
+
+        authService.resetPass(resetPasswordReqDto);
+        return ResponseEntity.ok("password is changed");
+    }
 
 }

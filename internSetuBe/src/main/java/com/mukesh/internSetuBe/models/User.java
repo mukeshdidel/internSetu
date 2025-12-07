@@ -49,6 +49,10 @@ public class User implements UserDetails {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
+    private String resetPassToken;
+
+    private LocalDateTime resetPassTokenExpiry;
+
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 

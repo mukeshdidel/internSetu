@@ -2,26 +2,38 @@ package com.mukesh.internSetuBe.services;
 
 
 import com.mukesh.internSetuBe.dto.request.LoginReqDto;
+import com.mukesh.internSetuBe.dto.request.ResetPasswordReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
+import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
 import com.mukesh.internSetuBe.enums.Role;
+import com.mukesh.internSetuBe.exceptions.custom.AccountNotActiveException;
 import com.mukesh.internSetuBe.models.College;
 import com.mukesh.internSetuBe.models.Student;
 import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import com.mukesh.internSetuBe.repository.CollegeRepo;
 import com.mukesh.internSetuBe.repository.StudentRepo;
 import com.mukesh.internSetuBe.repository.UserRepo;
+import com.mukesh.internSetuBe.utils.JwtUtils;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.io.NotActiveException;
+import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.Random;
 import java.util.UUID;
 
 @Service
@@ -35,10 +47,11 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
     private final AuthenticationManager authenticationManager;
+    private final JwtUtils jwtUtils;
 
 
 
-    public void registerStudent(StudentRegisterReqDto studentRegisterReqDto) {
+    public StudentRegisterResDto registerStudent(StudentRegisterReqDto studentRegisterReqDto) {
         Optional<User> existingUser = userRepo.findByEmail(studentRegisterReqDto.getEmail());
 
         if(existingUser.isPresent()){
@@ -72,7 +85,13 @@ public class AuthService {
 
         emailService.sendMail(user.getEmail(), subject, body);
 
-        System.out.println("student created");
+        return StudentRegisterResDto.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .isActive(user.getIsActive())
+                .createdAt(user.getCreatedAt())
+                .role(user.getRole())
+                .build();
     }
 
     public boolean activateAccount(String token) {
@@ -84,10 +103,44 @@ public class AuthService {
     }
 
     public LoginResDto login(LoginReqDto loginReqDto) {
-//        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginReqDto.getEmail(), loginReqDto.getPassword()));
 
-        System.out.println(userService.isActivated(loginReqDto.getEmail()));
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginReqDto.getEmail(), loginReqDto.getPassword()));
+
+        if(!userRepo.findIsActiveByEmail(loginReqDto.getEmail())){
+            throw new AccountNotActiveException();
+        }
+
+        User user = (User) authentication.getPrincipal();
+
+        assert user != null;
+
+        String token = jwtUtils.generateJwtToken(user);
+
+        return LoginResDto.builder()
+                .token(token)
+                .build();
     }
 
+    public void sendResetPassLink(String email) {
 
+        if(!userRepo.existsByEmail(email)) {
+            throw new EntityNotFoundException("user with email not found");
+        }
+
+        String resetPassToken = UUID.randomUUID().toString();
+
+        userRepo.updatePassTokenByEmail(resetPassToken, LocalDateTime.now().plusMinutes(5), email);
+
+        String link  = "http://localhost:8080/api/v1/auth/reset-password?token=" + resetPassToken;
+
+        String subject = "Password Reset OTP for Intern Setu";
+        String body = "Reset password Click here " + link  + "\nValid for 5 minutes.";
+        emailService.sendMail(email, subject, body);
+
+    }
+
+    public void resetPass(@Valid ResetPasswordReqDto resetPasswordReqDto) {
+        UserOnlyProjection user = userRepo.findByResetPassToken(resetPasswordReqDto.getResetToken()).orElseThrow(()-> new EntityNotFoundException("user not found with token"));
+        userRepo.updatePasswordByEmail(passwordEncoder.encode(resetPasswordReqDto.getPassword()), user.getEmail());
+    }
 }
