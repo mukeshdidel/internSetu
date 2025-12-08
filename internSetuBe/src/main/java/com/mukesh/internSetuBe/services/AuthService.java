@@ -79,6 +79,7 @@ public class AuthService {
         String subject = "Activate your intern setu account";
         String body = "click on the link to activate your account: " + activationLink;
 
+
         emailService.sendMail(user.getEmail(), subject, body);
 
         return StudentRegisterResDto.builder()
@@ -184,7 +185,7 @@ public class AuthService {
     }
 
     @Transactional
-    public void invite(CollegeAdminInviteReqDto inviteReqDto, Role role) {
+    public void invite(InviteReqDto inviteReqDto, Role role) {
         if(userRepo.existsByEmail(inviteReqDto.getEmail())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
         }
@@ -218,14 +219,7 @@ public class AuthService {
 
     public void inviteStaff(String email, Role role) {
         User currentUser = userService.getCurrentUser(User.class);
-        invite(
-                CollegeAdminInviteReqDto
-                        .builder()
-                        .collegeId(currentUser.getPlacementCellProfile().getCollege().getId())
-                        .email(email)
-                        .build(),
-                role
-        );
+        invite(new InviteReqDto(currentUser.getPlacementCellProfile().getCollege().getId(), email), role);
     }
 
     @Transactional

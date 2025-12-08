@@ -1,20 +1,17 @@
 package com.mukesh.internSetuBe.exceptions;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.Builder;
 import lombok.Data;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
 
-
 @Data
+@Builder
 public class ApiExceptionRes {
     private LocalDateTime timeStamp;
-    private String error;
     private HttpStatus status;
-
-    public ApiExceptionRes(String error, HttpStatus status){
-        this.error = error;
-        this.status = status;
-        this.timeStamp = LocalDateTime.now();
-    }
+    private String message;
+    private Object details;
 }

@@ -1,8 +1,5 @@
 package com.mukesh.internSetuBe.controllers;
 
-
-import com.mukesh.internSetuBe.dto.request.CollegeAdminInviteReqDto;
-import com.mukesh.internSetuBe.dto.request.InviteReqDto;
 import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.services.AuthService;
 import jakarta.validation.Valid;
