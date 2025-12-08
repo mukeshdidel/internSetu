@@ -1,24 +1,15 @@
 package com.mukesh.internSetuBe.services;
 
 
-import com.mukesh.internSetuBe.dto.request.EmployerRegisterReqDto;
-import com.mukesh.internSetuBe.dto.request.LoginReqDto;
-import com.mukesh.internSetuBe.dto.request.ResetPasswordReqDto;
-import com.mukesh.internSetuBe.dto.request.StudentRegisterReqDto;
+import com.mukesh.internSetuBe.dto.request.*;
 import com.mukesh.internSetuBe.dto.response.EmployerRegisterResDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
 import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
 import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.exceptions.custom.AccountNotActiveException;
-import com.mukesh.internSetuBe.models.College;
-import com.mukesh.internSetuBe.models.Employer;
-import com.mukesh.internSetuBe.models.Student;
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.models.*;
 import com.mukesh.internSetuBe.projection.UserOnlyProjection;
-import com.mukesh.internSetuBe.repository.CollegeRepo;
-import com.mukesh.internSetuBe.repository.EmployerRepo;
-import com.mukesh.internSetuBe.repository.StudentRepo;
-import com.mukesh.internSetuBe.repository.UserRepo;
+import com.mukesh.internSetuBe.repository.*;
 import com.mukesh.internSetuBe.utils.JwtUtils;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
@@ -27,11 +18,13 @@ import org.hibernate.DuplicateMappingException;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.CredentialsExpiredException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import javax.security.auth.login.CredentialExpiredException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
@@ -49,6 +42,8 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
     private final EmployerRepo employerRepo;
+    private final InvitationRepo invitationRepo;
+    private final PlacementCellRepo placementCellRepo;
 
 
 
@@ -186,8 +181,73 @@ public class AuthService {
                 .build();
     }
 
-    public void createCollegeAdmin() {
+    public void invite(InviteReqDto inviteReqDto, Role role) {
+        if(userRepo.existsByEmail(inviteReqDto.getEmail())){
+            throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
+        }
 
+        if(invitationRepo.existsByCollegeIdAndEmail(inviteReqDto.getCollegeId(), inviteReqDto.getEmail())){
+            throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "invitation with email and college already exists");
+        }
+
+        College college = collegeRepo.findById(inviteReqDto.getCollegeId()).orElseThrow(()-> new EntityNotFoundException("college with college id not found"));
+
+        String token = UUID.randomUUID().toString();
+        LocalDateTime expiresAt = LocalDateTime.now().plusHours(48);
+
+        Invitation invitation = invitationRepo.save(
+                Invitation
+                        .builder()
+                        .email(inviteReqDto.getEmail())
+                        .token(token)
+                        .expiresAt(expiresAt)
+                        .role(role)
+                        .college(college)
+                        .build()
+        );
+
+        String link = "http://localhost:8080/api/v1/auth/accept-invite?token=" + token;
+        String subject = "Invitation for inter setu";
+        String body = "invite link to join intern setu "  + link  + "\n Role: college admin";
+
+        emailService.sendMail(inviteReqDto.getEmail(), subject, body);
     }
 
+    public void acceptInvite(AcceptInviteReqDto acceptInviteReqDto)  {
+        Invitation invitation = invitationRepo.findByToken(acceptInviteReqDto.getToken()).orElseThrow(()-> new EntityNotFoundException("invitation not found with token"));
+
+        if(invitation.isExpired()){
+            throw new CredentialsExpiredException("the token is expired");
+        }
+
+        User user = userRepo.save(
+                User
+                        .builder()
+                        .email(invitation.getEmail())
+                        .role(invitation.getRole())
+                        .password(acceptInviteReqDto.getPassword())
+                        .isActive(true)
+                        .build()
+        );
+
+        if(invitation.getRole() == Role.COLLEGE_ADMIN || invitation.getRole() == Role.TPO) {
+            PlacementCell tpo = placementCellRepo.save(
+                    PlacementCell
+                            .builder()
+                            .user(user)
+                            .build()
+            );
+        }
+        else if(invitation.getRole() == Role.TEACHER) {
+            Student student = studentRepo.save(
+                    Student
+                            .builder()
+                            .user(user)
+                            .build()
+            );
+        }
+
+        invitationRepo.delete(invitation);
+
+    }
 }

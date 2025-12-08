@@ -4,6 +4,7 @@ package com.mukesh.internSetuBe.models;
 import com.mukesh.internSetuBe.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@Builder
 @Table(uniqueConstraints = {
         @UniqueConstraint(name = "uk-email-college", columnNames = {"email", "college_id"})
 })

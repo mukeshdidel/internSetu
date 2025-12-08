@@ -29,6 +29,7 @@ public class College {
 
     private String website;
 
+    @Column(unique = true)
     private String emailDomain;
 
     @CreationTimestamp

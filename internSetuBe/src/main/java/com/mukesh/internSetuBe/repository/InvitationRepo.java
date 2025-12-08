@@ -1,0 +1,17 @@
+package com.mukesh.internSetuBe.repository;
+
+import com.mukesh.internSetuBe.models.Invitation;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+
+@Repository
+public interface InvitationRepo extends JpaRepository<Invitation, Long> {
+
+    boolean existsByCollegeIdAndEmail(Long collegeId, String email);
+
+    Optional<Invitation> findByToken(String token);
+}
