@@ -19,9 +19,9 @@ public class UserService {
         return userRepo.findIsActiveByEmail(email);
     }
 
-    public UserOnlyProjection getCurrentUser() {
+    public <T> T getCurrentUser(Class<T> type) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         assert authentication != null;
-        return userRepo.findByEmail(authentication.getName(), UserOnlyProjection.class).orElseThrow(()-> new UsernameNotFoundException("user with email not found"));
+        return userRepo.findByEmail(authentication.getName(), type).orElseThrow(()-> new UsernameNotFoundException("user with email not found"));
     }
 }

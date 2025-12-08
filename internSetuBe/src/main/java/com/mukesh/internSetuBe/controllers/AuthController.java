@@ -5,11 +5,13 @@ import com.mukesh.internSetuBe.dto.request.*;
 import com.mukesh.internSetuBe.dto.response.EmployerRegisterResDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
 import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
+import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.services.AuthService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.NotActiveException;
@@ -61,5 +63,11 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerEmployer(employerRegisterReqDto));
     }
 
+
+    @PostMapping("/accept-invite")
+    public ResponseEntity<String> acceptInvite(@Valid @RequestBody AcceptInviteReqDto acceptInviteReqDto) {
+        authService.acceptInvite(acceptInviteReqDto);
+        return ResponseEntity.ok("created");
+    }
 
 }

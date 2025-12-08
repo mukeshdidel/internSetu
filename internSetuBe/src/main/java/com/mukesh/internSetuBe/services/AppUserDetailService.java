@@ -1,5 +1,6 @@
 package com.mukesh.internSetuBe.services;
 
+import com.mukesh.internSetuBe.models.User;
 import com.mukesh.internSetuBe.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,7 +17,7 @@ public class AppUserDetailService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return userRepo.findByEmail(username, ).orElseThrow(()-> new UsernameNotFoundException("email not found"));
+        return userRepo.findByEmail(username, User.class).orElseThrow(()-> new UsernameNotFoundException("email not found"));
     }
 
 }

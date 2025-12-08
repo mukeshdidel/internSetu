@@ -12,10 +12,10 @@ import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import com.mukesh.internSetuBe.repository.*;
 import com.mukesh.internSetuBe.utils.JwtUtils;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.CredentialsExpiredException;
@@ -24,7 +24,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import javax.security.auth.login.CredentialExpiredException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
@@ -47,6 +46,7 @@ public class AuthService {
 
 
 
+    @Transactional
     public StudentRegisterResDto registerStudent(StudentRegisterReqDto studentRegisterReqDto) {
         Optional<User> existingUser = userRepo.findByEmail(studentRegisterReqDto.getEmail(), User.class);
 
@@ -98,6 +98,7 @@ public class AuthService {
         }).orElse(false);
     }
 
+
     public LoginResDto login(LoginReqDto loginReqDto) {
 
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginReqDto.getEmail(), loginReqDto.getPassword()));
@@ -140,7 +141,8 @@ public class AuthService {
         userRepo.updatePasswordByEmail(passwordEncoder.encode(resetPasswordReqDto.getPassword()), user.getEmail());
     }
 
-    public @Nullable EmployerRegisterResDto registerEmployer(EmployerRegisterReqDto employerRegisterReqDto) {
+    @Transactional
+    public EmployerRegisterResDto registerEmployer(EmployerRegisterReqDto employerRegisterReqDto) {
         Optional<User> existingUser = userRepo.findByEmail(employerRegisterReqDto.getEmail(), User.class);
 
         if(existingUser.isPresent()){
@@ -181,7 +183,8 @@ public class AuthService {
                 .build();
     }
 
-    public void invite(InviteReqDto inviteReqDto, Role role) {
+    @Transactional
+    public void invite(CollegeAdminInviteReqDto inviteReqDto, Role role) {
         if(userRepo.existsByEmail(inviteReqDto.getEmail())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
         }
@@ -213,6 +216,19 @@ public class AuthService {
         emailService.sendMail(inviteReqDto.getEmail(), subject, body);
     }
 
+    public void inviteStaff(String email, Role role) {
+        User currentUser = userService.getCurrentUser(User.class);
+        invite(
+                CollegeAdminInviteReqDto
+                        .builder()
+                        .collegeId(currentUser.getPlacementCellProfile().getCollege().getId())
+                        .email(email)
+                        .build(),
+                role
+        );
+    }
+
+    @Transactional
     public void acceptInvite(AcceptInviteReqDto acceptInviteReqDto)  {
         Invitation invitation = invitationRepo.findByToken(acceptInviteReqDto.getToken()).orElseThrow(()-> new EntityNotFoundException("invitation not found with token"));
 
@@ -225,7 +241,7 @@ public class AuthService {
                         .builder()
                         .email(invitation.getEmail())
                         .role(invitation.getRole())
-                        .password(acceptInviteReqDto.getPassword())
+                        .password(passwordEncoder.encode(acceptInviteReqDto.getPassword()))
                         .isActive(true)
                         .build()
         );
@@ -235,6 +251,7 @@ public class AuthService {
                     PlacementCell
                             .builder()
                             .user(user)
+                            .college(invitation.getCollege())
                             .build()
             );
         }
@@ -243,6 +260,7 @@ public class AuthService {
                     Student
                             .builder()
                             .user(user)
+                            .college(invitation.getCollege())
                             .build()
             );
         }
