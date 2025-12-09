@@ -43,6 +43,7 @@ public class AuthService {
     private final EmployerRepo employerRepo;
     private final InvitationRepo invitationRepo;
     private final PlacementCellRepo placementCellRepo;
+    private final CompanyRepo companyRepo;
 
 
 
@@ -143,29 +144,34 @@ public class AuthService {
     }
 
     @Transactional
-    public EmployerRegisterResDto registerEmployer(EmployerRegisterReqDto employerRegisterReqDto) {
-        Optional<User> existingUser = userRepo.findByEmail(employerRegisterReqDto.getEmail(), User.class);
+    public EmployerRegisterResDto registerCompany(CompanyRegisterReqDto companyRegisterReqDto) {
+        Optional<User> existingUser = userRepo.findByEmail(companyRegisterReqDto.getEmail(), User.class);
 
         if(existingUser.isPresent()){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with this email already exists");
         }
 
         User user = userRepo.save(User.builder()
-                .email(employerRegisterReqDto.getEmail())
-                .password(passwordEncoder.encode(employerRegisterReqDto.getPassword()))
+                .email(companyRegisterReqDto.getEmail())
+                .password(passwordEncoder.encode(companyRegisterReqDto.getPassword()))
                 .activationToken(UUID.randomUUID().toString())
-                .role(Role.STUDENT)
+                .role(Role.HR)
                 .build()
         );
 
+        Company company = companyRepo.save(
+                Company
+                        .builder()
+                        .name(companyRegisterReqDto.getCompanyName())
+                        .HrEmail(user.getEmail())
+                        .build()
+        );
+
         Employer employer = employerRepo.save(
-                Employer.builder()
-                        .companyName(employerRegisterReqDto.getCompanyName())
-                        .websiteUrl(employerRegisterReqDto.getWebsiteUrl())
-                        .cinNumber(employerRegisterReqDto.getCinNumber())
-                        .contactPersonName(employerRegisterReqDto.getContactPersonName())
-                        .designation(employerRegisterReqDto.getDesignation())
-                        .contactPhone(employerRegisterReqDto.getContactPhone())
+                Employer
+                        .builder()
+                        .company(company)
+                        .user(user)
                         .build()
                 );
 
@@ -212,7 +218,7 @@ public class AuthService {
 
         String link = "http://localhost:8080/api/v1/auth/accept-invite?token=" + token;
         String subject = "Invitation for inter setu";
-        String body = "invite link to join intern setu "  + link  + "\n Role: college admin";
+        String body = "invite link to join intern setu "  + link;
 
         emailService.sendMail(inviteReqDto.getEmail(), subject, body);
     }
@@ -220,6 +226,42 @@ public class AuthService {
     public void inviteStaff(String email, Role role) {
         User currentUser = userService.getCurrentUser(User.class);
         invite(new InviteReqDto(currentUser.getPlacementCellProfile().getCollege().getId(), email), role);
+    }
+
+    @Transactional
+    public void inviteRecruiter(String email) {
+        User currentUser = userService.getCurrentUser(User.class);
+
+        if(userRepo.existsByEmail(email)){
+            throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
+        }
+
+        Company company = companyRepo.findByHrEmail(currentUser.getEmail()).orElseThrow(()-> new EntityNotFoundException("can't find company with hrEmail"));
+
+        if(invitationRepo.existsByCompanyIdAndEmail( company.getId() , email)){
+            throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "invitation with email and college already exists");
+        }
+
+        String token = UUID.randomUUID().toString();
+        LocalDateTime expiresAt = LocalDateTime.now().plusHours(48);
+
+        Invitation invitation = invitationRepo.save(
+                Invitation
+                        .builder()
+                        .email(email)
+                        .token(token)
+                        .expiresAt(expiresAt)
+                        .role(Role.RECRUITER)
+                        .company(company)
+                        .build()
+        );
+
+        String link = "http://localhost:8080/api/v1/auth/accept-invite?token=" + token;
+        String subject = "Invitation for inter setu";
+        String body = "invite link to join intern setu "  + link;
+
+        emailService.sendMail(email, subject, body);
+
     }
 
     @Transactional
@@ -256,6 +298,14 @@ public class AuthService {
                             .user(user)
                             .college(invitation.getCollege())
                             .build()
+            );
+        } else if (invitation.getRole() == Role.RECRUITER) {
+            Employer employer = employerRepo.save(
+              Employer
+                      .builder()
+                      .user(user)
+                      .company(invitation.getCompany())
+                      .build()
             );
         }
 

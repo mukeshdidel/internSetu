@@ -13,5 +13,7 @@ public interface InvitationRepo extends JpaRepository<Invitation, Long> {
 
     boolean existsByCollegeIdAndEmail(Long collegeId, String email);
 
+    boolean existsByCompanyIdAndEmail(Long companyId, String email);
+
     Optional<Invitation> findByToken(String token);
 }

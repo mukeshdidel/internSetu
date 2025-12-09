@@ -6,5 +6,6 @@ public enum Role {
     TPO,
     SUPER_ADMIN,
     COLLEGE_ADMIN,
-    EMPLOYER
+    HR,
+    RECRUITER
 }

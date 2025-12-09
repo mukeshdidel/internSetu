@@ -41,8 +41,12 @@ public class Invitation {
     private LocalDateTime expiresAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(nullable = false, name = "college_id")
+    @JoinColumn(name = "college_id")
     private College college;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id")
+    private Company company;
 
     public boolean isExpired() {
         return LocalDateTime.now().isAfter(this.expiresAt);

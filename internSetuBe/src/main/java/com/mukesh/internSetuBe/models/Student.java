@@ -8,6 +8,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 @AllArgsConstructor
@@ -49,8 +52,29 @@ public class Student {
 
     private String resumeLink;
 
-    // social media links
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "student_skill",
+            joinColumns = @JoinColumn(name = "student_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id"),
+            uniqueConstraints = {
+                    @UniqueConstraint(columnNames = {"student_id", "skill_id"})
+            }
+    )
+    private Set<Skill> skills = new HashSet<>();
 
-    // skills
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<Project> projects;
+
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<Certificate> certificates;
+
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<StudentSocialLinks> studentSocialLinks;
+
+
 
 }

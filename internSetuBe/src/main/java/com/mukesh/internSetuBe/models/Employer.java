@@ -22,30 +22,9 @@ public class Employer {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false)
-    private String companyName;
-
-    @Column(nullable = false)
-    private String websiteUrl;
-
-    private String location;
-
-    private String description;
-
-    // --- VERIFICATION ---
-    // Corporate Identity Number (Standard in India for Pvt Ltd companies)
-    // Helps TPO verify the company exists legally.
-    @Column(nullable = false)
-    private String cinNumber;
-
-    @Column(nullable = false)
-    private String contactPersonName;
-
-    @Column(nullable = false)
-    private String designation;
-
-    @Column(nullable = false)
-    private String contactPhone;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(nullable = false, name = "compony_id")
+    private Company company;
 
     private String linkedinProfile;
 

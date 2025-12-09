@@ -5,16 +5,12 @@ import com.mukesh.internSetuBe.dto.request.*;
 import com.mukesh.internSetuBe.dto.response.EmployerRegisterResDto;
 import com.mukesh.internSetuBe.dto.response.LoginResDto;
 import com.mukesh.internSetuBe.dto.response.StudentRegisterResDto;
-import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.services.AuthService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.io.NotActiveException;
 
 @RestController
 @AllArgsConstructor
@@ -26,6 +22,11 @@ public class AuthController {
     @PostMapping("/register/student")
     public ResponseEntity<StudentRegisterResDto> registerStudent(@Valid @RequestBody StudentRegisterReqDto studentRegisterReqDto){
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerStudent(studentRegisterReqDto));
+    }
+
+    @PostMapping("/register/company")
+    public ResponseEntity<EmployerRegisterResDto> registerCompany(@Valid @RequestBody CompanyRegisterReqDto companyRegisterReqDto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerCompany(companyRegisterReqDto));
     }
 
     @GetMapping("/activate")
@@ -57,12 +58,6 @@ public class AuthController {
         authService.resetPass(resetPasswordReqDto);
         return ResponseEntity.ok("password is changed");
     }
-
-    @PostMapping("/register/employer")
-    public ResponseEntity<EmployerRegisterResDto> registerEmployer(@Valid @RequestBody EmployerRegisterReqDto employerRegisterReqDto){
-        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerEmployer(employerRegisterReqDto));
-    }
-
 
     @PostMapping("/accept-invite")
     public ResponseEntity<String> acceptInvite(@Valid @RequestBody AcceptInviteReqDto acceptInviteReqDto) {
