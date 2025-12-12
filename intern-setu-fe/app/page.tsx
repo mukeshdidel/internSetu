@@ -1,8 +1,7 @@
 
 const page = () => {
   return (
-    <div className="">
-      
+    <div className="flex-1">
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 
-const Card = ({children, className, ref}: {children?: ReactNode, className?: string, ref: React.Ref<HTMLDivElement | null> }) => {
+const Card = ({children, className, ref}: {children?: ReactNode, className?: string, ref?: React.Ref<HTMLDivElement | null> }) => {
   return (
     <div 
       ref={ref}

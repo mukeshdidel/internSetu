@@ -38,7 +38,7 @@ const Topbar = () => {
   }, [])
 
   return (
-    <div className="flex justify-between items-center px-2 lg:px-4 py-2 sticky top-0 bg-white dark:bg-black z-50 backdrop-blur-md">
+    <div className="flex justify-between items-center px-2 lg:px-4 py-2  bg-white dark:bg-black  backdrop-blur-md">
       <div className="flex gap-2 items-center">
         <Button variant="ghost" 
           onClick={() => {}}

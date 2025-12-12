@@ -27,12 +27,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased `}
       >
         <Providers>
-          <Topbar />
-          <div >
-            {children}
+          <div className="min-h-screen flex flex-col">
+            <div className="z-50 sticky top-0">
+              <Topbar />
+            </div>
+            <div className="flex-1 flex flex-col">
+              {children}
+            </div>
           </div>
         </Providers>
       </body>
