@@ -17,10 +17,12 @@ public class StudentController {
 
     private final StudentService studentService;
 
-
+    
     @PutMapping("/profile")
     public String updateProfile(@Valid @RequestBody StudentProfileUpdateReqDto studentProfileUpdateReqDto){
         studentService.updateProfile(studentProfileUpdateReqDto);
         return "profile updated";
     }
+
+
 }
