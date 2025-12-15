@@ -49,6 +49,9 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
 
 
     const handleSubmit = async () => {
+
+        if(loading) return;
+
         setLoading(true);
         setErrorMessage("");
 

@@ -49,6 +49,9 @@ const CompanyRegisterForm  = () => {
 
 
     const handleSubmit = async () => {
+
+        if(loading) return;
+        
         setLoading(true);
         setErrorMessage("");
 
@@ -87,7 +90,7 @@ const CompanyRegisterForm  = () => {
             });
             console.log(res.data);
         } catch (error: any) {
-                        
+
             setErrorMessage(error.response?.data?.message)
             const details = error.response?.data?.details as Record<FormField, string> | undefined; 
 
