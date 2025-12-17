@@ -2,9 +2,7 @@
 import { useState } from "react";
 import Input from "./ui/Input"
 import Button from "./ui/Button";
-import axiosApi from "@/config/axiosConfig";
-import { jwtDecode } from "jwt-decode";
-import { useRouter } from "next/navigation";
+import { loginAction } from "@/actions/auth";
 
 type FormState = {
     email: string;
@@ -17,8 +15,6 @@ const LoginForm = () => {
 
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
-    
-    const router = useRouter();
 
     const [form, setForm] = useState<FormState>({
         email: "",
@@ -44,25 +40,14 @@ const LoginForm = () => {
         }
 
         try {
-            const res = await axiosApi.post("/auth/login", {
-                email: form.email,
-                password: form.password,
+            const res = await loginAction({email: form.email, password: form.password});
 
-            });
+            if(res?.error) {
+                setErrorMessage(res.error);
+                setLoading(false);
+                return;
+            }
 
-            const token = res.data.token;
-            localStorage.setItem("token", token);
-
-            const decodedToken: {
-                exp: number;
-                iat: number;
-                sub: string;
-                role: "STUDENT" | "TEACHER" | "TPO" | "SUPER_ADMIN" | "COLLEGE_ADMIN" | "HR" | "RECRUITER";
-                userId: number | string;
-            } = jwtDecode(token);
-            
-            router.push(`/${decodedToken.role.toLowerCase()}/dashboard`);
-            
         } catch (error: any) {
             setErrorMessage(error.response?.data?.message)
         }
@@ -72,7 +57,7 @@ const LoginForm = () => {
     }
 
     return (
-        <div className="w-80 lg:w-96 flex flex-col pt-10 gap-3">
+        <div className="flex flex-col pt-10 gap-3">
             <Input
                 value={form.email}
                 onChange={(e) => {
@@ -100,7 +85,9 @@ const LoginForm = () => {
                 onClick={handleSubmit}
                 className="mt-4"
             >
-                Login
+                {
+                    loading ? "Logging in..." : "Login"
+                }
             </Button>
         </div>
     )

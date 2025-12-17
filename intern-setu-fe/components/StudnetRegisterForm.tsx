@@ -4,6 +4,8 @@ import DropDownmenu from "./ui/DropDownmenu"
 import Input from "./ui/Input"
 import Button from "./ui/Button";
 import axiosApi from "@/config/axiosConfig";
+import Link from "next/dist/client/link";
+import { callBackend } from "@/actions/backend-proxy";
 
 type ErrorState = {
     email: string;
@@ -82,16 +84,25 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
         }
 
         try {
-            const res = await axiosApi.post("/auth/register/student", {
+            const res = await callBackend("/auth/register/student", "POST", {
                 email: form.email,
                 password: form.password,
                 collegeId: form.collegeId,
                 prn: form.prn
             });
-            console.log(res.data);
+            
+            if(res.success) {
+                console.log("Registration successful");
+            }
+            else {
+                throw {
+                    response: {
+                        data: res.data
+                    }
+                }
+            }
         } catch (error: any) {
             console.log(error);
-            // setErrorMessage("An error occurred during registration. Please try again.");
             
             setErrorMessage(error.response?.data?.message)
             const details = error.response?.data?.details as Record<FormField, string> | undefined; 
@@ -127,7 +138,7 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
     }
 
     return (
-        <div className="w-80 lg:w-96 flex flex-col pt-10 gap-3">
+        <div className="flex flex-col pt-10 gap-3">
             <Input
                 value={form.email}
                 onChange={(e) => {
@@ -204,8 +215,17 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
                 onClick={handleSubmit}
                 className="mt-4"
             >
-                Register
+                {
+                    loading ? "Registering..." : "Register"
+                }
             </Button>
+            <p className="text-gray-500 dark:text-gray-400 pt-5 px-2">
+                Already have an Account?  <span className="text-purple-600 cursor-pointer">
+                    <Link href="/login">
+                        login
+                    </Link>
+                </span>
+            </p>
         </div>
     )
 }
