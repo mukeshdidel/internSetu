@@ -1,8 +1,12 @@
 "use client"
-import { Bell, Menu } from "lucide-react";
+import { Bell, Menu, User } from "lucide-react";
 import Button from "../ui/Button";
 import ProfileDropDown from "./ProfileDropDown";
 import { useEffect, useRef, useState } from "react";
+import NotificationDropDown from "./NotificationDropDown";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { callBackend } from "@/actions/backend-proxy";
+import { selectFirstLetterOfEmail, setProfile } from "@/lib/features/profile/profileSlice";
 
 
 const Topbar = () => {
@@ -12,6 +16,10 @@ const Topbar = () => {
 
   const [notifyDropDownOpen, setNotifyDropDownOpen] =  useState(false);
   const notifyDropDownRef = useRef<HTMLDivElement>(null);
+
+  const dispatch = useAppDispatch();
+
+  const firstLetterOfEmail = useAppSelector(selectFirstLetterOfEmail);
 
   useEffect(()=>{
     const handleClickOutside = (event: MouseEvent) => {
@@ -36,6 +44,23 @@ const Topbar = () => {
       document.removeEventListener("mousedown", handleNotifyClickOutside);
     }
   }, [])
+  
+  const fetchProfile = async () => {
+    try {
+      const res = await callBackend("/me")
+      if(!res.success) throw new Error(res.data);
+      
+      dispatch(setProfile(res.data));
+
+    } catch (error) {
+      console.error("Error fetching profile:", error);
+    }
+  }
+
+  useEffect(()=>{
+    fetchProfile();
+  }, [dispatch])
+
 
   return (
     <div className="flex justify-between items-center px-2 lg:px-4 py-2  bg-white dark:bg-black  backdrop-blur-md">
@@ -48,17 +73,22 @@ const Topbar = () => {
         <img src="/internSetuLogo2.png" alt="" className="h-6" />
       </div>
       <div className="flex items-center gap-4">
-        <Button variant="ghost" onClick={()=>{}}>
-         <Bell />
-        </Button>
+        <div className="relative">
+          <Button variant="ghost" onClick={()=> setNotifyDropDownOpen(!notifyDropDownOpen)}>
+           <Bell />
+          </Button>
+          <NotificationDropDown NotificationDropDownOpen={notifyDropDownOpen} NotificationDropDownRef={notifyDropDownRef} /> 
+        </div>
         <div className="relative">
           <div 
             className="bg-sky-700 text-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"
             onClick={() => setProfileDropDownOpen(!profileDropDownOpen)}  
           >
-            M
+            {firstLetterOfEmail ? firstLetterOfEmail : <User />}
           </div>
-          <ProfileDropDown profileDropDownOpen={profileDropDownOpen} profileDropDownRef={profileDropDownRef} />
+          {
+            firstLetterOfEmail && <ProfileDropDown profileDropDownOpen={profileDropDownOpen} profileDropDownRef={profileDropDownRef} />
+          }
         </div>
       </div>
     </div>

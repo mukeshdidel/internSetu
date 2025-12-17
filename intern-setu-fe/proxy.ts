@@ -10,7 +10,7 @@ interface VerifyPayload extends JWTPayload {
 
 const key = new TextEncoder().encode(process.env.JWT_SECRET_KEY ||"default_secret_key");
 
-export const middleware = async (req: NextRequest) => {
+export const proxy = async (req: NextRequest) => {
 
     const token = req.cookies.get("token")?.value;
     const { pathname } = req.nextUrl;
@@ -50,5 +50,7 @@ export const middleware = async (req: NextRequest) => {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  matcher: [
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp)$|logo.png).*)',
+  ],
 }

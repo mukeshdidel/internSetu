@@ -8,12 +8,13 @@ interface DropDownmenuProps {
     selectedValue: number | string | null;
     placeholder?: string;
     className?: string;
+    listClassName?: string;
     isSearchable?: boolean;
     isError?: boolean;
     error?: string;
 }   
 
-const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className, isSearchable, isError, error}: DropDownmenuProps) => {
+const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className, listClassName, isSearchable, isError, error, }: DropDownmenuProps) => {
 
     const [filteredOptions, setFilteredOptions] = useState(optoins);
     const [dropDownOpen, setDropdownOpen] = useState(false);
@@ -71,7 +72,7 @@ const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className,
                 onFocus={() => setDropdownOpen(true)}
             />
             {dropDownOpen && (
-                <ul className={`z-50 absolute w-full border border-gray-300 dark:border-gray-600 rounded-md mt-1 max-h-60 overflow-y-auto ${className}`}>
+                <ul className={`z-50 absolute w-full border border-gray-300 dark:border-gray-600 rounded-md mt-1 max-h-60 overflow-y-auto ${className} ${listClassName}`}>
                     {filteredOptions.length > 0 ? (
                         filteredOptions.map(option => (
                             <li

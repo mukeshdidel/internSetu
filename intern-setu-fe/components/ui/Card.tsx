@@ -4,7 +4,7 @@ const Card = ({children, className, ref}: {children?: ReactNode, className?: str
   return (
     <div 
       ref={ref}
-      className={`text-gray-900 dark:text-gray-100 bg-neutral-200 dark:bg-neutral-800 overflow-hidden rounded-lg lg:rounded-xl ${className}`}
+      className={`text-gray-900 dark:text-gray-100 border border-neutral-300 dark:border-neutral-700 bg-neutral-200 dark:bg-neutral-800 overflow-hidden rounded-lg lg:rounded-xl ${className}`}
     >
       {children}
     </div>
