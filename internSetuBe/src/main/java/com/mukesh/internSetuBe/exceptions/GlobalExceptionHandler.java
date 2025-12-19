@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.exceptions;
 import com.mukesh.internSetuBe.exceptions.custom.AccountNotActiveException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.DuplicateMappingException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -56,6 +57,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(CredentialsExpiredException.class)
     public ResponseEntity<ApiExceptionRes> handleCredentialsExpiredException(CredentialsExpiredException ex){
         return buildResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+    }
+
+    @ExceptionHandler(DuplicateMappingException.class)
+    public ResponseEntity<ApiExceptionRes> handleDuplicateMappingException(DuplicateMappingException ex) {
+        return buildResponse(ex.getMessage(), HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
