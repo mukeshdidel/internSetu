@@ -1,7 +1,9 @@
 package com.mukesh.internSetuBe.controllers;
 
 
+import com.mukesh.internSetuBe.dto.response.SkillDto;
 import com.mukesh.internSetuBe.dto.response.SocialMediaPlatformDto;
+import com.mukesh.internSetuBe.services.SkillService;
 import com.mukesh.internSetuBe.services.SocialMediaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +18,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PublicController {
     private final SocialMediaService socialMediaService;
+    private final SkillService skillService;
 
 
     @GetMapping("/social-media")
     public ResponseEntity<List<SocialMediaPlatformDto>> getSocialMedia() {
         return ResponseEntity.ok(socialMediaService.getSocialMedia());
+    }
+
+    @GetMapping("/skill")
+    public ResponseEntity<List<SkillDto>> getSkills() {
+        return ResponseEntity.ok(skillService.getSkills());
     }
 }

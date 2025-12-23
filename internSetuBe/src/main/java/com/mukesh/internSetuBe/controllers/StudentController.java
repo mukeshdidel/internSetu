@@ -1,14 +1,11 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.request.StudentProfileUpdateReqDto;
+import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
 import com.mukesh.internSetuBe.services.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -17,12 +14,21 @@ public class StudentController {
 
     private final StudentService studentService;
 
-    
-    @PutMapping("/profile")
-    public String updateProfile(@Valid @RequestBody StudentProfileUpdateReqDto studentProfileUpdateReqDto){
-        studentService.updateProfile(studentProfileUpdateReqDto);
+    @PutMapping("/profile/identity")
+    public String updateProfile(@Valid @RequestBody StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
+        studentService.updateProfileIdentity(studentIdentityUpdateReqDto);
         return "profile updated";
     }
 
+    @PostMapping("/profile/skill/{id}")
+    public String addSkill(@PathVariable Long id ){
+        studentService.addSkill(id);
+        return "skill Added";
+    }
 
+    @DeleteMapping("/profile/skill/{id}")
+    public String deleteSkill(@PathVariable Long id) {
+        studentService.removeSkill(id);
+        return "skilled removed";
+    }
 }

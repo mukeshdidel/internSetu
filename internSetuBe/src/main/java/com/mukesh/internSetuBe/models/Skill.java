@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,6 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -23,6 +25,6 @@ public class Skill {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @ManyToMany(mappedBy = "skills", fetch = FetchType.LAZY)
-    public Set<Student> students = new HashSet<>();
+    @OneToMany(mappedBy = "skill", fetch = FetchType.LAZY)
+    public List<StudentSkill> students;
 }

@@ -33,7 +33,6 @@ public class UserService {
 
     public MeDto getProfile() {
         UserProjection user = getCurrentUser(UserProjection.class);
-
         return MeDto
                 .builder()
                 .id(user.getId())
@@ -46,6 +45,7 @@ public class UserService {
 
     private Object mapProfile(UserProjection user) {
         return switch (user.getRole()) {
+
 
             case STUDENT -> StudentDto
                     .builder()
@@ -60,10 +60,10 @@ public class UserService {
                     .panel(user.getStudentProfile().getPanel())
                     .about(user.getStudentProfile().getAbout())
                     .resumeLink(user.getStudentProfile().getResumeLink())
-                    .skills(user.getStudentProfile().getSkills().stream().map(skill -> SkillDto
+                    .skills(user.getStudentProfile().getSkills().stream().map(studentSkill -> SkillDto
                             .builder()
-                            .id(skill.getId())
-                            .name(skill.getName())
+                            .id(studentSkill.getSkill().getId())
+                            .name(studentSkill.getSkill().getName())
                             .build()
 
                     ).toList())

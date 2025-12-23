@@ -2,10 +2,7 @@ package com.mukesh.internSetuBe.models;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -52,17 +49,21 @@ public class Student {
 
     private String resumeLink;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "student_skill",
-            joinColumns = @JoinColumn(name = "student_id"),
-            inverseJoinColumns = @JoinColumn(name = "skill_id"),
-            uniqueConstraints = {
-                    @UniqueConstraint(columnNames = {"student_id", "skill_id"})
-            }
-    )
-    private Set<Skill> skills = new HashSet<>();
+//    public boolean addSkill(Skill skill) {
+//        if(skill == null || skill.getId() == null) {
+//            return false;
+//        }
+//        return true
+//    }
+//
+//    public void removeSkill(Skill skill){
+//        if(skill != null) {
+//            skills.remove(skill);
+//        }
+//    }
 
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<StudentSkill> skills;
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Project> projects;
