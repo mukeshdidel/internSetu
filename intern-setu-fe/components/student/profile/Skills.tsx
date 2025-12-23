@@ -1,39 +1,105 @@
 "use client"
+import { callBackend } from "@/actions/backend-proxy"
+import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import DropDownmenu from "@/components/ui/DropDownmenu"
 import Tag from "@/components/ui/Tag"
 import { Skill, updateSkills } from "@/lib/features/profile/profileSlice"
 import { useAppDispatch } from "@/lib/hooks"
-import { useState } from "react"
+import { Edit, X } from "lucide-react"
+import { useEffect, useState } from "react"
 
-const Skills = ({skills, edit}: {skills: Skill[], edit: boolean}) => {
+const Skills = ({skills}: {skills: Skill[]}) => {
     const dispatch = useAppDispatch();
+    const [availableSkills, setAvailableSkills] = useState<Skill[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [edit, setEdit] = useState(false);
 
-    const [error , setError] = useState("");
-    const [isError, setIsError] = useState(false);
-    
-    const availableSkills = [
-        {label: "JavaScript", value: 1},
-        {label: "TypeScript", value: 2},
-        {label: "React", value: 3},
-        {label: "Node.js", value: 4},
-        {label: "Python", value: 5},
-        {label: "Django", value: 6},
-        {label: "Java", value: 7},
-    ];
+    const fetchAvailableSkills = async () => {
+
+        try {
+            const res = await callBackend("public/skill");
+            if(!res.success) {
+                throw new Error("Failed to fetch skills");
+            }
+            setAvailableSkills(res.data);
+        }
+        catch (error) {
+            console.error("Error fetching skills:", error);
+        }   
+    }
+
+
+    const addSkill = async (skillId: number | string | null) => {
+        if(!skillId) return;
+        try {
+            const res = await callBackend("/student/profile/skill/"+skillId, "POST");
+            if(!res.success) {
+                throw new Error("Failed to add skill");
+            }
+            const newSkill = availableSkills.find((skill) => skill.id === skillId);
+            if(newSkill) {
+                dispatch(updateSkills([...skills, {id: newSkill.id, name: newSkill.name}]));
+            } 
+        }
+        catch (error) {
+            console.error("Error adding skill:", error);
+        }
+
+    }
+
+    const removeSkill = async (skillId: number | string | null) => {
+        if(!skillId) return;
+        try {
+            const res = await callBackend("/student/profile/skill/"+skillId, "DELETE");
+            
+            if(!res.success) {
+                throw new Error("Failed to remove skill");
+            }
+
+            const updatedSkills = skills.filter((skill) => skill.id !== skillId);
+            dispatch(updateSkills(updatedSkills));
+        }
+        catch (error) {
+            console.error("Error removing skill:", error);
+        }
+    }
+
+    const handleCancel = () => {
+        setEdit(false);
+    }
+
+    useEffect(()=>{
+        fetchAvailableSkills();
+    }, [])
 
   return (
     <Card className="flex flex-col  justify-between gap-4 p-4 md:p-8 border border-neutral-300 dark:border-neutral-600 overflow-visible">
-        <h3 className="text-xs font-extrabold uppercase mb-4">
-            Competencies
-        </h3> 
+        
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xs font-extrabold uppercase md:mb-6 ml-2">
+                Skills
+            </h3> 
+            <Button variant="ghost" className="px-4" onClick={() => {
+                if(edit) {
+                    handleCancel();
+                } else {
+                    setEdit(true);
+                }
+            }}>
+                {edit ? <X className="size-4" /> : <Edit className="size-4"/>}
+            </Button>
+        </div>
 
         <div className="flex flex-wrap gap-2">
             {
                 skills.map((skill) => (
                     <Tag
                     key={skill.id}
-                    onClick={()=>{dispatch(updateSkills(skills.filter((s) => s.id !== skill.id)))}}
+                    onClick={()=>{
+                        if(!edit) return;
+                        removeSkill(skill.id)
+                    }}
                     className={`${edit ? "cursor-pointer hover:bg-red-500 text-white" : ""}`}
                 >
                     {skill.name}
@@ -43,14 +109,12 @@ const Skills = ({skills, edit}: {skills: Skill[], edit: boolean}) => {
             {
                 edit && 
                 <DropDownmenu
-                    optoins={availableSkills.filter((option) => !skills.find((skill) => skill.id === option.value))}
-                    onSelect={(value)=> dispatch(updateSkills([...skills, {id: value as number, name: availableSkills.find((skill) => skill.value === value)?.label || ""}]))}
+                    optoins={availableSkills.filter((option) => !skills.find((skill) => skill.id === option.id)).map((skill) => ({value: skill.id, label: skill.name}))}
+                    onSelect={(value)=> addSkill(value)} 
                     placeholder="+ Add Skill"
                     isSearchable={true}
                     className="w-full bg-neutral-700"
                     listClassName="h-20"
-                    error={error}
-                    isError={isError}
                     selectedValue={null} 
                 />
             }

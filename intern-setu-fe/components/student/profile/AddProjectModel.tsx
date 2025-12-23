@@ -20,7 +20,7 @@ const AddProjectModel = ({ onClose}: { onClose: () => void }) => {
             setIsLoading(true);
             setError(null);
             if(!name) {
-                // show error
+                
                 return;
             }
             if(!description) {

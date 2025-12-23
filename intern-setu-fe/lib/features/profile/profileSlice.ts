@@ -99,7 +99,7 @@ export const profileSlice = createSlice({
           state.profile.resumeLink = action.payload;
       }
     },
-    upfatedateOfBirth: (state, action: PayloadAction<string | null>) => {
+    updateDateOfBirth: (state, action: PayloadAction<string | null>) => {
       if (state.profile) {
           state.profile.dateOfBirth = action.payload;
       }
@@ -158,7 +158,7 @@ export const {
   updatePhoneNumber,
   updateAbout, 
   updateResumeLink, 
-  upfatedateOfBirth, 
+  updateDateOfBirth, 
   updateGraduationYear, 
   updateCourse, 
   updateBranch, 

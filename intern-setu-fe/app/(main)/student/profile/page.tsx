@@ -38,8 +38,8 @@ const Page = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             <div className="lg:col-span-1 space-y-4">
-                <Identity prn={profile.prn} branch={profile.branch} course={profile.course} graduationYear={profile.graduationYear} resumeLink={profile.resumeLink} edit={edit} />
-                <Skills skills={profile.skills} edit={edit} />
+                <Identity prn={profile.prn} branch={profile.branch} course={profile.course} graduationYear={profile.graduationYear} resumeLink={profile.resumeLink} panel={profile.panel} gender={profile.gender} phoneNumber={profile.phoneNumber} dateOfBirth={profile.dateOfBirth} />
+                <Skills skills={profile.skills} />
                 <Socials socials={profile.socials} edit={edit} />
             </div> 
 
