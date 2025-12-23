@@ -1,20 +1,42 @@
 "use client"
+import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
 import {  updateBranch, updateCourse, updateGraduationYear, updatePrn, updateResumeLink } from "@/lib/features/profile/profileSlice"
 import { useAppDispatch } from "@/lib/hooks"
-import { FileText } from "lucide-react"
+import { Edit, FileText, Save, X } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
 
-const Identity = ({prn, branch, course, graduationYear, resumeLink, edit}: {prn: string, branch: string | null, course: string | null, graduationYear: string | null, resumeLink?: string | null, edit: boolean}) => {
+const Identity = ({prn, branch, course, graduationYear, resumeLink}: {prn: string, branch: string | null, course: string | null, graduationYear: string | null, resumeLink?: string | null}) => {
 
     const dispatch = useAppDispatch();
+    const [edit, setEdit ] = useState(false);
+
+    const [isSaving, setIsSaving] = useState(false);
+
+    const [error, setError] = useState<string | null>(null);
+
+
+    const handleSave = async () => {
+        if(!prn) {
+            return;
+        }
+
+
+    }
 
   return (
     <Card className="flex flex-col  justify-between gap-4 p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        <h3 className="text-xs font-extrabold uppercase mb-3 md:mb-6 ">
-            Identity
-        </h3>
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xs font-extrabold uppercase md:mb-6 ">
+                Identity
+            </h3> 
+            <Button variant="ghost" className="px-4" onClick={() => setEdit(!edit)}>
+                {edit ? <X className="size-4" /> : <Edit className="size-4"/>}
+            </Button>
+        </div>
+
 
         <div className="space-y-5">
             <div className="flex items-center gap-4">

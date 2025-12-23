@@ -33,7 +33,7 @@ const Page = () => {
     <div className="w-full mx-auto px-4 lg:px-8 py-10 ">
         
         <div className="pb-4">
-            <HeaderSection email={email} role={profileData.role} edit={edit} setEdit={setEdit} />
+            <HeaderSection email={email} role={profileData.role} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
@@ -41,11 +41,11 @@ const Page = () => {
                 <Identity prn={profile.prn} branch={profile.branch} course={profile.course} graduationYear={profile.graduationYear} resumeLink={profile.resumeLink} edit={edit} />
                 <Skills skills={profile.skills} edit={edit} />
                 <Socials socials={profile.socials} edit={edit} />
-            </div>
+            </div> 
 
             <div className="lg:col-span-3 space-y-4">
-                <About about={profile.about}  />
-                <Projects projects={profile.projects}  />
+                <About about={profile.about} edit={edit} />
+                <Projects projects={profile.projects} edit={edit} />
                 <Certificates certificates={profile.certificates}  />
             </div>
         </div>

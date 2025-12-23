@@ -4,7 +4,7 @@ import { ReactNode } from "react"
 const layout = ({children}: {children: ReactNode}) => {
   return (
     <div className="min-h-screen flex flex-col">
-        <div className="z-50 sticky top-0">
+        <div className="z-30 sticky top-0">
             <Topbar />
         </div>
         <div className="flex-1 flex flex-col">

@@ -1,15 +1,36 @@
+import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import { Project } from '@/lib/features/profile/profileSlice'
-import { Award, Folder } from 'lucide-react'
+import { useState } from 'react'
+import AddProjectModal from './AddProjectModel'
 
-const Projects = ({ projects }: {projects: Project[]}) => {
+const Projects = ({ projects, edit }: {projects: Project[], edit: boolean}) => {
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+
   return (
     <Card className="p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        <h3 className="text-xl font-bold flex items-center gap-3 mb-6 dark:text-white">
-            Projects
-        </h3>
+        
+        {
+            isModalOpen && <AddProjectModal onClose={() => setIsModalOpen(false)} />
+        }
 
+        <div className='flex justify-between items-center '> 
+            <h3 className="text-xl ">
+                Projects
+            </h3>
+            <div className="">
+                {
+                    edit && <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
+                        + Add New Project
+                    </Button>
+                }
+            </div>
+        </div>
+         
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+  
             {projects.map((project) => (
             <Card
                 key={project.id}
