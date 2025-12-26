@@ -2,14 +2,9 @@ package com.mukesh.internSetuBe.services;
 
 
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
-import com.mukesh.internSetuBe.models.Skill;
-import com.mukesh.internSetuBe.models.Student;
-import com.mukesh.internSetuBe.models.StudentSkill;
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.models.*;
 import com.mukesh.internSetuBe.projection.UserOnlyProjection;
-import com.mukesh.internSetuBe.repository.SkillRepo;
-import com.mukesh.internSetuBe.repository.StudentRepo;
-import com.mukesh.internSetuBe.repository.StudentSkillRepo;
+import com.mukesh.internSetuBe.repository.*;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
@@ -27,6 +22,8 @@ public class StudentService {
     private final StudentRepo studentRepo;
     private final SkillRepo skillRepo;
     private final StudentSkillRepo studentSkillRepo;
+    private final StudentSocialLinksRepo studentSocialLinksRepo;
+    private final SocialMediaPlatformRepo socialMediaPlatformRepo;
 
     public void updateProfileIdentity(StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
 
@@ -69,4 +66,29 @@ public class StudentService {
 
          studentSkillRepo.deleteById(studentSkillId);
      }
+
+     public void addSocial(Long id, String link) {
+        User user = userService.getCurrentUser(User.class);
+        studentSocialLinksRepo.save(
+                StudentSocialLinks
+                        .builder()
+                        .socialMediaPlatform(socialMediaPlatformRepo.findById(id).orElseThrow(()-> new EntityNotFoundException("social media not found")))
+                        .student(user.getStudentProfile())
+                        .link(link)
+                        .build()
+        );
+     }
+
+     public void removeSocial(Long id) {
+        User user = userService.getCurrentUser(User.class);
+        studentSocialLinksRepo.deleteByIdAndStudent(id, user.getStudentProfile());
+        return;
+     }
+
+    public void updateSocial(Long id, String link) {
+        User user = userService.getCurrentUser(User.class);
+        StudentSocialLinks studentSocialLink =  studentSocialLinksRepo.findByIdAndStudent(id, user.getStudentProfile()).orElseThrow(()-> new EntityNotFoundException("cant find link"));
+        studentSocialLink.setLink(link);
+        return;
+    }
 }

@@ -31,4 +31,24 @@ public class StudentController {
         studentService.removeSkill(id);
         return "skilled removed";
     }
+
+
+    @PostMapping("/profile/social/{id}")
+    public String addSocial(@RequestParam String link, @PathVariable Long id) {
+        studentService.addSocial(id, link);
+        return "link added";
+    }
+
+
+    @PutMapping("/profile/social/{id}")
+    public String updateSocial(@RequestParam String link, @PathVariable Long id) {
+        studentService.updateSocial(id, link);
+        return "link updated";
+    }
+
+    @DeleteMapping("/profile/social/{id}")
+    public String deleteSocial(@PathVariable Long id) {
+        studentService.removeSocial(id);
+        return "link deleted";
+    }
 }
