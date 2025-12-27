@@ -40,11 +40,11 @@ const Page = () => {
             <div className="lg:col-span-1 space-y-4">
                 <Identity prn={profile.prn} branch={profile.branch} course={profile.course} graduationYear={profile.graduationYear} resumeLink={profile.resumeLink} panel={profile.panel} gender={profile.gender} phoneNumber={profile.phoneNumber} dateOfBirth={profile.dateOfBirth} />
                 <Skills skills={profile.skills} />
-                <Socials socials={profile.socials} edit={edit} />
+                <Socials socials={profile.socials} />
             </div> 
 
             <div className="lg:col-span-3 space-y-4">
-                <About about={profile.about} edit={edit} />
+                <About about={profile.about}  />
                 <Projects projects={profile.projects} edit={edit} />
                 <Certificates certificates={profile.certificates}  />
             </div>
