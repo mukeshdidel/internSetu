@@ -17,23 +17,17 @@ const Certificates = ({certificates}: {certificates: Certificate[]}) => {
 
 
   return (
-    <Card className="p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-
+    <Card className="p-6 border border-neutral-300 dark:border-neutral-600">
         {
             isModalOpen && <AddCertificateModel onClose={() => setIsModalOpen(false)} />
         }
-        <div className='flex justify-between items-center '> 
-
-            <h3 className="text-xl ">
-                certificates
+        <div className='flex justify-between items-center mb-6'> 
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
+                Certificates
             </h3>
-            <div className="">
-                { 
-                    <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
-                        + Add New Certificate
-                    </Button>
-                }
-            </div>
+            <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
+                + Add New Certificate
+            </Button>
         </div>
 
 

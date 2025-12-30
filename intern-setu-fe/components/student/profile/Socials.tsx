@@ -62,11 +62,10 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
     }
 
   return (
-    <Card className="flex flex-col justify-between gap-4 p-4 md:p-8 border border-neutral-300 dark:border-neutral-600 overflow-visible">
-        
-        <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xs font-extrabold uppercase md:mb-6 ml-2">
-                Skills
+    <Card className="flex flex-col justify-between gap-4 p-6 border border-neutral-300 dark:border-neutral-600 overflow-visible">
+        <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
+                Network
             </h3> 
             <Button variant="ghost" className="px-4" onClick={() => {
                 if(edit) {
@@ -78,10 +77,6 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
                 {edit ? <X className="size-4" /> : <Edit className="size-4"/>}
             </Button>
         </div>
-
-        <h3 className="text-xs font-extrabold uppercase mb-4">
-            Network
-        </h3>
         <div className="flex flex-wrap gap-3">
             {socials.map((social) => (
              edit ? 

@@ -95,9 +95,9 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
     }
 
   return (
-    <Card className="flex flex-col  justify-between gap-4 p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xs font-extrabold uppercase md:mb-6 ml-2">
+    <Card className="p-6 border border-neutral-300 dark:border-neutral-600">
+        <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
                 Identity
             </h3> 
             <Button variant="ghost" className="px-4" onClick={() => {
@@ -111,80 +111,93 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
             </Button>
         </div>
 
-
-        <div className="space-y-5">
-            <div className="flex flex-col gap-4 w-full">
+        <div className="space-y-6">
+            {/* PRN Number */}
+            <div className="w-full">
                 {
-                    edit ? <Input size="sm" type="text" value={form.prn} label="PRN Number" onChange={(e)=> setForm({...form, prn: e.target.value})} /> : <>
-                        <p className="text-xs text-neutral-400">PRN Number</p>
-                        <p className="text-sm font-semibold dark:text-white">
-                        {prn}
-                        </p>
-                    </>
-                    
-                }
-            </div>
-
-            <div className=" w-full">
-                {
-                    edit ? <div className="flex flex-col gap-4">
-                        <Input size="sm" type="text" value={form.gender} label="Gender" onChange={(e)=> setForm({...form, gender: e.target.value})} />
-                        <Input size="sm" type="text" value={form.phoneNumber} label="Phone Number" onChange={(e)=> setForm({...form, phoneNumber: e.target.value})} />
-                        <Input size="sm" type="date" value={form.dateOfBirth} label="Date of Birth" onChange={(e)=> setForm({...form, dateOfBirth: e.target.value})} />
-                    </div> : <>
-                        <p className="text-xs text-neutral-400">Additional Info</p>
-
-                        <div className="flex flex-col mt-4">
-                            <p className="text-sm">gender: {gender}</p>
-                            <p className="text-sm">phone number: {phoneNumber}</p>
-                            <p className="text-sm">date of birth: {dateOfBirth}</p>
+                    edit ? (
+                        <Input size="sm" type="text" value={form.prn} label="PRN Number" onChange={(e)=> setForm({...form, prn: e.target.value})} />
+                    ) : (
+                        <div className="space-y-2">
+                            <p className="text-xs text-neutral-400 uppercase tracking-wide">PRN Number</p>
+                            <p className="text-sm font-medium dark:text-white">
+                                {prn}
+                            </p>
                         </div>
-                    </>
+                    )
                 }
             </div>
 
-            <div className="flex flex-col gap-4 w-full">
+            {/* Department Info */}
+            <div className="w-full">
                 {
-                    edit ? <div className="flex flex-col gap-4">
-                        <Input size="sm" type="text" value={form.branch} label="Branch" onChange={(e)=> setForm({...form, branch: e.target.value})} />
-                        <Input size="sm" type="text" value={form.course} label="Course" onChange={(e)=> setForm({...form, course: e.target.value})} />
-                        <Input size="sm" type="text" value={form.graduationYear} label="Graduation Year" onChange={(e)=> setForm({...form, graduationYear: e.target.value})} />
-                        <Input size="sm" type="text" value={form.panel} label="Panel" onChange={(e)=> setForm({...form, panel: e.target.value})} />
-                    </div> : <>
-                        <p className="text-xs text-neutral-400">Department</p>
-                        <p className="text-sm font-semibold dark:text-white">
-                            {branch} - {course} - {graduationYear} {panel ? `| Panel: ${panel}` : ""}
-                        </p>
-                    </>
+                    edit ? (
+                        <div className="flex flex-col gap-4">
+                            <Input size="sm" type="text" value={form.branch} label="Branch" onChange={(e)=> setForm({...form, branch: e.target.value})} />
+                            <Input size="sm" type="text" value={form.course} label="Course" onChange={(e)=> setForm({...form, course: e.target.value})} />
+                            <Input size="sm" type="text" value={form.graduationYear} label="Graduation Year" onChange={(e)=> setForm({...form, graduationYear: e.target.value})} />
+                            <Input size="sm" type="text" value={form.panel} label="Panel" onChange={(e)=> setForm({...form, panel: e.target.value})} />
+                        </div>
+                    ) : (
+                        <div className="space-y-2">
+                            <p className="text-xs text-neutral-400 uppercase tracking-wide">Department</p>
+                            <p className="text-sm font-medium dark:text-white">
+                                {branch} {course && `• ${course}`} {graduationYear && `• ${graduationYear}`} {panel && `• Panel ${panel}`}
+                            </p>
+                        </div>
+                    )
                 }
             </div>
 
-            <div className="flex flex-col gap-4 w-full">
+            {/* Personal Info */}
+            <div className="w-full">
                 {
-                    edit ? <Input size="sm" type="text" value={form.resumeLink} label="Resume Link" onChange={(e)=> setForm({...form, resumeLink: e.target.value})} /> 
-                    : resumeLink && (
-                        
-                    <Link
-                        href={resumeLink}
-                        target="_blank"
-                        className="flex items-center gap-4 text-sky-600 font-semibold hover:underline"
-                    >
-                        <FileText className="w-5 h-5" />
-                        Resume
-                    </Link>
-                )}
+                    edit ? (
+                        <div className="flex flex-col gap-4">
+                            <Input size="sm" type="text" value={form.gender} label="Gender" onChange={(e)=> setForm({...form, gender: e.target.value})} />
+                            <Input size="sm" type="text" value={form.phoneNumber} label="Phone Number" onChange={(e)=> setForm({...form, phoneNumber: e.target.value})} />
+                            <Input size="sm" type="date" value={form.dateOfBirth} label="Date of Birth" onChange={(e)=> setForm({...form, dateOfBirth: e.target.value})} />
+                        </div>
+                    ) : (
+                        <div className="space-y-2">
+                            <p className="text-xs text-neutral-400 uppercase tracking-wide">Personal Info</p>
+                            <div className="space-y-1.5">
+                                {gender && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">Gender:</span> {gender}</p>}
+                                {phoneNumber && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">Phone:</span> {phoneNumber}</p>}
+                                {dateOfBirth && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">DOB:</span> {dateOfBirth}</p>}
+                            </div>
+                        </div>
+                    )
+                }
             </div>
-            { edit && 
-                <Button onClick={handleSave} className="px-4 w-full">
-                    {isLoading ? "Saving..." : (
-                        <>
-                            Save
-                        </>
-                    )}
-                </Button>
-            }
-            {error && <p className="text-red-500 text-sm">{error}</p>}
-            
+
+            {/* Resume Link */}
+            <div className="w-full">
+                {
+                    edit ? (
+                        <Input size="sm" type="text" value={form.resumeLink} label="Resume Link" onChange={(e)=> setForm({...form, resumeLink: e.target.value})} />
+                    ) : resumeLink && (
+                        <Link
+                            href={resumeLink}
+                            target="_blank"
+                            className="inline-flex items-center gap-2 text-sky-600 dark:text-sky-400 font-medium hover:underline text-sm"
+                        >
+                            <FileText className="w-4 h-4" />
+                            View Resume
+                        </Link>
+                    )
+                }
+            </div>
+
+            {/* Save Button & Error */}
+            { edit && (
+                <div className="pt-2">
+                    <Button onClick={handleSave} className="px-4 w-full">
+                        {isLoading ? "Saving..." : "Save Changes"}
+                    </Button>
+                    {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+                </div>
+            )}
         </div>
     </Card>
   )

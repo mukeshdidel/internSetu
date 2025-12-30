@@ -74,10 +74,9 @@ const Skills = ({skills}: {skills: Skill[]}) => {
     }, [])
 
   return (
-    <Card className="flex flex-col  justify-between gap-4 p-4 md:p-8 border border-neutral-300 dark:border-neutral-600 overflow-visible">
-        
-        <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xs font-extrabold uppercase md:mb-6 ml-2">
+    <Card className="flex flex-col justify-between gap-4 p-6 border border-neutral-300 dark:border-neutral-600 overflow-visible">
+        <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
                 Skills
             </h3> 
             <Button variant="ghost" className="px-4" onClick={() => {

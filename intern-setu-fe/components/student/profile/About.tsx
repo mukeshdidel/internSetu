@@ -38,10 +38,10 @@ const About = ({ about }: { about: string | null }) => {
   }
 
   return (
-    <Card className="p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xs font-extrabold uppercase md:mb-6 ml-2">
-                Skills
+    <Card className="p-6 border border-neutral-300 dark:border-neutral-600">
+        <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
+                About
             </h3> 
             <Button variant="ghost" className="px-4" onClick={() => {
                 if(edit) {

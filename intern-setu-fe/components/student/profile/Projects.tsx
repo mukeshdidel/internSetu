@@ -10,23 +10,18 @@ const Projects = ({ projects}: {projects: Project[]}) => {
 
 
   return (
-    <Card className="p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        
+    <Card className="p-6 border border-neutral-300 dark:border-neutral-600">
         {
             isModalOpen && <AddProjectModal onClose={() => setIsModalOpen(false)} />
         }
 
-        <div className='flex justify-between items-center '> 
-            <h3 className="text-xl ">
+        <div className='flex justify-between items-center mb-6'> 
+            <h3 className="text-xs font-extrabold uppercase tracking-wider">
                 Projects
             </h3>
-            <div className="">
-                { 
-                    <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
-                        + Add New Project
-                    </Button>
-                }
-            </div>
+            <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
+                + Add New Project
+            </Button>
         </div>
          
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
