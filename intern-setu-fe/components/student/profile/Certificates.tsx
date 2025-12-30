@@ -5,15 +5,37 @@ import Tag from "@/components/ui/Tag"
 import { Certificate } from "@/lib/features/profile/profileSlice"
 import { Award, ExternalLink } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+import AddCertificateModel from "./AddCertificateModel"
 
 
 
 const Certificates = ({certificates}: {certificates: Certificate[]}) => {
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+
+
   return (
     <Card className="p-4 md:p-8 border border-neutral-300 dark:border-neutral-600">
-        <h3 className="text-xl font-bold flex items-center gap-3 mb-6 dark:text-white">
-            Certifications
-        </h3>
+
+        {
+            isModalOpen && <AddCertificateModel onClose={() => setIsModalOpen(false)} />
+        }
+        <div className='flex justify-between items-center '> 
+
+            <h3 className="text-xl ">
+                certificates
+            </h3>
+            <div className="">
+                { 
+                    <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
+                        + Add New Certificate
+                    </Button>
+                }
+            </div>
+        </div>
+
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             {certificates.map((cert) => (

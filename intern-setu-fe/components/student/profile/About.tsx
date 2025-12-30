@@ -1,4 +1,5 @@
 "use client"
+import { callBackend } from "@/actions/backend-proxy";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
@@ -13,7 +14,22 @@ const About = ({ about }: { about: string | null }) => {
   const [aboutText, setAboutText] = useState(about || "");
 
   const handleSave = async () => {
+    if(aboutText.trim() === "") {
+      return;
+    }
 
+    try {
+      const res = await callBackend("/student/profile/about?about=" + encodeURIComponent(aboutText), "PUT")
+      if(!res.success) {
+        throw new Error(res.data || "Failed to update about section");
+      }
+    }
+    catch (error) {
+      console.error("Failed to update about section:", error);
+    }
+    finally {
+      setEdit(false);
+    }
   }
 
   const handleCancel = () => {

@@ -45,7 +45,7 @@ const Page = () => {
 
             <div className="lg:col-span-3 space-y-4">
                 <About about={profile.about}  />
-                <Projects projects={profile.projects} edit={edit} />
+                <Projects projects={profile.projects} />
                 <Certificates certificates={profile.certificates}  />
             </div>
         </div>

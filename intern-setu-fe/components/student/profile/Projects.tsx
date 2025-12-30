@@ -4,7 +4,7 @@ import { Project } from '@/lib/features/profile/profileSlice'
 import { useState } from 'react'
 import AddProjectModal from './AddProjectModel'
 
-const Projects = ({ projects, edit }: {projects: Project[], edit: boolean}) => {
+const Projects = ({ projects}: {projects: Project[]}) => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -21,8 +21,8 @@ const Projects = ({ projects, edit }: {projects: Project[], edit: boolean}) => {
                 Projects
             </h3>
             <div className="">
-                {
-                    edit && <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
+                { 
+                    <Button variant="secondary" className='px-4' onClick={()=>setIsModalOpen(true)}>
                         + Add New Project
                     </Button>
                 }
@@ -31,7 +31,7 @@ const Projects = ({ projects, edit }: {projects: Project[], edit: boolean}) => {
          
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
   
-            {projects.map((project) => (
+        {projects.map((project) => (
             <Card
                 key={project.id}
                 className="p-6 bg-neutral-300 border-neutral-200 dark:bg-neutral-700 dark:border-neutral-600" 
