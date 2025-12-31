@@ -2,7 +2,7 @@
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Tag from "@/components/ui/Tag"
-import { Certificate } from "@/lib/features/profile/profileSlice"
+import { Certificate } from "@/lib/features/profile/types"
 import { Award, ExternalLink } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"

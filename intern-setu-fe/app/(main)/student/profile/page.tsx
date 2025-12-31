@@ -1,7 +1,7 @@
 "use client";
 
 import { useAppSelector } from "@/lib/hooks";
-import { selectProfile } from "@/lib/features/profile/profileSlice";
+import { selectStudentProfile } from "@/lib/features/profile/studentProfileSlice";
 import HeaderSection from "@/components/student/profile/HeaderSection";
 import Identity from "@/components/student/profile/Identity";
 import Skills from "@/components/student/profile/Skills";
@@ -13,8 +13,9 @@ import { useState } from "react";
 
 const Page = () => {
 
-  const profileData = useAppSelector(selectProfile);
+  const profileData = useAppSelector(selectStudentProfile);
   const [edit, setEdit] = useState(false);
+ 
   if (!profileData || !profileData.profile) {
     return (
       <div className="flex items-center justify-center min-h-[80vh]">

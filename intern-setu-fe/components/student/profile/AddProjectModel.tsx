@@ -4,6 +4,8 @@ import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
+import { addProject } from "@/lib/features/profile/studentProfileSlice"
+import { useAppDispatch } from "@/lib/hooks"
 import { X } from "lucide-react"
 import { useState } from "react"
 
@@ -14,21 +16,24 @@ const AddProjectModel = ({ onClose}: { onClose: () => void }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const dispatch = useAppDispatch();
+
+
+
     const handleSubmit = async () => {
         try {
             if(isLoading) return;
             setIsLoading(true);
             setError(null);
-            if(!name) {
-                
-                return;
+            if(!name) {    
+               return;
             }
             if(!description) {
                 // show error
                 return;
             }
 
-            const res = await callBackend("student/project", "POST", {
+            const res = await callBackend("student/profile/project", "POST", {
                 name,
                 description
             })
@@ -36,6 +41,10 @@ const AddProjectModel = ({ onClose}: { onClose: () => void }) => {
             if(!res.success) {
                 throw new Error("Failed to add project");
             }
+
+            console.log(res.data);
+            dispatch(addProject(res.data))
+            
 
             onClose();
         }

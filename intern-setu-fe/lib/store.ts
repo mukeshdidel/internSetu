@@ -1,10 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
-import profileReducer from './features/profile/profileSlice'
+import studentProfileReducer from './features/profile/studentProfileSlice'
+import tpoProfileReducer from './features/profile/tpoProfileSlice'
+import teacherProfileReducer from './features/profile/teacherProfileSlice'
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-      profile: profileReducer
+      studentProfile: studentProfileReducer,
+      tpoProfile: tpoProfileReducer,
+      teacherProfile: teacherProfileReducer,
     }
   })
 }

@@ -3,7 +3,7 @@ import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
-import {  updateAbout, updateBranch, updateCourse, updateDateOfBirth, updateGender, updateGraduationYear, updatePanel, updatePhoneNumber, updatePrn, updateResumeLink } from "@/lib/features/profile/profileSlice"
+import {  updateAbout, updateBranch, updateCourse, updateDateOfBirth, updateGender, updateGraduationYear, updatePanel, updatePhoneNumber, updatePrn, updateResumeLink } from "@/lib/features/profile/studentProfileSlice"
 import { useAppDispatch } from "@/lib/hooks"
 import { Edit, FileText, Save, X } from "lucide-react"
 import Link from "next/link"
@@ -112,7 +112,6 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
         </div>
 
         <div className="space-y-6">
-            {/* PRN Number */}
             <div className="w-full">
                 {
                     edit ? (
@@ -128,7 +127,6 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                 }
             </div>
 
-            {/* Department Info */}
             <div className="w-full">
                 {
                     edit ? (
@@ -149,7 +147,6 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                 }
             </div>
 
-            {/* Personal Info */}
             <div className="w-full">
                 {
                     edit ? (
@@ -171,7 +168,6 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                 }
             </div>
 
-            {/* Resume Link */}
             <div className="w-full">
                 {
                     edit ? (
@@ -189,7 +185,6 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                 }
             </div>
 
-            {/* Save Button & Error */}
             { edit && (
                 <div className="pt-2">
                     <Button onClick={handleSave} className="px-4 w-full">

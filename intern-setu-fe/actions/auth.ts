@@ -47,5 +47,15 @@ const loginAction = async (formData: {email: string, password: string}) => {
     }
 }
 
+const logoutAction = async () => {
+    const cookieStore = await cookies();
+    
+    cookieStore.set("token", "", {
+        path: '/',
+        maxAge: 0 
+    });
 
-export {loginAction}
+    redirect("/login");
+};
+
+export {loginAction, logoutAction};

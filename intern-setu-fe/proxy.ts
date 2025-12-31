@@ -15,7 +15,7 @@ export const proxy = async (req: NextRequest) => {
     const token = req.cookies.get("token")?.value;
     const { pathname } = req.nextUrl;
 
-    const isPublicPath = ["/login", "/register/student", "/register/company", "/"].includes(pathname);
+    const isPublicPath = ["/login", "/accept-invite", "/register/student", "/register/company", "/"].includes(pathname);
 
     if(!token) {
         if(!isPublicPath) 

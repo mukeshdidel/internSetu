@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import NotificationDropDown from "./NotificationDropDown";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { callBackend } from "@/actions/backend-proxy";
-import { selectFirstLetterOfEmail, setProfile } from "@/lib/features/profile/profileSlice";
+import { selectActiveFirstLetterOfEmail } from "@/lib/features/profile/selectors";
+import { setTpoProfile } from "@/lib/features/profile/tpoProfileSlice";
+import { setStudentProfile } from "@/lib/features/profile/studentProfileSlice";
+import { setTeacherProfile } from "@/lib/features/profile/teacherProfileSlice";
 
 
 const Topbar = () => {
@@ -19,7 +22,7 @@ const Topbar = () => {
 
   const dispatch = useAppDispatch();
 
-  const firstLetterOfEmail = useAppSelector(selectFirstLetterOfEmail);
+  const firstLetterOfEmail = useAppSelector(selectActiveFirstLetterOfEmail);
 
   useEffect(()=>{
     const handleClickOutside = (event: MouseEvent) => {
@@ -49,8 +52,16 @@ const Topbar = () => {
     try {
       const res = await callBackend("/me")
       if(!res.success) throw new Error(res.data);
-      
-      dispatch(setProfile(res.data));
+
+      if (res.data.role === "STUDENT") {
+        dispatch(setStudentProfile(res.data));
+      }
+      else if (res.data.role === "COLLEGE_ADMIN" || res.data.role === "TPO") {        
+        dispatch(setTpoProfile(res.data));
+      }
+      else if (res.data.role === "TEACHER") {        
+        dispatch(setTeacherProfile(res.data));
+      }
 
     } catch (error) {
       console.error("Error fetching profile:", error);

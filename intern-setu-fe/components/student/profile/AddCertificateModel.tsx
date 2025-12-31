@@ -4,6 +4,8 @@ import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
+import { addCertificate } from "@/lib/features/profile/studentProfileSlice"
+import { useAppDispatch } from "@/lib/hooks"
 import { X } from "lucide-react"
 import { useState } from "react"
 
@@ -16,6 +18,8 @@ const AddCertificateModel = ({ onClose}: { onClose: () => void }) => {
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const dispatch = useAppDispatch();
 
     const handleSubmit = async () => {
         try {
@@ -41,7 +45,7 @@ const AddCertificateModel = ({ onClose}: { onClose: () => void }) => {
                 return;
             }
 
-            const res = await callBackend("student/certificate", "POST", {
+            const res = await callBackend("student/profile/certificate", "POST", {
                 name,
                 issuedBy,
                 issuedDate,
@@ -52,6 +56,7 @@ const AddCertificateModel = ({ onClose}: { onClose: () => void }) => {
                 throw new Error("Failed to add project");
             }
 
+            dispatch(addCertificate(res.data))
             onClose();
         }
         catch (error) {
@@ -78,7 +83,7 @@ const AddCertificateModel = ({ onClose}: { onClose: () => void }) => {
                 <div className="flex flex-col justify-center mt-4 gap-4">
                     <Input type="text" onChange={(e)=> setName(e.target.value)} value={name} label="Certificate Name" placeholder="Enter certificate name"/>
                     <Input type="text" onChange={(e)=> setIssuedBy(e.target.value)} value={issuedBy} label="Issued By" placeholder="Enter issuer name"/>
-                    <Input type="text" onChange={(e)=> setIssuedDate(e.target.value)} value={issuedDate} label="Issued Date" placeholder="Enter issued date"/>
+                    <Input type="date" onChange={(e)=> setIssuedDate(e.target.value)} value={issuedDate} label="Issued Date" placeholder="Enter issued date"/>
                     <Input type="text" onChange={(e)=> setUrl(e.target.value)} value={url} label="Certificate URL" placeholder="Enter certificate URL"/>
                     <Button className="mt-2" onClick={handleSubmit}>Add Certificate</Button>
                 </div>
