@@ -41,6 +41,7 @@ public class SecurityConfig {
                         .requestMatchers("/college-admin/**").hasRole("COLLEGE_ADMIN")
                         .requestMatchers("/super-admin/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/company/**").hasRole("HR")
+                        .requestMatchers("/teacher/**").hasRole("TEACHER")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)

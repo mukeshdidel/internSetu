@@ -1,4 +1,7 @@
 package com.mukesh.internSetuBe.repository;
 
-public interface TeacherRepo {
+import com.mukesh.internSetuBe.models.Teacher;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TeacherRepo extends JpaRepository<Teacher, Long> {
 }

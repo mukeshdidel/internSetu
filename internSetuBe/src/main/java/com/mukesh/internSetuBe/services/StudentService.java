@@ -1,14 +1,23 @@
 package com.mukesh.internSetuBe.services;
 
 
+import com.mukesh.internSetuBe.dto.request.CertificatePostReqDto;
+import com.mukesh.internSetuBe.dto.request.ProjectPostReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
+import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
+import com.mukesh.internSetuBe.dto.response.ProjectPostResDto;
 import com.mukesh.internSetuBe.models.*;
 import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import com.mukesh.internSetuBe.repository.*;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.nio.file.attribute.UserPrincipal;
 import java.util.Objects;
@@ -24,6 +33,8 @@ public class StudentService {
     private final StudentSkillRepo studentSkillRepo;
     private final StudentSocialLinksRepo studentSocialLinksRepo;
     private final SocialMediaPlatformRepo socialMediaPlatformRepo;
+    private final ProjectRepo projectRepo;
+    private final CertificateRepo certificateRepo;
 
     public void updateProfileIdentity(StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
 
@@ -91,4 +102,64 @@ public class StudentService {
         studentSocialLink.setLink(link);
         return;
     }
+
+    public void updateAbout(String about) {
+        User user = userService.getCurrentUser(User.class);
+        Student student = user.getStudentProfile();
+        student.setAbout(about);
+        studentRepo.save(student);
+        return;
+    }
+
+    public ProjectPostResDto addProject(@Valid ProjectPostReqDto projectPostReqDto) {
+        User user = userService.getCurrentUser(User.class);
+        Project project = projectRepo.save(
+                Project.builder()
+                        .student(user.getStudentProfile())
+                        .name(projectPostReqDto.getName())
+                        .description(projectPostReqDto.getDescription())
+                        .build()
+        );
+        return ProjectPostResDto
+                .builder()
+                .id(project.getId())
+                .description(project.getDescription())
+                .name(project.getName())
+                .build();
+    }
+
+    @Transactional
+    public void deleteProject(Long id) {
+        User user = userService.getCurrentUser(User.class);
+        projectRepo.deleteByIdAndStudent(id, user.getStudentProfile());
+    }
+
+    public CertificatePostResDto addCertificate(@Valid CertificatePostReqDto certificatePostReqDto) {
+        User user = userService.getCurrentUser(User.class);
+        Certificate certificate = certificateRepo.save(
+                Certificate.builder()
+                        .issuedBy(certificatePostReqDto.getIssuedBy())
+                        .issuedDate(certificatePostReqDto.getIssuedDate())
+                        .name(certificatePostReqDto.getName())
+                        .student(user.getStudentProfile())
+                        .url(certificatePostReqDto.getUrl())
+                        .build()
+        );
+        return CertificatePostResDto
+                .builder()
+                .id(certificate.getId())
+                .name(certificate.getName())
+                .issuedBy(certificate.getIssuedBy())
+                .issuedDate(certificate.getIssuedDate())
+                .url(certificate.getUrl())
+                .build();
+    }
+
+    @Transactional
+    public void deleteCertificate(Long id){
+        User user = userService.getCurrentUser(User.class);
+        certificateRepo.deleteByIdAndStudent(id, user.getStudentProfile());
+        return;
+    }
+
 }

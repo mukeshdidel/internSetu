@@ -1,7 +1,9 @@
 package com.mukesh.internSetuBe.controllers;
 
+import com.mukesh.internSetuBe.dto.request.CollegeAdminIdentityPutReqDto;
 import com.mukesh.internSetuBe.enums.Role;
 import com.mukesh.internSetuBe.services.AuthService;
+import com.mukesh.internSetuBe.services.CollegeAdminService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 public class CollegeAdminController {
 
     private final AuthService authService;
+    private final CollegeAdminService collegeAdminService;
 
 
     @GetMapping("/invite/teacher")
@@ -25,6 +28,12 @@ public class CollegeAdminController {
     public ResponseEntity<String> inviteTpo(@Valid @RequestParam String email){
         authService.inviteStaff(email, Role.TPO);
         return ResponseEntity.ok("invitation sent to tpo's email");
+    }
+
+    @PutMapping("/profile/identity")
+    public String updateIdentity(@Valid @RequestBody CollegeAdminIdentityPutReqDto collegeAdminIdentityPutReqDto) {
+        collegeAdminService.updateIdentity(collegeAdminIdentityPutReqDto);
+        return "updated identity";
     }
 
 }

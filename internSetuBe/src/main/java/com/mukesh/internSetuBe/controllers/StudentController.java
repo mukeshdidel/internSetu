@@ -1,10 +1,16 @@
 package com.mukesh.internSetuBe.controllers;
 
 
+import com.mukesh.internSetuBe.dto.request.CertificatePostReqDto;
+import com.mukesh.internSetuBe.dto.request.ProjectPostReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
+import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
+import com.mukesh.internSetuBe.dto.response.ProjectPostResDto;
 import com.mukesh.internSetuBe.services.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -50,5 +56,33 @@ public class StudentController {
     public String deleteSocial(@PathVariable Long id) {
         studentService.removeSocial(id);
         return "link deleted";
+    }
+
+    @PutMapping("/profile/about")
+    public String updateAbout(@RequestParam String about) {
+        studentService.updateAbout(about);
+        return "about updated";
+    }
+
+    @PostMapping("/profile/project")
+    public ResponseEntity<ProjectPostResDto> addProject(@Valid @RequestBody ProjectPostReqDto projectPostReqDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.addProject(projectPostReqDto));
+    }
+
+    @DeleteMapping("/profile/project/{id}")
+    public String deleteProject(@PathVariable Long id){
+        studentService.deleteProject(id);
+        return "project deleted";
+    }
+
+    @PostMapping("/profile/certificate")
+    public ResponseEntity<CertificatePostResDto> addCertificate(@Valid @RequestBody CertificatePostReqDto certificatePostReqDto) {
+        return  ResponseEntity.status(HttpStatus.CREATED).body(studentService.addCertificate(certificatePostReqDto));
+    }
+
+    @DeleteMapping("/profile/certificate/{id}")
+    public String deleteCertificate(@PathVariable Long id) {
+        studentService.deleteCertificate(id);
+        return "certificate deleted";
     }
 }

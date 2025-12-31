@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.CredentialsExpiredException;
@@ -44,6 +45,10 @@ public class AuthService {
     private final InvitationRepo invitationRepo;
     private final PlacementCellRepo placementCellRepo;
     private final CompanyRepo companyRepo;
+    private final TeacherRepo teacherRepo;
+
+    @Value("${frontend.url}")
+    private String frontendUrl;
 
 
 
@@ -216,7 +221,7 @@ public class AuthService {
                         .build()
         );
 
-        String link = "http://localhost:8080/api/v1/auth/accept-invite?token=" + token;
+        String link = frontendUrl + "/accept-invite?token=" + token;
         String subject = "Invitation for inter setu";
         String body = "invite link to join intern setu "  + link;
 
@@ -267,11 +272,9 @@ public class AuthService {
     @Transactional
     public void acceptInvite(AcceptInviteReqDto acceptInviteReqDto)  {
         Invitation invitation = invitationRepo.findByToken(acceptInviteReqDto.getToken()).orElseThrow(()-> new EntityNotFoundException("invitation not found with token"));
-
         if(invitation.isExpired()){
             throw new CredentialsExpiredException("the token is expired");
         }
-
         User user = userRepo.save(
                 User
                         .builder()
@@ -281,7 +284,6 @@ public class AuthService {
                         .isActive(true)
                         .build()
         );
-
         if(invitation.getRole() == Role.COLLEGE_ADMIN || invitation.getRole() == Role.TPO) {
             PlacementCell tpo = placementCellRepo.save(
                     PlacementCell
@@ -292,8 +294,8 @@ public class AuthService {
             );
         }
         else if(invitation.getRole() == Role.TEACHER) {
-            Student student = studentRepo.save(
-                    Student
+            Teacher teacher = teacherRepo.save(
+                    Teacher
                             .builder()
                             .user(user)
                             .college(invitation.getCollege())

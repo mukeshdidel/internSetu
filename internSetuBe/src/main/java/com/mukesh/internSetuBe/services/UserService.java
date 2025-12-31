@@ -2,18 +2,13 @@ package com.mukesh.internSetuBe.services;
 
 
 import com.mukesh.internSetuBe.dto.response.*;
-import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import com.mukesh.internSetuBe.projection.UserProjection;
 import com.mukesh.internSetuBe.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -46,7 +41,6 @@ public class UserService {
     private Object mapProfile(UserProjection user) {
         return switch (user.getRole()) {
 
-
             case STUDENT -> StudentDto
                     .builder()
                     .id(user.getStudentProfile().getId())
@@ -70,7 +64,7 @@ public class UserService {
                     .projects(user.getStudentProfile().getProjects().stream().map(project -> ProjectDto
                             .builder()
                             .id(project.getId())
-                            .name(project.getDescription())
+                            .name(project.getName())
                             .description(project.getDescription())
                             .build()
                     ).toList())
@@ -96,6 +90,27 @@ public class UserService {
                             .build()
                     ).toList())
                     .build();
+
+            case COLLEGE_ADMIN, TPO -> TpoDto
+                    .builder()
+                    .id(user.getPlacementCellProfile().getId())
+                    .employeeId(user.getPlacementCellProfile().getEmployeeId())
+                    .designation(user.getPlacementCellProfile().getDesignation())
+                    .phoneNumber(user.getPlacementCellProfile().getPhoneNumber())
+                    .cabinLocation(user.getPlacementCellProfile().getCabinLocation())
+                    .build();
+
+            case TEACHER -> TeacherDto
+                    .builder()
+                    .id(user.getTeacherProfile().getId())
+                    .employeeId(user.getTeacherProfile().getEmployeeId())
+                    .designation(user.getTeacherProfile().getDesignation())
+                    .department(user.getTeacherProfile().getDepartment())
+                    .specialization(user.getTeacherProfile().getSpecialization())
+                    .phoneNumber(user.getTeacherProfile().getPhoneNumber())
+                    .cabinLocation(user.getTeacherProfile().getCabinLocation())
+                    .build();
+
             default -> null;
         };
     }
