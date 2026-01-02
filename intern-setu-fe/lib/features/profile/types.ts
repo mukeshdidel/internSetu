@@ -75,6 +75,11 @@ interface BaseProfile {
   role: UserRole;
 }
 
+export interface EmployerProfile {
+  id: number;
+  linkedinProfile: string | null;
+}
+
 export interface StudentProfileState extends BaseProfile {
   profile: StudentProfile | null;
 }
@@ -85,6 +90,11 @@ export interface TpoProfileState extends BaseProfile {
 
 export interface TeacherProfileState extends BaseProfile {
   profile: TeacherProfile | null;
+}
+
+export interface EmployerProfileState extends BaseProfile {
+  role: "HR" | "RECRUITER";
+  profile: EmployerProfile | null;
 }
 
 export interface CollegeAdminProfile {

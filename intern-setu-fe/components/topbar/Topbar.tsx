@@ -10,6 +10,8 @@ import { selectActiveFirstLetterOfEmail } from "@/lib/features/profile/selectors
 import { setTpoProfile } from "@/lib/features/profile/tpoProfileSlice";
 import { setStudentProfile } from "@/lib/features/profile/studentProfileSlice";
 import { setTeacherProfile } from "@/lib/features/profile/teacherProfileSlice";
+import { setEmployerProfile } from "@/lib/features/profile/employerProfileSlice";
+import { toggleSidebar } from "@/lib/features/uiState/sidebarSlice";
 
 
 const Topbar = () => {
@@ -23,6 +25,8 @@ const Topbar = () => {
   const dispatch = useAppDispatch();
 
   const firstLetterOfEmail = useAppSelector(selectActiveFirstLetterOfEmail);
+
+
 
   useEffect(()=>{
     const handleClickOutside = (event: MouseEvent) => {
@@ -62,6 +66,9 @@ const Topbar = () => {
       else if (res.data.role === "TEACHER") {        
         dispatch(setTeacherProfile(res.data));
       }
+      else if (res.data.role === "HR" || res.data.role === "RECRUITER") {
+        dispatch(setEmployerProfile(res.data));
+      }
 
     } catch (error) {
       console.error("Error fetching profile:", error);
@@ -74,10 +81,11 @@ const Topbar = () => {
 
 
   return (
-    <div className="flex justify-between items-center px-2 lg:px-4 py-2  bg-white dark:bg-black  backdrop-blur-md">
+    <div className="flex justify-between items-center px-2 lg:px-4 py-2  bg-white dark:bg-black  backdrop-blur-md relative">
+
       <div className="flex gap-2 items-center">
         <Button variant="ghost" 
-          onClick={() => {}}
+          onClick={() => dispatch(toggleSidebar())}
         >
           <Menu />
         </Button>

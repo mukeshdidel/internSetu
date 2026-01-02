@@ -2,6 +2,8 @@ import { configureStore } from '@reduxjs/toolkit'
 import studentProfileReducer from './features/profile/studentProfileSlice'
 import tpoProfileReducer from './features/profile/tpoProfileSlice'
 import teacherProfileReducer from './features/profile/teacherProfileSlice'
+import employerProfileReducer from './features/profile/employerProfileSlice'
+import sidebarReducer from './features/uiState/sidebarSlice'
 
 export const makeStore = () => {
   return configureStore({
@@ -9,6 +11,8 @@ export const makeStore = () => {
       studentProfile: studentProfileReducer,
       tpoProfile: tpoProfileReducer,
       teacherProfile: teacherProfileReducer,
+      employerProfile: employerProfileReducer,
+      sidebar: sidebarReducer,
     }
   })
 }
