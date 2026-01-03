@@ -48,6 +48,9 @@ public class College {
     @OneToMany(mappedBy = "college", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<PlacementCell> placementCells;
 
+    @OneToMany(mappedBy = "college", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<InternshipPosting> internshipPostings;
+
 
 
 

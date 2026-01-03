@@ -1,4 +1,7 @@
 package com.mukesh.internSetuBe.enums;
 
-public class IntershipStatus {
+public enum InternshipStatus {
+    PENDING,
+    LIVE,
+    CLOSED
 }

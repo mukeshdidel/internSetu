@@ -168,7 +168,7 @@ public class AuthService {
                 Company
                         .builder()
                         .name(companyRegisterReqDto.getCompanyName())
-                        .HrEmail(user.getEmail())
+                        .hrEmail(user.getEmail())
                         .build()
         );
 
@@ -236,17 +236,14 @@ public class AuthService {
     @Transactional
     public void inviteRecruiter(String email) {
         User currentUser = userService.getCurrentUser(User.class);
-
         if(userRepo.existsByEmail(email)){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
         }
-
         Company company = companyRepo.findByHrEmail(currentUser.getEmail()).orElseThrow(()-> new EntityNotFoundException("can't find company with hrEmail"));
 
         if(invitationRepo.existsByCompanyIdAndEmail( company.getId() , email)){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "invitation with email and college already exists");
         }
-
         String token = UUID.randomUUID().toString();
         LocalDateTime expiresAt = LocalDateTime.now().plusHours(48);
 

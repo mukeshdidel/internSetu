@@ -111,6 +111,12 @@ public class UserService {
                     .cabinLocation(user.getTeacherProfile().getCabinLocation())
                     .build();
 
+            case HR, RECRUITER -> EmployerDto
+                    .builder()
+                    .id(user.getEmployerProfile().getId())
+                    .linkedinProfile(user.getEmployerProfile().getLinkedinProfile())
+                    .build();
+
             default -> null;
         };
     }

@@ -1,4 +1,8 @@
 package com.mukesh.internSetuBe.enums;
 
-public class CompanyCollegeVerificationStatus {
+public enum CompanyCollegeVerificationStatus {
+    PENDING,
+    APPROVED,
+    REJECTED,
+    BLACKLISTED
 }

@@ -10,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -41,11 +42,13 @@ public class Company {
 
     private Boolean isVerified; // ill use it somewhere idk yet, might use it to give a blue tick to companies
 
-    private String HrEmail;
+    private String hrEmail;
 
     private String linkedinProfile;
 
 
+    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<InternshipPosting> internshipPostings;
 
 
 }

@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.enums;
 
-public enum JobLocationType {
+public enum IntershipLocationType {
     REMOTE,
     ON_SITE,
     HYBRID
