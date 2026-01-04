@@ -50,5 +50,8 @@ public class Company {
     @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<InternshipPosting> internshipPostings;
 
+    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<CompanyCollegeVerification> companyCollegeVerifications;
+
 
 }

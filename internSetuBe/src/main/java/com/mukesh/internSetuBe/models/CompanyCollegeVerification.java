@@ -27,7 +27,7 @@ public class CompanyCollegeVerification {
     private Company company;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "verified_By_user_id", nullable = false)
+    @JoinColumn(name = "verified_By_user_id")
     private User verifiedByUser;
 
     private String docs;
