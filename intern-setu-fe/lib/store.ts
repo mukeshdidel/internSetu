@@ -4,6 +4,7 @@ import tpoProfileReducer from './features/profile/tpoProfileSlice'
 import teacherProfileReducer from './features/profile/teacherProfileSlice'
 import employerProfileReducer from './features/profile/employerProfileSlice'
 import sidebarReducer from './features/uiState/sidebarSlice'
+import employerReducer from './features/employer/employerSlice'
 
 export const makeStore = () => {
   return configureStore({
@@ -13,6 +14,7 @@ export const makeStore = () => {
       teacherProfile: teacherProfileReducer,
       employerProfile: employerProfileReducer,
       sidebar: sidebarReducer,
+      employer: employerReducer,
     }
   })
 }

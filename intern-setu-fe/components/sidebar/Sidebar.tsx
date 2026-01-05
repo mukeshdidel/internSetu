@@ -17,7 +17,8 @@ import {
     Settings,
     HelpCircle,
     X,
-    Menu
+    Menu,
+    Building
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -82,7 +83,11 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
         }
     ],
     HR: [
-        { items: [{ name: "Dashboard", href: "/hr/dashboard", icon: <LayoutDashboard /> }] },
+        { items: [
+                { name: "Dashboard", href: "/hr/dashboard", icon: <LayoutDashboard /> },
+                { name: "Colleges", href: "/hr/colleges", icon: <Building /> }
+            ]
+        },
         {
             label: "Team",
             items: [

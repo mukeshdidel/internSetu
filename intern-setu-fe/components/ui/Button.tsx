@@ -8,9 +8,10 @@ interface ButtonProps {
     onClick: MouseEventHandler<HTMLButtonElement>
     variant?: "outline" | "primary" | "secondary" | "ghost"
     size?: "sm" | "md" | "lg"
+    disabled?: boolean
 }
 
-const Button = ({children, className, onClick, variant = "primary", size = "md"}: ButtonProps) => {
+const Button = ({children, className, onClick, variant = "primary", size = "md", disabled = false}: ButtonProps) => {
     const variants = new Map<string, string>([
         ["outline", 
             `border border-neutral-400 hover:bg-neutral-200 text-neutral-900
@@ -43,6 +44,7 @@ const Button = ({children, className, onClick, variant = "primary", size = "md"}
         <button 
             className={className}
             onClick={onClick}
+            disabled={disabled}
         >
         {children}
         </button>
