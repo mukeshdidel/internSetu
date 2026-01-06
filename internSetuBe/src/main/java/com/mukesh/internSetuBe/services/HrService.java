@@ -2,7 +2,7 @@ package com.mukesh.internSetuBe.services;
 
 
 import com.mukesh.internSetuBe.dto.request.CompanyCollegeVerificationPostReqDto;
-import com.mukesh.internSetuBe.dto.response.HrCollegesGetReqDto;
+import com.mukesh.internSetuBe.dto.response.EmployerCollegesGetResDto;
 import com.mukesh.internSetuBe.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.models.College;
 import com.mukesh.internSetuBe.models.Company;
@@ -12,7 +12,6 @@ import com.mukesh.internSetuBe.repository.CollegeRepo;
 import com.mukesh.internSetuBe.repository.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.repository.CompanyRepo;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +24,7 @@ public class HrService {
     private final CollegeRepo collegeRepo;
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
 
-    public HrCollegesGetReqDto verificationRequestToCollege(CompanyCollegeVerificationPostReqDto companyCollegeVerificationPostReqDto) {
+    public EmployerCollegesGetResDto verificationRequestToCollege(CompanyCollegeVerificationPostReqDto companyCollegeVerificationPostReqDto) {
         User user = userService.getCurrentUser(User.class);
 
         Company company = companyRepo.findByHrEmail(user.getEmail()).orElseThrow(()-> new EntityNotFoundException("company not found with hr"));
@@ -40,7 +39,7 @@ public class HrService {
                         .status(CompanyCollegeVerificationStatus.PENDING)
                         .build()
         );
-        return HrCollegesGetReqDto
+        return EmployerCollegesGetResDto
                 .builder()
                 .id(companyCollegeVerification.getCollege().getId())
                 .name(companyCollegeVerification.getCollege().getName())

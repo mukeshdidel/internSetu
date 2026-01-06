@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.mukesh.internSetuBe.enums.IndustryType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -38,7 +39,8 @@ public class Company {
 
     private String description;
 
-    private String industryType;
+    @Enumerated(EnumType.STRING)
+    private IndustryType industryType;
 
     private Boolean isVerified; // ill use it somewhere idk yet, might use it to give a blue tick to companies
 

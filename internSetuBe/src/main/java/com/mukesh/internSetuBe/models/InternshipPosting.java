@@ -2,7 +2,7 @@ package com.mukesh.internSetuBe.models;
 
 
 import com.mukesh.internSetuBe.enums.InternshipStatus;
-import com.mukesh.internSetuBe.enums.IntershipLocationType;
+import com.mukesh.internSetuBe.enums.InternshipLocationType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -34,7 +34,7 @@ public class InternshipPosting {
 
     private Double salary;
 
-    private IntershipLocationType location;
+    private InternshipLocationType location;
 
     private String duration;
 

@@ -2,7 +2,7 @@ package com.mukesh.internSetuBe.controllers;
 
 
 import com.mukesh.internSetuBe.dto.request.CompanyCollegeVerificationPostReqDto;
-import com.mukesh.internSetuBe.dto.response.HrCollegesGetReqDto;
+import com.mukesh.internSetuBe.dto.response.EmployerCollegesGetResDto;
 import com.mukesh.internSetuBe.services.HrService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ public class HrController {
     private final HrService hrService;
 
     @PostMapping("/verification-request-to-college")
-    public ResponseEntity<HrCollegesGetReqDto> verificationRequestToCollege(@Valid @RequestBody CompanyCollegeVerificationPostReqDto companyCollegeVerificationPostReqDto) {
+    public ResponseEntity<EmployerCollegesGetResDto> verificationRequestToCollege(@Valid @RequestBody CompanyCollegeVerificationPostReqDto companyCollegeVerificationPostReqDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(hrService.verificationRequestToCollege(companyCollegeVerificationPostReqDto));
     }
 
