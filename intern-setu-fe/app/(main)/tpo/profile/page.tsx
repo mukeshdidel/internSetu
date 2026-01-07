@@ -2,8 +2,8 @@
 
 import { useAppSelector } from "@/lib/hooks";
 import { selectTpoProfile } from "@/lib/features/profile/tpoProfileSlice";
-import HeaderSection from "@/components/student/profile/HeaderSection";
-import TpoDetails from "@/components/tpo/profile/TpoDetails";
+import HeaderSection from "@/app/(main)/student/profile/HeaderSection";
+import TpoDetails from "@/app/(main)/tpo/profile/TpoDetails";
 
 const Page = () => {
 

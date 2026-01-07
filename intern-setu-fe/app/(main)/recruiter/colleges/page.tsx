@@ -1,4 +1,4 @@
-import EmployerColleges from '@/components/employer/profile/EmployerColleges'
+import EmployerColleges from '@/app/(main)/recruiter/colleges/EmployerColleges'
 import React from 'react'
 
 const page = () => {

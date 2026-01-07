@@ -98,7 +98,12 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
         { items: [{ name: "Profile", href: "/hr/profile", icon: <User /> }] },
     ],
     RECRUITER: [
-        { items: [{ name: "Dashboard", href: "/recruiter/dashboard", icon: <LayoutDashboard /> }] },
+        { items: [
+            { name: "Dashboard", href: "/recruiter/dashboard", icon: <LayoutDashboard /> },
+            { name: "Colleges", href: "/recruiter/colleges", icon: <Building /> }
+            ] 
+        },
+        
         {
             label: "Work",
             items: [

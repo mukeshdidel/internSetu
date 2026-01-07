@@ -1,5 +1,5 @@
 import { callBackend } from "@/actions/backend-proxy";
-import StudentRegisterForm from "@/components/StudnetRegisterForm";
+import StudentRegisterForm from "./StudnetRegisterForm";
 import Card from "@/components/ui/Card"
 
 

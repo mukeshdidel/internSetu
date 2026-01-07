@@ -1,5 +1,5 @@
 "use client"
-import LoginForm from "@/components/LoginForm"
+import LoginForm from "./LoginForm"
 import Card from "@/components/ui/Card"
 import Link from "next/dist/client/link"
 

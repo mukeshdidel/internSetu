@@ -1,9 +1,8 @@
 "use client"
 import { useState } from "react";
-import DropDownmenu from "./ui/DropDownmenu"
-import Input from "./ui/Input"
-import Button from "./ui/Button";
-import axiosApi from "@/config/axiosConfig";
+import DropDownmenu from "@/components/ui/DropDownmenu";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
 import Link from "next/dist/client/link";
 import { callBackend } from "@/actions/backend-proxy";
 

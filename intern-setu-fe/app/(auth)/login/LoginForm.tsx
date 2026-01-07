@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react";
-import Input from "./ui/Input"
-import Button from "./ui/Button";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
 import { loginAction } from "@/actions/auth";
 
 type FormState = {

@@ -1,7 +1,8 @@
+import EmployerInternships from "@/app/(main)/recruiter/internships/EmployerInternships"
 
 const page = () => {
   return (
-    <div>page</div>
+    <EmployerInternships />
   )
 }
 

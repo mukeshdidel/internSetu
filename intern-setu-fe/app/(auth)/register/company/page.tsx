@@ -1,4 +1,4 @@
-import CompanyRegisterForm from "@/components/CompanyRegisterForm";
+import CompanyRegisterForm from "./CompanyRegisterForm";
 import Card from "@/components/ui/Card"
 
 

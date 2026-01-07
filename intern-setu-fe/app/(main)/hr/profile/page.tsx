@@ -1,7 +1,7 @@
 "use client"
 
-import HeaderSection from "@/components/student/profile/HeaderSection"
-import EmployerDetails from "@/components/employer/profile/EmployerDetails"
+import HeaderSection from "@/app/(main)/student/profile/HeaderSection"
+import EmployerDetails from "@/app/(main)/recruiter/profile/EmployerDetails"
 import { useAppSelector } from "@/lib/hooks"
 import { selectEmployerProfile } from "@/lib/features/profile/employerProfileSlice"
 

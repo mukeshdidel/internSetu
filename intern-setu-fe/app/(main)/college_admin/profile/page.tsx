@@ -2,9 +2,8 @@
 
 import { useAppSelector } from "@/lib/hooks";
 import { selectTpoProfile } from "@/lib/features/profile/tpoProfileSlice";
-import HeaderSection from "@/components/student/profile/HeaderSection";
-import AdminDetails from "@/components/collegeAdmin/profile/AdminDetails";
-import { useState } from "react";
+import HeaderSection from "@/app/(main)/student/profile/HeaderSection";
+import AdminDetails from "./AdminDetails";
 
 const Page = () => {
 

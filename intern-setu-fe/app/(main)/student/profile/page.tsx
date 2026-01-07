@@ -2,13 +2,13 @@
 
 import { useAppSelector } from "@/lib/hooks";
 import { selectStudentProfile } from "@/lib/features/profile/studentProfileSlice";
-import HeaderSection from "@/components/student/profile/HeaderSection";
-import Identity from "@/components/student/profile/Identity";
-import Skills from "@/components/student/profile/Skills";
-import Socials from "@/components/student/profile/Socials";
-import About from "@/components/student/profile/About";
-import Projects from "@/components/student/profile/Projects";
-import Certificates from "@/components/student/profile/Certificates";
+import HeaderSection from "@/app/(main)/student/profile/HeaderSection";
+import Identity from "@/app/(main)/student/profile/Identity";
+import Skills from "@/app/(main)/student/profile/Skills";
+import Socials from "@/app/(main)/student/profile/Socials";
+import About from "@/app/(main)/student/profile/About";
+import Projects from "@/app/(main)/student/profile/Projects";
+import Certificates from "@/app/(main)/student/profile/Certificates";
 import { useState } from "react";
 
 const Page = () => {

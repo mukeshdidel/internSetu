@@ -2,8 +2,8 @@
 
 import { useAppSelector } from "@/lib/hooks";
 import { selectTeacherProfile } from "@/lib/features/profile/teacherProfileSlice";
-import HeaderSection from "@/components/student/profile/HeaderSection";
-import TeacherDetails from "@/components/teacher/profile/TeacherDetails";
+import HeaderSection from "@/app/(main)/student/profile/HeaderSection";
+import TeacherDetails from "@/app/(main)/teacher/profile/TeacherDetails";
 
 const Page = () => {
 

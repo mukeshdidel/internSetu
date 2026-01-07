@@ -33,6 +33,7 @@ const Input = ({label, value, onChange, type = "text", placeholder, className, e
     <div className="">
         {label && <p className={` ${labelSizeClasses[size]}`}>{label}</p>}
         <input 
+
             type={type} 
             className={`
               border border-gray-300 dark:border-gray-600 rounded-full

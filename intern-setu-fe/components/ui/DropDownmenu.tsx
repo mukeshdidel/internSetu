@@ -12,9 +12,11 @@ interface DropDownmenuProps {
     isSearchable?: boolean;
     isError?: boolean;
     error?: string;
+    label?: string;
+    size?: "sm" | "md" | "lg";
 }   
 
-const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className, listClassName, isSearchable, isError, error, }: DropDownmenuProps) => {
+const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className, listClassName, isSearchable, isError, error, label, size = "md" }: DropDownmenuProps) => {
 
     const [filteredOptions, setFilteredOptions] = useState(optoins);
     const [dropDownOpen, setDropdownOpen] = useState(false);
@@ -60,12 +62,19 @@ const DropDownmenu = ({optoins, onSelect, selectedValue, placeholder, className,
         setDropdownOpen(false);
     }
 
+    const labelSizeClasses = {
+        sm: "text-sm px-2",
+        md: "text-md px-4 font-medium",
+        lg: "text-lg px-6 font-semibold"
+    }
+
     return (
         <div className="relative" ref={containerRef}>
+            {label && <p className={` ${labelSizeClasses[size]}`}>{label}</p>}
             <input 
                 type="text" 
                 placeholder={isError ? error : placeholder} 
-                className={`border border-gray-300 dark:border-gray-600 rounded-full p-2 w-full ${className} ${isError && "border-red-500"}`}
+                className={`border border-gray-300 dark:border-gray-600 rounded-full  mt-1 p-2 w-full ${className} ${isError && "border-red-500"}`}
                 onChange={handleChange}
                 readOnly={!isSearchable}
                 value={inputValue}
