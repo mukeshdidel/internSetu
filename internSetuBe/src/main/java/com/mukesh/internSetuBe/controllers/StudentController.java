@@ -6,6 +6,7 @@ import com.mukesh.internSetuBe.dto.request.ProjectPostReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
 import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
 import com.mukesh.internSetuBe.dto.response.ProjectPostResDto;
+import com.mukesh.internSetuBe.dto.response.StudentInternshipGetResDto;
 import com.mukesh.internSetuBe.services.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -13,12 +14,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/student")
 public class StudentController {
 
     private final StudentService studentService;
+
+
+    // profile --------------------------------------------------------------------------------------------------------
 
     @PutMapping("/profile/identity")
     public String updateProfile(@Valid @RequestBody StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
@@ -85,4 +91,15 @@ public class StudentController {
         studentService.deleteCertificate(id);
         return "certificate deleted";
     }
+
+
+
+    // internships -----------------------------------------------------------------------------------------------------
+
+    @GetMapping("/internship")
+    public ResponseEntity<List<StudentInternshipGetResDto>> getInternships() {
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.getInternships());
+    }
+
+
 }

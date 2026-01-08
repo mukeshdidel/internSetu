@@ -34,4 +34,5 @@ public class PlacementCell {
 
     private String cabinLocation;
 
+
 }

@@ -2,7 +2,9 @@ package com.mukesh.internSetuBe.services;
 
 
 import com.mukesh.internSetuBe.dto.request.EmployerInternshipPostReqDto;
+import com.mukesh.internSetuBe.dto.response.CollegeDto;
 import com.mukesh.internSetuBe.dto.response.EmployerCollegesGetResDto;
+import com.mukesh.internSetuBe.dto.response.EmployerInternshipGetResDto;
 import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.models.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.models.InternshipPosting;
@@ -12,6 +14,7 @@ import com.mukesh.internSetuBe.repository.InternshipPostingRepo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -66,5 +69,36 @@ public class EmployerService {
                         .build()
         );
 
+    }
+
+    public List<EmployerInternshipGetResDto> getInternships() {
+        User user = userService.getCurrentUser(User.class);
+
+        return user.getEmployerProfile().getCompany().getInternshipPostings()
+                .stream().map(
+                        internshipPosting ->
+                           EmployerInternshipGetResDto
+                                   .builder()
+                                   .id(internshipPosting.getId())
+                                   .college(
+                                           CollegeDto
+                                                   .builder()
+                                                   .id(internshipPosting.getCollege().getId())
+                                                   .name(internshipPosting.getCollege().getName())
+                                                   .address(internshipPosting.getCollege().getAddress())
+                                                   .website(internshipPosting.getCollege().getWebsite())
+                                                   .emailDomain(internshipPosting.getCollege().getEmailDomain())
+                                                   .build()
+                                   )
+                                   .title(internshipPosting.getTitle())
+                                   .description(internshipPosting.getDescription())
+                                   .salary(internshipPosting.getSalary())
+                                   .location(internshipPosting.getLocation())
+                                   .deadline(internshipPosting.getDeadline())
+                                   .duration(internshipPosting.getDuration())
+                                   .startDate(internshipPosting.getStartDate())
+                                   .status(internshipPosting.getStatus())
+                                   .build()
+                ).toList();
     }
 }

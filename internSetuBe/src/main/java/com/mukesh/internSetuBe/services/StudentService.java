@@ -5,7 +5,10 @@ import com.mukesh.internSetuBe.dto.request.CertificatePostReqDto;
 import com.mukesh.internSetuBe.dto.request.ProjectPostReqDto;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
 import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
+import com.mukesh.internSetuBe.dto.response.CompanyDto;
 import com.mukesh.internSetuBe.dto.response.ProjectPostResDto;
+import com.mukesh.internSetuBe.dto.response.StudentInternshipGetResDto;
+import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.models.*;
 import com.mukesh.internSetuBe.projection.UserOnlyProjection;
 import com.mukesh.internSetuBe.repository.*;
@@ -13,13 +16,9 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.hibernate.DuplicateMappingException;
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
-import java.nio.file.attribute.UserPrincipal;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -35,6 +34,7 @@ public class StudentService {
     private final SocialMediaPlatformRepo socialMediaPlatformRepo;
     private final ProjectRepo projectRepo;
     private final CertificateRepo certificateRepo;
+    private final InternshipPostingRepo internshipPostingRepo;
 
     public void updateProfileIdentity(StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
 
@@ -162,4 +162,37 @@ public class StudentService {
         return;
     }
 
+    public List<StudentInternshipGetResDto> getInternships() {
+        User user = userService.getCurrentUser(User.class);
+
+        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByCollegeAndStatus(user.getStudentProfile().getCollege(), InternshipStatus.LIVE);
+
+        return internshipPostings.stream().map(
+                internship -> StudentInternshipGetResDto
+                        .builder()
+                        .id(internship.getId())
+                        .title(internship.getTitle())
+                        .description(internship.getDescription())
+                        .salary(internship.getSalary())
+                        .location(internship.getLocation())
+                        .duration(internship.getDuration())
+                        .startDate(internship.getStartDate())
+                        .deadline(internship.getDeadline())
+                        .company(
+                                CompanyDto
+                                        .builder()
+                                        .id(internship.getCompany().getId())
+                                        .name(internship.getCompany().getName())
+                                        .websiteUrl(internship.getCompany().getWebsiteUrl())
+                                        .location(internship.getCompany().getLocation())
+                                        .description(internship.getCompany().getDescription())
+                                        .industryType(internship.getCompany().getIndustryType())
+                                        .isVerified(internship.getCompany().getIsVerified())
+                                        .hrEmail(internship.getCompany().getHrEmail())
+                                        .linkedinProfile(internship.getCompany().getLinkedinProfile())
+                                        .build()
+                        )
+                        .build()
+        ).toList();
+    }
 }

@@ -3,12 +3,17 @@ package com.mukesh.internSetuBe.services;
 
 import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostReqDto;
 import com.mukesh.internSetuBe.dto.request.TpoIdentityPutReqDto;
+import com.mukesh.internSetuBe.dto.response.CompanyDto;
 import com.mukesh.internSetuBe.dto.response.TpoCompanyGetReqDto;
+import com.mukesh.internSetuBe.dto.response.TpoInternshipGetReqDto;
+import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.models.CompanyCollegeVerification;
+import com.mukesh.internSetuBe.models.InternshipPosting;
 import com.mukesh.internSetuBe.models.PlacementCell;
 import com.mukesh.internSetuBe.models.User;
 import com.mukesh.internSetuBe.repository.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.repository.CompanyRepo;
+import com.mukesh.internSetuBe.repository.InternshipPostingRepo;
 import com.mukesh.internSetuBe.repository.PlacementCellRepo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
@@ -26,6 +31,7 @@ public class TpoService {
     private final PlacementCellRepo placementCellRepo;
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
     private final CompanyRepo companyRepo;
+    private final InternshipPostingRepo internshipPostingRepo;
 
     public void updateIdentity(TpoIdentityPutReqDto tpoIdentityPutReqDto) {
         User user = userService.getCurrentUser(User.class);
@@ -77,6 +83,49 @@ public class TpoService {
 
         companyCollegeVerificationRepo.save(companyCollegeVerification);
 
+        return;
+    }
+
+    public List<TpoInternshipGetReqDto> getInternships() {
+        User user = userService.getCurrentUser(User.class);
+
+        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByCollege(user.getPlacementCellProfile().getCollege());
+
+        return internshipPostings.stream().map(
+                internship ->
+                        TpoInternshipGetReqDto
+                                .builder()
+                                .id(internship.getId())
+                                .title(internship.getTitle())
+                                .description(internship.getDescription())
+                                .salary(internship.getSalary())
+                                .location(internship.getLocation())
+                                .duration(internship.getDuration())
+                                .startDate(internship.getStartDate())
+                                .deadline(internship.getDeadline())
+                                .status(internship.getStatus())
+                                .company(
+                                        CompanyDto
+                                                .builder()
+                                                .id(internship.getCompany().getId())
+                                                .name(internship.getCompany().getName())
+                                                .websiteUrl(internship.getCompany().getWebsiteUrl())
+                                                .location(internship.getCompany().getLocation())
+                                                .description(internship.getCompany().getDescription())
+                                                .industryType(internship.getCompany().getIndustryType())
+                                                .isVerified(internship.getCompany().getIsVerified())
+                                                .hrEmail(internship.getCompany().getHrEmail())
+                                                .linkedinProfile(internship.getCompany().getLinkedinProfile())
+                                                .build()
+                                )
+                                .build()
+        ).toList();
+
+    }
+
+    public void updateInternshipStatus(Long id, InternshipStatus status) {
+        User user = userService.getCurrentUser(User.class);
+        internshipPostingRepo.updateStatusByIdAndTpo(status, id, user.getPlacementCellProfile().getCollege());
         return;
     }
 }

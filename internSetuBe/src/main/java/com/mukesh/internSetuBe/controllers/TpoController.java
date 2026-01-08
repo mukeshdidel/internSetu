@@ -4,6 +4,8 @@ package com.mukesh.internSetuBe.controllers;
 import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostReqDto;
 import com.mukesh.internSetuBe.dto.request.TpoIdentityPutReqDto;
 import com.mukesh.internSetuBe.dto.response.TpoCompanyGetReqDto;
+import com.mukesh.internSetuBe.dto.response.TpoInternshipGetReqDto;
+import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.services.TpoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -35,5 +37,16 @@ public class TpoController {
     public String verifyCompany(@Valid @RequestBody CollegeCompanyVerifyPostReqDto collegeCompanyVerifyPostReqDto, @PathVariable Long id) {
         tpoService.verifyCompany(id, collegeCompanyVerifyPostReqDto);
         return "verification done";
+    }
+
+    @GetMapping("/internship")
+    public ResponseEntity<List<TpoInternshipGetReqDto>> getInternships(){
+        return ResponseEntity.status(HttpStatus.OK).body(tpoService.getInternships());
+    }
+
+    @PostMapping("/internship/{id}/status")
+    public String updateInternshipStatus(@RequestParam InternshipStatus status, @PathVariable Long id) {
+        tpoService.updateInternshipStatus(id, status);
+        return "status updated";
     }
 }
