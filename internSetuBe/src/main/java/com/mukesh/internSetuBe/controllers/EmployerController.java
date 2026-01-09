@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.request.EmployerInternshipPostReqDto;
+import com.mukesh.internSetuBe.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.dto.response.EmployerCollegesGetResDto;
 import com.mukesh.internSetuBe.dto.response.EmployerInternshipGetResDto;
 import com.mukesh.internSetuBe.services.EmployerService;
@@ -27,8 +27,8 @@ public class EmployerController {
     }
 
     @PostMapping("/internship")
-    public String postInternship(@Valid @RequestBody EmployerInternshipPostReqDto employerInternshipPostReqDto) {
-        employerService.postInternship(employerInternshipPostReqDto);
+    public String postInternship(@Valid @RequestBody EmployerInternshipPostRequest employerInternshipPostRequest) {
+        employerService.postInternship(employerInternshipPostRequest);
         return "posted";
     }
 

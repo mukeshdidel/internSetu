@@ -1,8 +1,8 @@
 package com.mukesh.internSetuBe.controllers;
 
-import com.mukesh.internSetuBe.dto.request.CollegeAdminIdentityPutReqDto;
-import com.mukesh.internSetuBe.enums.Role;
-import com.mukesh.internSetuBe.services.AuthService;
+import com.mukesh.internSetuBe.dto.request.CollegeAdminIdentityPutRequest;
+import com.mukesh.internSetuBe.modules.identity.entity.Role;
+import com.mukesh.internSetuBe.modules.identity.service.AuthService;
 import com.mukesh.internSetuBe.services.CollegeAdminService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +31,8 @@ public class CollegeAdminController {
     }
 
     @PutMapping("/profile/identity")
-    public String updateIdentity(@Valid @RequestBody CollegeAdminIdentityPutReqDto collegeAdminIdentityPutReqDto) {
-        collegeAdminService.updateIdentity(collegeAdminIdentityPutReqDto);
+    public String updateIdentity(@Valid @RequestBody CollegeAdminIdentityPutRequest collegeAdminIdentityPutRequest) {
+        collegeAdminService.updateIdentity(collegeAdminIdentityPutRequest);
         return "updated identity";
     }
 

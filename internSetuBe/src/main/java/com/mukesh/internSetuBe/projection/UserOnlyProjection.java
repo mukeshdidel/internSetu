@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.projection;
 
-import com.mukesh.internSetuBe.enums.Role;
+import com.mukesh.internSetuBe.modules.identity.entity.Role;
 
 import java.time.LocalDateTime;
 

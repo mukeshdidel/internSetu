@@ -1,16 +1,9 @@
 package com.mukesh.internSetuBe.dto.response;
 
-
-import lombok.Builder;
-import lombok.Data;
-
-@Builder
-@Data
-public class CollegeDto {
-    private Long id;
-    private String name;
-    private String address;
-    private String website;
-    private String emailDomain;
-
-}
+public record CollegeDto(
+        Long id,
+        String name,
+        String address,
+        String website,
+        String emailDomain
+) {}

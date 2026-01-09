@@ -1,9 +1,9 @@
 package com.mukesh.internSetuBe.projection;
 
-import com.mukesh.internSetuBe.enums.Role;
+import com.mukesh.internSetuBe.modules.identity.entity.Role;
 import com.mukesh.internSetuBe.models.Employer;
 import com.mukesh.internSetuBe.models.PlacementCell;
-import com.mukesh.internSetuBe.models.Student;
+import com.mukesh.internSetuBe.modules.student.entity.Student;
 import com.mukesh.internSetuBe.models.Teacher;
 
 public interface UserProjection {

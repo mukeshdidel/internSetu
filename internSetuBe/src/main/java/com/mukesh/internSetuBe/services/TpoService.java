@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.services;
 
 
-import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostReqDto;
+import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.dto.request.TpoIdentityPutReqDto;
 import com.mukesh.internSetuBe.dto.response.CompanyDto;
 import com.mukesh.internSetuBe.dto.response.TpoCompanyGetReqDto;
@@ -10,7 +10,8 @@ import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.models.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.models.InternshipPosting;
 import com.mukesh.internSetuBe.models.PlacementCell;
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.modules.identity.entity.User;
+import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.repository.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.repository.CompanyRepo;
 import com.mukesh.internSetuBe.repository.InternshipPostingRepo;
@@ -18,7 +19,6 @@ import com.mukesh.internSetuBe.repository.PlacementCellRepo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -70,15 +70,15 @@ public class TpoService {
         ).toList();
     }
 
-    public void verifyCompany(Long id, @Valid CollegeCompanyVerifyPostReqDto collegeCompanyVerifyPostReqDto) {
+    public void verifyCompany(Long id, @Valid CollegeCompanyVerifyPostRequest collegeCompanyVerifyPostRequest) {
         User user = userService.getCurrentUser(User.class);
         CompanyCollegeVerification companyCollegeVerification = companyCollegeVerificationRepo.findByCollegeAndCompany(
                 user.getPlacementCellProfile().getCollege(),
                 companyRepo.findById(id).orElseThrow(()-> new EntityNotFoundException("entity not found"))
         ).orElseThrow(()-> new EntityNotFoundException("entity not found"));
 
-        companyCollegeVerification.setStatus(collegeCompanyVerifyPostReqDto.getStatus());
-        companyCollegeVerification.setText(collegeCompanyVerifyPostReqDto.getText());
+        companyCollegeVerification.setStatus(collegeCompanyVerifyPostRequest.getStatus());
+        companyCollegeVerification.setText(collegeCompanyVerifyPostRequest.getText());
         companyCollegeVerification.setVerifiedByUser(user);
 
         companyCollegeVerificationRepo.save(companyCollegeVerification);

@@ -1,15 +1,12 @@
 package com.mukesh.internSetuBe.dto.request;
 
 
-import lombok.Data;
+public record TpoIdentityPutReqDto (
+    String employeeId,
 
-@Data
-public class TpoIdentityPutReqDto {
-    private String employeeId;
+    String designation,
 
-    private String designation;
+    String phoneNumber,
 
-    private String phoneNumber;
-
-    private String cabinLocation;
-}
+    String cabinLocation
+){}

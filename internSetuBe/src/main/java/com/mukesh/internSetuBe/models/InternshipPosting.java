@@ -3,12 +3,14 @@ package com.mukesh.internSetuBe.models;
 
 import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Data
@@ -46,5 +48,21 @@ public class InternshipPosting {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @ManyToMany
+    @JoinTable(
+            name = "posting_required_skills",
+            joinColumns = @JoinColumn(name = "posting_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id")
+    )
+    private List<Skill> requiredSkills;
+
+    @ElementCollection
+    @CollectionTable(name = "internship_questions", joinColumns = @JoinColumn(name = "internship_id"))
+    @Column(name = "question_text")
+    private List<String> applicationQuestions;
+
+    @OneToMany(mappedBy = "internship", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<InternshipApplication> applications;
 
 }

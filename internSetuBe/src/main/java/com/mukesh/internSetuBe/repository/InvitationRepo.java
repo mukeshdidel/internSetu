@@ -1,7 +1,6 @@
 package com.mukesh.internSetuBe.repository;
 
-import com.mukesh.internSetuBe.models.Invitation;
-import jakarta.validation.constraints.NotBlank;
+import com.mukesh.internSetuBe.modules.identity.entity.Invitation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.mukesh.internSetuBe.modules.student.entity.Student;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

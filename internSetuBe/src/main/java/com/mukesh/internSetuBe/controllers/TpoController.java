@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostReqDto;
+import com.mukesh.internSetuBe.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.dto.request.TpoIdentityPutReqDto;
 import com.mukesh.internSetuBe.dto.response.TpoCompanyGetReqDto;
 import com.mukesh.internSetuBe.dto.response.TpoInternshipGetReqDto;
@@ -34,8 +34,8 @@ public class TpoController {
     }
 
     @PostMapping("/company/{id}/verify")
-    public String verifyCompany(@Valid @RequestBody CollegeCompanyVerifyPostReqDto collegeCompanyVerifyPostReqDto, @PathVariable Long id) {
-        tpoService.verifyCompany(id, collegeCompanyVerifyPostReqDto);
+    public String verifyCompany(@Valid @RequestBody CollegeCompanyVerifyPostRequest collegeCompanyVerifyPostRequest, @PathVariable Long id) {
+        tpoService.verifyCompany(id, collegeCompanyVerifyPostRequest);
         return "verification done";
     }
 

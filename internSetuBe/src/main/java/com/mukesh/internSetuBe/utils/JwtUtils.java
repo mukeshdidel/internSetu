@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.utils;
 
 
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.modules.identity.entity.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;

@@ -1,11 +1,14 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.mukesh.internSetuBe.modules.identity.entity.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -39,6 +42,11 @@ public class Teacher {
     private String phoneNumber;
 
     private String cabinLocation;
+
+
+
+    @OneToMany(mappedBy = "approvedByTeacher", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<InternshipApplication> applications;
 
 
 

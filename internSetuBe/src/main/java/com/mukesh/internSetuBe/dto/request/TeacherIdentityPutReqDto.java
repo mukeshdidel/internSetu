@@ -1,21 +1,11 @@
 package com.mukesh.internSetuBe.dto.request;
 
-
-import lombok.Data;
-
-@Data
-public class TeacherIdentityPutReqDto {
-    private String employeeId;
-
-    private String designation;
-
-    private String department;
-
-    private String qualification;
-
-    private String specialization;
-
-    private String phoneNumber;
-
-    private String cabinLocation;
-}
+public record TeacherIdentityPutReqDto(
+        String employeeId,
+        String designation,
+        String department,
+        String qualification,
+        String specialization,
+        String phoneNumber,
+        String cabinLocation
+) {}

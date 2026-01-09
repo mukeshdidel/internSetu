@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.services;
 
-import com.mukesh.internSetuBe.dto.request.CollegeRegisterReqDto;
+import com.mukesh.internSetuBe.dto.request.CollegeRegisterRequest;
 import com.mukesh.internSetuBe.models.College;
 import com.mukesh.internSetuBe.projection.CollegeOnlyProjection;
 import com.mukesh.internSetuBe.repository.CollegeRepo;
@@ -16,17 +16,17 @@ public class CollegeService {
 
     private final CollegeRepo collegeRepo;
 
-    public College createCollege(CollegeRegisterReqDto collegeRegisterReqDto) {
-        if(collegeRepo.existsByEmailDomain(collegeRegisterReqDto.getEmailDomain())){
+    public College createCollege(CollegeRegisterRequest collegeRegisterRequest) {
+        if(collegeRepo.existsByEmailDomain(collegeRegisterRequest.getEmailDomain())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "college with domain already exists");
         }
 
         return collegeRepo.save(
                 College.builder()
-                        .name(collegeRegisterReqDto.getName())
-                        .address(collegeRegisterReqDto.getAddress())
-                        .emailDomain(collegeRegisterReqDto.getEmailDomain())
-                        .website(collegeRegisterReqDto.getWebsite())
+                        .name(collegeRegisterRequest.getName())
+                        .address(collegeRegisterRequest.getAddress())
+                        .emailDomain(collegeRegisterRequest.getEmailDomain())
+                        .website(collegeRegisterRequest.getWebsite())
                         .build()
         );
     }

@@ -1,10 +1,10 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.dto.response.SkillDto;
-import com.mukesh.internSetuBe.dto.response.SocialMediaPlatformDto;
-import com.mukesh.internSetuBe.services.SkillService;
-import com.mukesh.internSetuBe.services.SocialMediaService;
+import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformDto;
+import com.mukesh.internSetuBe.modules.student.service.SkillService;
+import com.mukesh.internSetuBe.modules.student.service.SocialMediaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

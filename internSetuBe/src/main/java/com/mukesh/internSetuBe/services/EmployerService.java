@@ -1,20 +1,19 @@
 package com.mukesh.internSetuBe.services;
 
 
-import com.mukesh.internSetuBe.dto.request.EmployerInternshipPostReqDto;
+import com.mukesh.internSetuBe.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.dto.response.CollegeDto;
 import com.mukesh.internSetuBe.dto.response.EmployerCollegesGetResDto;
 import com.mukesh.internSetuBe.dto.response.EmployerInternshipGetResDto;
 import com.mukesh.internSetuBe.enums.InternshipStatus;
 import com.mukesh.internSetuBe.models.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.models.InternshipPosting;
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.modules.identity.entity.User;
+import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.repository.CollegeRepo;
 import com.mukesh.internSetuBe.repository.InternshipPostingRepo;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -48,7 +47,7 @@ public class EmployerService {
                 ).toList();
     }
 
-    public void postInternship(EmployerInternshipPostReqDto employerInternshipPostReqDto) {
+    public void postInternship(EmployerInternshipPostRequest employerInternshipPostRequest) {
         User user = userService.getCurrentUser(User.class);
 
         internshipPostingRepo.save(
@@ -56,15 +55,15 @@ public class EmployerService {
                         .builder()
                         .company(user.getEmployerProfile().getCompany())
                         .college(
-                                collegeRepo.findById(employerInternshipPostReqDto.getCollegeId()).orElseThrow(()-> new EntityNotFoundException("college not found"))
+                                collegeRepo.findById(employerInternshipPostRequest.getCollegeId()).orElseThrow(()-> new EntityNotFoundException("college not found"))
                         )
-                        .title(employerInternshipPostReqDto.getTitle())
-                        .description(employerInternshipPostReqDto.getDescription())
-                        .salary(employerInternshipPostReqDto.getSalary())
-                        .location(employerInternshipPostReqDto.getLocation())
-                        .duration(employerInternshipPostReqDto.getDuration())
-                        .startDate(employerInternshipPostReqDto.getStartDate())
-                        .deadline(employerInternshipPostReqDto.getDeadline())
+                        .title(employerInternshipPostRequest.getTitle())
+                        .description(employerInternshipPostRequest.getDescription())
+                        .salary(employerInternshipPostRequest.getSalary())
+                        .location(employerInternshipPostRequest.getLocation())
+                        .duration(employerInternshipPostRequest.getDuration())
+                        .startDate(employerInternshipPostRequest.getStartDate())
+                        .deadline(employerInternshipPostRequest.getDeadline())
                         .status(InternshipStatus.PENDING)
                         .build()
         );

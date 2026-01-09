@@ -1,26 +1,14 @@
 package com.mukesh.internSetuBe.dto.response;
 
-
 import com.mukesh.internSetuBe.enums.CompanyCollegeVerificationStatus;
-import lombok.Builder;
-import lombok.Data;
 
-@Data
-@Builder
-public class EmployerCollegesGetResDto {
-    private Long id;
-
-    private String name;
-
-    private String address;
-
-    private String website;
-
-    private String emailDomain;
-
-    private String docs;
-
-    private CompanyCollegeVerificationStatus status;
-
-    private String text;
-}
+public record EmployerCollegesGetResDto(
+        Long id,
+        String name,
+        String address,
+        String website,
+        String emailDomain,
+        String docs,
+        CompanyCollegeVerificationStatus status,
+        String text
+) {}

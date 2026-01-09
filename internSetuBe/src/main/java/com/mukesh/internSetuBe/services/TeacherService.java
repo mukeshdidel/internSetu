@@ -3,7 +3,8 @@ package com.mukesh.internSetuBe.services;
 
 import com.mukesh.internSetuBe.dto.request.TeacherIdentityPutReqDto;
 import com.mukesh.internSetuBe.models.Teacher;
-import com.mukesh.internSetuBe.models.User;
+import com.mukesh.internSetuBe.modules.identity.entity.User;
+import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.repository.TeacherRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

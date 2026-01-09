@@ -1,0 +1,32 @@
+package com.mukesh.internSetuBe.dto.request;
+
+import com.mukesh.internSetuBe.enums.InternshipLocationType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record EmployerInternshipPostRequest(
+        @NotNull(message = "college is required")
+        Long collegeId,
+
+        @NotBlank(message = "title is required")
+        String title,
+
+        String description,
+
+        Double salary,
+
+        InternshipLocationType location,
+
+        String duration,
+
+        LocalDate startDate,
+
+        LocalDateTime deadline,
+
+        List<Long> skills,
+
+        List<String> applicationQuestions
+) {}
