@@ -75,7 +75,7 @@ public class Student {
 
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private List<StudentSocialLinks> studentSocialLinks;
+    private List<StudentSocialLink> studentSocialLinks;
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<InternshipApplication> applications;

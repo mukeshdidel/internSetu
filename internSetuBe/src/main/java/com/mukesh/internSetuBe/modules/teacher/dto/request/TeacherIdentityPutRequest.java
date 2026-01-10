@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.modules.teacher.dto.request;
 
-public record TeacherIdentityPutReqDto(
+public record TeacherIdentityPutRequest(
         String employeeId,
         String designation,
         String department,

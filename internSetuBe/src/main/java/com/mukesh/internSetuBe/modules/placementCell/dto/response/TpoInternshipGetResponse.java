@@ -7,7 +7,7 @@ import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public record TpoInternshipGetReqDto(
+public record TpoInternshipGetResponse(
         Long id,
         CompanyResponse company,
         String title,

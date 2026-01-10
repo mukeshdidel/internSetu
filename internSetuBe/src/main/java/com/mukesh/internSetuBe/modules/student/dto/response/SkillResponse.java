@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.student.dto.response;
 
-public record ProjectPostResDto(
+public record SkillResponse(
         Long id,
-        String name,
-        String description
+        String name
 ) {}
+

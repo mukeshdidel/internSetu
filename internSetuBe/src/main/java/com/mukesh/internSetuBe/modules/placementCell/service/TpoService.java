@@ -2,12 +2,13 @@ package com.mukesh.internSetuBe.modules.placementCell.service;
 
 
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
+import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.identity.entity.UserRepo;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
-import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetReqDto;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
@@ -44,6 +45,7 @@ public class TpoService {
     // mappers
     private final PlacementCellMapper placementCellMapper;
     private final CompanyCollegeVerificationMapper companyCollegeVerificationMapper;
+    private final InternshipMapper internshipMapper;
 
 
     public void updateIdentity(TpoIdentityPutRequest tpoIdentityPutRequest) {
@@ -77,49 +79,19 @@ public class TpoService {
         companyCollegeVerification.setVerifiedByUser(userRepo.getReferenceById(userId));
 
         companyCollegeVerificationRepo.save(companyCollegeVerification);
-        return;
     }
 
-    public List<TpoInternshipGetReqDto> getInternships() {
-        User user = userService.getCurrentUser(User.class);
+    public List<TpoInternshipGetResponse> getInternships() {
+        Long userId = userService.getCurrentUserId();
 
-        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByCollege(user.getPlacementCellProfile().getCollege());
+        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByTpoUserId(userId);
 
-        return internshipPostings.stream().map(
-                internship ->
-                        TpoInternshipGetReqDto
-                                .builder()
-                                .id(internship.getId())
-                                .title(internship.getTitle())
-                                .description(internship.getDescription())
-                                .salary(internship.getSalary())
-                                .location(internship.getLocation())
-                                .duration(internship.getDuration())
-                                .startDate(internship.getStartDate())
-                                .deadline(internship.getDeadline())
-                                .status(internship.getStatus())
-                                .company(
-                                        CompanyResponse
-                                                .builder()
-                                                .id(internship.getCompany().getId())
-                                                .name(internship.getCompany().getName())
-                                                .websiteUrl(internship.getCompany().getWebsiteUrl())
-                                                .location(internship.getCompany().getLocation())
-                                                .description(internship.getCompany().getDescription())
-                                                .industryType(internship.getCompany().getIndustryType())
-                                                .isVerified(internship.getCompany().getIsVerified())
-                                                .hrEmail(internship.getCompany().getHrEmail())
-                                                .linkedinProfile(internship.getCompany().getLinkedinProfile())
-                                                .build()
-                                )
-                                .build()
-        ).toList();
+        return internshipMapper.toTpoInternshipGetResponseList(internshipPostings);
 
     }
 
     public void updateInternshipStatus(Long id, InternshipStatus status) {
-        User user = userService.getCurrentUser(User.class);
-        internshipPostingRepo.updateStatusByIdAndTpo(status, id, user.getPlacementCellProfile().getCollege());
-        return;
+        Long UserId = userService.getCurrentUserId();
+        internshipPostingRepo.updateStatusByIdAndTpoUserId(status, id, UserId);
     }
 }

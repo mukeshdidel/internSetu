@@ -1,16 +1,21 @@
 package com.mukesh.internSetuBe.modules.student.mapper;
 
 
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificateDto;
+import com.mukesh.internSetuBe.modules.employer.mapper.CompanyMapper;
+import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
+import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
+import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
 import com.mukesh.internSetuBe.modules.student.entity.Certificate;
 import com.mukesh.internSetuBe.modules.identity.dto.response.StudentResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.ProjectDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksResponse;
 import com.mukesh.internSetuBe.modules.student.entity.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface StudentMapper {
@@ -22,14 +27,36 @@ public interface StudentMapper {
 
     @Mapping(target = "id", source = "skill.id")
     @Mapping(target = "name", source = "skill.name")
-    SkillDto toSkillDto(StudentSkill studentSkill);
+    SkillResponse toSkillResponse(StudentSkill studentSkill);
+
+    @Mapping(target = "skill", source = "skill")
+    @Mapping(target = "student", source = "student")
+    @Mapping(target = "id", ignore = true)
+    StudentSkill toStudentSkillEntity(Skill skill, Student student);
 
     @Mapping(target = "socialMediaPlatform", source = "socialMediaPlatform")
-    StudentSocialLinksDto toSocialDto(StudentSocialLinks entity);
+    StudentSocialLinksResponse toSocialResponse(StudentSocialLink entity);
 
-    ProjectDto toProjectDto(Project project);
+    @Mapping(target = "student", source = "student")
+    @Mapping(target = "socialMediaPlatform", source = "socialMediaPlatform")
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "link", source = "link")
+    StudentSocialLink toStudentSocialLinkEntity(Student student, SocialMediaPlatform socialMediaPlatform, String link);
 
-    CertificateDto toCertificateDto(Certificate certificate);
+    ProjectResponse toProjectResponse(Project project);
 
-    SocialMediaPlatformDto toPlatformDto(SocialMediaPlatform entity);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "student", source = "student")
+    Project toProjectEntity(ProjectPostRequest request, Student student);
+
+    CertificateResponse toCertificateResponse(Certificate certificate);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "student", source = "student")
+    Certificate toCertificateEntity(CertificatePostRequest request, Student student);
+
+    SocialMediaPlatformResponse toPlatformDto(SocialMediaPlatform entity);
+
+    void updateStudentFromStudentIdentityUpdateRequest(StudentIdentityUpdateRequest request, @MappingTarget Student student);
+
 }

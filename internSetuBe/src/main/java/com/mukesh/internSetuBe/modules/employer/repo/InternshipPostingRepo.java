@@ -24,4 +24,15 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
 
     @Query("SELECT i FROM Employer e JOIN e.company c JOIN FETCH c.internshipPostings i JOIN FETCH e.college WHERE e.id = :userId")
     List<InternshipPosting> findByEmployerUserId(Long userId);
+
+    @Query("SELECT i FROM PlacementCell p JOIN p.college c JOIN FETCH c.internshipPostings i JOIN FETCH i.company WHERE p.id = :userId")
+    List<InternshipPosting> findByTpoUserId(Long userId);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE InternshipPosting i SET i.status = :status WHERE i.id = :id AND i.college IN (SELECT p.college FROM PlacementCell p WHERE p.id = :userId)")
+    void updateStatusByIdAndTpoUserId(InternshipStatus status, Long id, Long userId);
+
+    @Query("SELECT i FROM Student s JOIN s.college c JOIN FETCH c.internshipPostings i JOIN FETCH i.company WHERE s.id = :userId AND i.status = :internshipStatus")
+    List<InternshipPosting> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
 }

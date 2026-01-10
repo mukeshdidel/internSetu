@@ -3,10 +3,10 @@ package com.mukesh.internSetuBe.modules.student.controller;
 
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
-import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.ProjectPostResDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResDto;
+import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.student.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +27,7 @@ public class StudentController {
     // profile --------------------------------------------------------------------------------------------------------
 
     @PutMapping("/profile/identity")
-    public String updateProfile(@Valid @RequestBody StudentIdentityUpdateReqDto studentIdentityUpdateReqDto){
+    public String updateProfile(@Valid @RequestBody StudentIdentityUpdateRequest studentIdentityUpdateReqDto){
         studentService.updateProfileIdentity(studentIdentityUpdateReqDto);
         return "profile updated";
     }
@@ -71,7 +71,7 @@ public class StudentController {
     }
 
     @PostMapping("/profile/project")
-    public ResponseEntity<ProjectPostResDto> addProject(@Valid @RequestBody ProjectPostRequest projectPostRequest) {
+    public ResponseEntity<ProjectResponse> addProject(@Valid @RequestBody ProjectPostRequest projectPostRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.addProject(projectPostRequest));
     }
 
@@ -82,7 +82,7 @@ public class StudentController {
     }
 
     @PostMapping("/profile/certificate")
-    public ResponseEntity<CertificatePostResDto> addCertificate(@Valid @RequestBody CertificatePostRequest certificatePostReqDto) {
+    public ResponseEntity<CertificatePostResponse> addCertificate(@Valid @RequestBody CertificatePostRequest certificatePostReqDto) {
         return  ResponseEntity.status(HttpStatus.CREATED).body(studentService.addCertificate(certificatePostReqDto));
     }
 
@@ -97,7 +97,7 @@ public class StudentController {
     // internships -----------------------------------------------------------------------------------------------------
 
     @GetMapping("/internship")
-    public ResponseEntity<List<StudentInternshipGetResDto>> getInternships() {
+    public ResponseEntity<List<StudentInternshipGetResponse>> getInternships() {
         return ResponseEntity.status(HttpStatus.OK).body(studentService.getInternships());
     }
 

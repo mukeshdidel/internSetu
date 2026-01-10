@@ -4,7 +4,7 @@ package com.mukesh.internSetuBe.modules.placementCell.controller;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
-import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetReqDto;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.placementCell.service.TpoService;
 import jakarta.validation.Valid;
@@ -40,7 +40,7 @@ public class TpoController {
     }
 
     @GetMapping("/internship")
-    public ResponseEntity<List<TpoInternshipGetReqDto>> getInternships(){
+    public ResponseEntity<List<TpoInternshipGetResponse>> getInternships(){
         return ResponseEntity.status(HttpStatus.OK).body(tpoService.getInternships());
     }
 

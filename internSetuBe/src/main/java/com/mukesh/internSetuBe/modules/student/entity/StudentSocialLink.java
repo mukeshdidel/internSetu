@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @Table(
         uniqueConstraints = @UniqueConstraint(columnNames =  {"student_id", "social_media_platform_id" })
 )
-public class StudentSocialLinks {
+public class StudentSocialLink {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

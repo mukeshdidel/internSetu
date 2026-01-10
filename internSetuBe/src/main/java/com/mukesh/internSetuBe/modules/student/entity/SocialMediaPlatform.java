@@ -25,7 +25,7 @@ public class SocialMediaPlatform {
     private String iconUrl;
 
     @OneToMany(mappedBy = "socialMediaPlatform", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private List<StudentSocialLinks> studentSocialLinks;
+    private List<StudentSocialLink> studentSocialLinks;
 
 
 }

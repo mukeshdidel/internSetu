@@ -1,9 +1,10 @@
 package com.mukesh.internSetuBe.modules.student.service;
 
 
-import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformResponse;
 import com.mukesh.internSetuBe.modules.student.entity.SocialMediaPlatform;
 import com.mukesh.internSetuBe.modules.student.entity.SocialMediaPlatformRepo;
+import com.mukesh.internSetuBe.modules.student.mapper.SocialMediaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,16 +16,13 @@ public class SocialMediaService {
 
     private final SocialMediaPlatformRepo socialMediaPlatformRepo;
 
-    public List<SocialMediaPlatformDto> getSocialMedia() {
-        List<SocialMediaPlatform> socials = socialMediaPlatformRepo.findAll();
+    private final SocialMediaMapper socialMediaMapper;
 
-        return socials.stream().map(socialMediaPlatform -> SocialMediaPlatformDto
-                .builder()
-                .id(socialMediaPlatform.getId())
-                .name(socialMediaPlatform.getName())
-                .iconUrl(socialMediaPlatform.getIconUrl())
-                .build()
-        ).toList();
+    public List<SocialMediaPlatformResponse> getSocialMedia() {
+
+        List<SocialMediaPlatform> socials = socialMediaPlatformRepo.findAll();
+        return socialMediaMapper.toResponseList(socials);
+
     }
 
 }

@@ -1,9 +1,9 @@
 package com.mukesh.internSetuBe.modules.identity.dto.response;
 
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificateDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.ProjectDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksResponse;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -20,8 +20,8 @@ public record StudentResponse(
         String panel,
         String about,
         String resumeLink,
-        List<SkillDto> skills,
-        List<ProjectDto> projects,
-        List<CertificateDto> certificates,
-        List<StudentSocialLinksDto> socials
+        List<SkillResponse> skills,
+        List<ProjectResponse> projects,
+        List<CertificateResponse> certificates,
+        List<StudentSocialLinksResponse> socials
 ) implements UserProfile {}

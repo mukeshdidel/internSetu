@@ -5,8 +5,10 @@ import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPo
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -15,7 +17,8 @@ import java.util.List;
 @Mapper(
         componentModel = "spring",
         uses = {
-                CollegeMapper.class
+                CollegeMapper.class,
+                CompanyMapper.class
         }
 )
 public interface InternshipMapper {
@@ -30,8 +33,18 @@ public interface InternshipMapper {
 
 
     // entity -> dto (Internship -> EmployerInternshipGetResponse)
+    @Mapping(target = "college", source = "college")
     EmployerInternshipGetResponse toEmployerInternshipGetResponse(InternshipPosting internshipPosting);
     List<EmployerInternshipGetResponse> toEmployerInternshipGetResponseList(List<InternshipPosting> internshipPostings);
 
+    // entity -> dto (Internship -> TpoInternshipGetResponse)
+    @Mapping(target = "company", source = "company")
+    TpoInternshipGetResponse toTpoInternshipGetResponse(InternshipPosting internshipPosting);
+    List<TpoInternshipGetResponse> toTpoInternshipGetResponseList(List<InternshipPosting> internshipPostings);
+
+    // entity -> dto (Internship -> StudentInternshipGetResponse)
+    @Mapping(target = "company", source = "company")
+    StudentInternshipGetResponse toStudentInternshipGetResponse(InternshipPosting internshipPosting);
+    List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<InternshipPosting> internshipPostings);
 
 }

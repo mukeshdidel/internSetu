@@ -1,8 +1,8 @@
 package com.mukesh.internSetuBe.controllers;
 
 
-import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;
-import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformResponse;
 import com.mukesh.internSetuBe.modules.student.service.SkillService;
 import com.mukesh.internSetuBe.modules.student.service.SocialMediaService;
 import lombok.RequiredArgsConstructor;
@@ -22,12 +22,12 @@ public class PublicController {
 
 
     @GetMapping("/social-media")
-    public ResponseEntity<List<SocialMediaPlatformDto>> getSocialMedia() {
+    public ResponseEntity<List<SocialMediaPlatformResponse>> getSocialMedia() {
         return ResponseEntity.ok(socialMediaService.getSocialMedia());
     }
 
     @GetMapping("/skill")
-    public ResponseEntity<List<SkillDto>> getSkills() {
+    public ResponseEntity<List<SkillResponse>> getSkills() {
         return ResponseEntity.ok(skillService.getSkills());
     }
 }

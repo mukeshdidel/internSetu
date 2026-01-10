@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.teacher.controller;
 
 
-import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutReqDto;
+import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.teacher.service.TeacherService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +18,8 @@ public class TeacherController {
     private final TeacherService teacherService;
 
     @PutMapping("/profile/identity")
-    public String updateIdentity(@Valid @RequestBody TeacherIdentityPutReqDto teacherIdentityPutReqDto) {
-        teacherService.updateIdentity(teacherIdentityPutReqDto);
+    public String updateIdentity(@Valid @RequestBody TeacherIdentityPutRequest teacherIdentityPutRequest) {
+        teacherService.updateIdentity(teacherIdentityPutRequest);
         return "identity updated";
     }
 }

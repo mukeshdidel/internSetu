@@ -2,7 +2,7 @@ package com.mukesh.internSetuBe.modules.student.dto.response;
 
 import java.time.LocalDate;
 
-public record CertificatePostResDto(
+public record CertificatePostResponse(
         Long id,
         String name,
         LocalDate issuedDate,

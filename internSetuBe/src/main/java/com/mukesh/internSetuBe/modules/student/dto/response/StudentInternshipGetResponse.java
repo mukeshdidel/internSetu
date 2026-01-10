@@ -5,7 +5,7 @@ import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public record StudentInternshipGetResDto(
+public record StudentInternshipGetResponse(
         Long id,
         CompanyResponse company,
         String title,

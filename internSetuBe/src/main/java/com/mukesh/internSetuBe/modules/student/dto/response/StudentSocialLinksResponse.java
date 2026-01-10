@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.student.dto.response;
 
-public record StudentSocialLinksDto(
+public record StudentSocialLinksResponse(
         Long id,
-        SocialMediaPlatformDto socialMediaPlatform,
+        SocialMediaPlatformResponse socialMediaPlatform,
         String link
 ) {}
