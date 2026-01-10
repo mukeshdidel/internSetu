@@ -1,15 +1,16 @@
 package com.mukesh.internSetuBe.modules.student.service;
 
 
-import com.mukesh.internSetuBe.dto.request.CertificatePostRequest;
+import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
-import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
-import com.mukesh.internSetuBe.dto.response.CompanyDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResDto;
+import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectPostResDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResDto;
-import com.mukesh.internSetuBe.enums.InternshipStatus;
-import com.mukesh.internSetuBe.models.*;
+import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.student.entity.*;
@@ -182,7 +183,7 @@ public class StudentService {
                         .startDate(internship.getStartDate())
                         .deadline(internship.getDeadline())
                         .company(
-                                CompanyDto
+                                CompanyResponse
                                         .builder()
                                         .id(internship.getCompany().getId())
                                         .name(internship.getCompany().getName())

@@ -1,8 +1,8 @@
 package com.mukesh.internSetuBe.modules.identity.entity;
 
 
-import com.mukesh.internSetuBe.models.College;
-import com.mukesh.internSetuBe.models.Company;
+import com.mukesh.internSetuBe.modules.placementCell.entity.College;
+import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

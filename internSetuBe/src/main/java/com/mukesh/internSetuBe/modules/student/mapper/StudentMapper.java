@@ -1,8 +1,8 @@
 package com.mukesh.internSetuBe.modules.student.mapper;
 
 
-import com.mukesh.internSetuBe.dto.response.CertificateDto;
-import com.mukesh.internSetuBe.models.Certificate;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificateDto;
+import com.mukesh.internSetuBe.modules.student.entity.Certificate;
 import com.mukesh.internSetuBe.modules.identity.dto.response.StudentResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;

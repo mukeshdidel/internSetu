@@ -1,27 +1,30 @@
 package com.mukesh.internSetuBe.modules.identity.service;
 
 
-import com.mukesh.internSetuBe.dto.request.*;
-import com.mukesh.internSetuBe.dto.response.EmployerRegisterResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerRegisterResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.request.CompanyRegisterRequest;
+import com.mukesh.internSetuBe.modules.employer.entity.Company;
+import com.mukesh.internSetuBe.modules.employer.entity.Employer;
+import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
+import com.mukesh.internSetuBe.modules.employer.repo.EmployerRepo;
 import com.mukesh.internSetuBe.modules.identity.dto.request.AcceptInviteRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.response.LoginResponse;
-import com.mukesh.internSetuBe.modules.identity.entity.Invitation;
+import com.mukesh.internSetuBe.modules.identity.entity.*;
 import com.mukesh.internSetuBe.modules.identity.mapper.UserMapper;
+import com.mukesh.internSetuBe.modules.placementCell.entity.CollegeRepo;
+import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
+import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCellRepo;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentRegisterResponse;
-import com.mukesh.internSetuBe.modules.identity.entity.Role;
-import com.mukesh.internSetuBe.exceptions.custom.AccountNotActiveException;
-import com.mukesh.internSetuBe.models.*;
+import com.mukesh.internSetuBe.common.exception.custom.AccountNotActiveException;
 import com.mukesh.internSetuBe.modules.identity.dto.request.InviteRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.request.LoginRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.request.ResetPasswordRequest;
-import com.mukesh.internSetuBe.modules.identity.entity.User;
-import com.mukesh.internSetuBe.modules.identity.entity.UserRepo;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentRegisterRequest;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
 import com.mukesh.internSetuBe.modules.student.entity.StudentRepo;
-import com.mukesh.internSetuBe.projection.UserOnlyProjection;
-import com.mukesh.internSetuBe.repository.*;
-import com.mukesh.internSetuBe.utils.JwtUtils;
+import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
+import com.mukesh.internSetuBe.modules.teacher.entity.TeacherRepo;
+import com.mukesh.internSetuBe.common.utils.JwtUtils;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -37,30 +40,33 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
+    // repos
     private final UserRepo userRepo;
     private final StudentRepo studentRepo;
     private final CollegeRepo collegeRepo;
-    private final EmailService emailService;
-    private final PasswordEncoder passwordEncoder;
-    private final UserService userService;
-    private final AuthenticationManager authenticationManager;
-    private final JwtUtils jwtUtils;
     private final EmployerRepo employerRepo;
     private final InvitationRepo invitationRepo;
     private final PlacementCellRepo placementCellRepo;
     private final CompanyRepo companyRepo;
     private final TeacherRepo teacherRepo;
 
-    // mappers
+    // services
+    private final EmailService emailService;
+    private final PasswordEncoder passwordEncoder;
+    private final UserService userService;
+    private final AuthenticationManager authenticationManager;
+    private final JwtUtils jwtUtils;
 
+
+    // mappers
     private final UserMapper userMapper;
+
 
     @Value("${frontend.url}")
     private String frontendUrl;
@@ -69,15 +75,15 @@ public class AuthService {
 
     @Transactional
     public StudentRegisterResponse registerStudent(StudentRegisterRequest studentRegisterRequest) {
-        Optional<User> existingUser = userRepo.findByEmail(studentRegisterRequest.email(), User.class);
 
-        if(existingUser.isPresent()){
+        if(userRepo.existsByEmail(studentRegisterRequest.email())) {
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with this email already exists");
         }
 
-        College college = collegeRepo.findById(studentRegisterRequest.collegeId()).orElseThrow(()-> new EntityNotFoundException("college with college_id does not exist"));
+        String collegeEmailDomain = collegeRepo.findEmailDomainById(studentRegisterRequest.collegeId())
+                .orElseThrow(()-> new EntityNotFoundException("college with college id: " + studentRegisterRequest.collegeId() + " not found"));
 
-        if(!studentRegisterRequest.email().endsWith(college.getEmailDomain())){
+        if(!studentRegisterRequest.email().endsWith(collegeEmailDomain)){
             throw new BadCredentialsException("The email does not belong to selected college");
         }
 
@@ -89,7 +95,7 @@ public class AuthService {
 
         Student student = studentRepo.save(Student.builder()
                         .user(user)
-                        .college(college)
+                        .college(collegeRepo.getReferenceById(studentRegisterRequest.collegeId()))
                         .prn(studentRegisterRequest.prn())
                         .build()
         );
@@ -149,15 +155,14 @@ public class AuthService {
     }
 
     public void resetPass(@Valid ResetPasswordRequest resetPasswordRequest) {
-        UserOnlyProjection user = userRepo.findByResetPassToken(resetPasswordRequest.resetToken()).orElseThrow(()-> new EntityNotFoundException("user not found with token"));
+        User user = userRepo.findByResetPassToken(resetPasswordRequest.resetToken()).orElseThrow(()-> new EntityNotFoundException("user not found with token"));
         userRepo.updatePasswordByEmail(passwordEncoder.encode(resetPasswordRequest.password()), user.getEmail());
     }
 
     @Transactional
     public EmployerRegisterResponse registerCompany(CompanyRegisterRequest companyRegisterRequest) {
-        Optional<User> existingUser = userRepo.findByEmail(companyRegisterRequest.email(), User.class);
 
-        if(existingUser.isPresent()){
+        if(userRepo.existsByEmail(companyRegisterRequest.email())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with this email already exists");
         }
 
@@ -192,7 +197,7 @@ public class AuthService {
     }
 
     @Transactional
-    public void invite(InviteRequest inviteRequest, Role role) {
+    public void inviteStaff(InviteRequest inviteRequest, Role role) {
         if(userRepo.existsByEmail(inviteRequest.email())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
         }
@@ -200,8 +205,6 @@ public class AuthService {
         if(invitationRepo.existsByCollegeIdAndEmail(inviteRequest.collegeId(), inviteRequest.email())){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "invitation with email and college already exists");
         }
-
-        College college = collegeRepo.findById(inviteRequest.collegeId()).orElseThrow(()-> new EntityNotFoundException("college with college id not found"));
 
         String token = UUID.randomUUID().toString();
         LocalDateTime expiresAt = LocalDateTime.now().plusHours(48);
@@ -213,7 +216,7 @@ public class AuthService {
                         .token(token)
                         .expiresAt(expiresAt)
                         .role(role)
-                        .college(college)
+                        .college(collegeRepo.getReferenceById(inviteRequest.collegeId()))
                         .build()
         );
 
@@ -224,22 +227,26 @@ public class AuthService {
         emailService.sendMail(inviteRequest.email(), subject, body);
     }
 
-    public void inviteStaff(String email, Role role) {
-        User currentUser = userService.getCurrentUser(User.class);
-        invite(new InviteRequest(currentUser.getPlacementCellProfile().getCollege().getId(), email), role);
+    public void inviteTpoOrTeacher(String email, Role role) {
+        Long userId = userService.getCurrentUserId();
+        Long collegeId = collegeRepo.findIdByPlacementCellUserId(userId).orElseThrow(()-> new EntityNotFoundException("placement cell not found for user"));
+        inviteStaff(new InviteRequest(collegeId, email), role);
     }
 
-    @Transactional
+
     public void inviteRecruiter(String email) {
-        User currentUser = userService.getCurrentUser(User.class);
+        Long userId = userService.getCurrentUserId();
+
         if(userRepo.existsByEmail(email)){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "user with email already exists");
         }
-        Company company = companyRepo.findByHrEmail(currentUser.getEmail()).orElseThrow(()-> new EntityNotFoundException("can't find company with hrEmail"));
 
-        if(invitationRepo.existsByCompanyIdAndEmail( company.getId() , email)){
+        Long companyId = companyRepo.findIdByUserId(userId).orElseThrow(()-> new EntityNotFoundException("can't find company with hrEmail"));
+
+        if(invitationRepo.existsByCompanyIdAndEmail(companyId , email)){
             throw new DuplicateMappingException(DuplicateMappingException.Type.ENTITY, "invitation with email and college already exists");
         }
+
         String token = UUID.randomUUID().toString();
         LocalDateTime expiresAt = LocalDateTime.now().plusHours(48);
 
@@ -250,7 +257,7 @@ public class AuthService {
                         .token(token)
                         .expiresAt(expiresAt)
                         .role(Role.RECRUITER)
-                        .company(company)
+                        .company(companyRepo.getReferenceById(companyId))
                         .build()
         );
 

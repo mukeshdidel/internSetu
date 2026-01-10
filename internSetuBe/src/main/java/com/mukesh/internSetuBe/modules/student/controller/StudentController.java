@@ -1,10 +1,10 @@
 package com.mukesh.internSetuBe.modules.student.controller;
 
 
-import com.mukesh.internSetuBe.dto.request.CertificatePostRequest;
+import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.dto.request.StudentIdentityUpdateReqDto;
-import com.mukesh.internSetuBe.dto.response.CertificatePostResDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectPostResDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResDto;
 import com.mukesh.internSetuBe.modules.student.service.StudentService;

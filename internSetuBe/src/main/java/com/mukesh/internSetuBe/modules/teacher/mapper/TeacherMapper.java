@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.teacher.mapper;
 
 
-import com.mukesh.internSetuBe.models.Teacher;
+import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import com.mukesh.internSetuBe.modules.identity.dto.response.TeacherResponse;
 import org.mapstruct.Mapper;
 

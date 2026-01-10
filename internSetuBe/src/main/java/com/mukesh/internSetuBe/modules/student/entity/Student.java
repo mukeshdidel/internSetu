@@ -1,8 +1,7 @@
 package com.mukesh.internSetuBe.modules.student.entity;
 
 
-import com.mukesh.internSetuBe.models.Certificate;
-import com.mukesh.internSetuBe.models.College;
+import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.models.InternshipApplication;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
 import jakarta.persistence.*;
@@ -19,10 +18,10 @@ import java.util.List;
 public class Student {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @OneToOne
+    @MapsId
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 

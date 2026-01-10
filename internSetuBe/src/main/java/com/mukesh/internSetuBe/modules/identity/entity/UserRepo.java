@@ -25,6 +25,7 @@ public interface UserRepo extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);
 
 
+
     @Modifying
     @Transactional
     @Query("UPDATE User u SET u.resetPassToken = :resetPassToken, u.resetPassTokenExpiry = :resetPassTokenExpiry WHERE u.email = :email")
@@ -34,7 +35,7 @@ public interface UserRepo extends JpaRepository<User, Long> {
             @Param("email") String email
     );
 
-    Optional<UserOnlyProjection> findByResetPassToken(String resetPassToken);
+    Optional<User> findByResetPassToken(String resetPassToken);
 
     @Modifying
     @Transactional

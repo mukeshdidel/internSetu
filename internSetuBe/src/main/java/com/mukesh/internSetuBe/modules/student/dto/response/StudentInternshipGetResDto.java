@@ -1,13 +1,13 @@
 package com.mukesh.internSetuBe.modules.student.dto.response;
 
-import com.mukesh.internSetuBe.dto.response.CompanyDto;
-import com.mukesh.internSetuBe.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
+import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record StudentInternshipGetResDto(
         Long id,
-        CompanyDto company,
+        CompanyResponse company,
         String title,
         String description,
         Double salary,

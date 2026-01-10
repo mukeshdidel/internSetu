@@ -3,7 +3,10 @@ package com.mukesh.internSetuBe.modules.identity.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mukesh.internSetuBe.models.*;
+import com.mukesh.internSetuBe.modules.employer.entity.Employer;
+import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
+import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

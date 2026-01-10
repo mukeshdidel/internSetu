@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.modules.identity.dto.response;
 
-import com.mukesh.internSetuBe.dto.response.CertificateDto;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificateDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.SkillDto;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksDto;

@@ -2,7 +2,9 @@ package com.mukesh.internSetuBe.models;
 
 
 import com.mukesh.internSetuBe.enums.ApplicationStatus;
+import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
+import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

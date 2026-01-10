@@ -1,8 +1,8 @@
 package com.mukesh.internSetuBe.modules.identity.controller;
 
 
-import com.mukesh.internSetuBe.dto.request.*;
-import com.mukesh.internSetuBe.dto.response.EmployerRegisterResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerRegisterResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.request.CompanyRegisterRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.request.AcceptInviteRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.response.LoginResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentRegisterResponse;
