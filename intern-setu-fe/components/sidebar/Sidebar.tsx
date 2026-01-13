@@ -120,6 +120,13 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
                 { name: "Invite", href: "/college_admin/invite", icon: <Users /> },
             ],
         },
+        {
+            label: "Verification",
+            items: [
+                { name: "Company Requests", href: "/college_admin/companies", icon: <ShieldCheck /> },
+                { name: "Student Directory", href: "/college_admin/students", icon: <Users /> },
+            ]
+        },
         { items: [{ name: "Profile", href: "/college_admin/profile", icon: <User /> }] },
     ],
     SUPER_ADMIN: [
@@ -132,6 +139,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
                 { name: "Help", href: "/admin/help", icon: <HelpCircle /> },
             ],
         },
+
     ],
     DEFAULT: [
         { items: [{ name: "Home", href: "/", icon: <Home /> }] },

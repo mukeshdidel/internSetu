@@ -3,35 +3,47 @@
 import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
-import { selectHrColleges, setColleges } from "@/lib/features/employer/employerSlice"
-import { useAppDispatch, useAppSelector } from "@/lib/hooks"
 import { Plus, Globe, MapPin, Link2} from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import AddCollegeModal from "./AddCollegeModal"
 import Tag from "@/components/ui/Tag"
 import Link from "next/link"
 
+export interface EmployerCompanyVerification {
+  college: {
+    address: string | null,
+    emailDomain: string | null,
+    id: number,
+    name: string,
+    website: string | null,
+  },
+  docs: string | null,
+  status: "APPROVED" | "PENDING" | "REJECTED" | "BLACKLISTED",
+  text: string | null,
+}
+
 const EmployerColleges = ({ showAddButton = false }: { showAddButton?: boolean }) => {
   const [showAddModal, setShowAddModal] = useState(false)
   const [filter, setFilter] = useState("ALL")
-  const colleges = useAppSelector(selectHrColleges)
-  const dispatch = useAppDispatch()
+  const [companyVerifications, setCompanyVerifications] = useState<EmployerCompanyVerification[]>([])
 
-  const filteredColleges = useMemo(() => {
-    if (filter === "ALL") return colleges
-    return colleges.filter(c => c.status === filter)
-  }, [colleges, filter])
+  const filteredCompanyVerifications = useMemo(() => {
+    if (filter === "ALL") return companyVerifications
+    return companyVerifications.filter(c => c.status === filter)
+  }, [companyVerifications, filter])
 
   const fetchColleges = async () => {
     try {
       const res = await callBackend("/employer/college")
-      if (res.success) dispatch(setColleges(res.data))
+      console.log(res.data);
+      
+      if (res.success) setCompanyVerifications(res.data)
     } catch (error) { 
       console.error(error) 
     }
   }
 
-  useEffect(() => { fetchColleges() }, [dispatch])
+  useEffect(() => { fetchColleges() }, [])
 
   return (
     <div className="">
@@ -63,48 +75,47 @@ const EmployerColleges = ({ showAddButton = false }: { showAddButton?: boolean }
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {filteredColleges.map((college) => (
-          <Card key={college.id} className="flex flex-col group h-full border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-all">
+        {filteredCompanyVerifications.map((companyVerification) => (
+          <Card key={companyVerification.college.id} className="flex flex-col group h-full border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-all">
             <div className="p-5 flex flex-col h-full">
               
               <div className="flex justify-between items-start mb-4">
                 <div className="flex flex-col">
                   <h2 className="text-lg font-bold flex items-center gap-1.5 mb-3">
-                    <p className="flex gap-2">
-                        <span>{college.name}</span>
+                    <p className="flex flex-col">
+                        <span>{companyVerification.college.name}</span>
                         <span>
-                            {college.emailDomain && (
+                            {companyVerification.college.emailDomain && (
                                 <span className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                                    {college.emailDomain}
+                                    {companyVerification.college.emailDomain}
                                 </span>
                             )}
                         </span>
                     </p>
                   </h2>
                 </div>
-                <Tag>
-                  {college.status}
+                <Tag size="sm">
+                  {companyVerification.status}
                 </Tag>
               </div>
 
               <div className="space-y-2.5">
                 {
-                    college.address && <p className="flex items-start text-neutral-600 dark:text-neutral-400 gap-2 text-sm">
+                    companyVerification.college.address && <p className="flex items-start text-neutral-600 dark:text-neutral-400 gap-2 text-sm">
                         <MapPin className="w-4 h-4 mt-0.5 shrink-0" /> 
-                        <span>{college.address}</span>
+                        <span>{companyVerification.college.address}</span>
                     </p>
                 }
                 <div className="flex flex-wrap gap-3 py-2">
-                  {college.website && (
-                    <Link href={college.website} target="_blank" className="text-neutral-500 hover:text-blue-500 transition-colors text-sm flex items-center gap-1">
-                      <Globe className="w-4 h-4" /> {college.website.replace(/^https?:\/\/(www\.)?/, '')}
+                 {companyVerification.college.website && (
+                    <Link href={companyVerification.college.website} target="_blank" className="text-neutral-600 dark:text-neutral-300 hover:text-blue-500 transition-colors">
+                      <Tag size="sm" >website</Tag>
                     </Link>
                   )}
                 </div>
-
-                {college.docs && (
+                {companyVerification.docs && (
                   <Link 
-                    href={college.docs} 
+                    href={companyVerification.docs} 
                     target="_blank"
                     className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg w-fit hover:underline"
                   >
@@ -113,11 +124,10 @@ const EmployerColleges = ({ showAddButton = false }: { showAddButton?: boolean }
                   </Link>
                 )}
               </div>
-
-              {college.text && (
+              {companyVerification.text && (
                 <div className="mt-4 pt-3 border-t border-neutral-50/50 dark:border-neutral-900/50">
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-50/50 dark:bg-neutral-900/50 p-2 rounded italic">
-                    "{college.text}"
+                    "{companyVerification.text}"
                   </p>
                 </div>
               )}

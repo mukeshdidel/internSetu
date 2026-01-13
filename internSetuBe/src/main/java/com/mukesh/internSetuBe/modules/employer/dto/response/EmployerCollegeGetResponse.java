@@ -1,13 +1,10 @@
 package com.mukesh.internSetuBe.modules.employer.dto.response;
 
 import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.CollegeResponse;
 
 public record EmployerCollegesGetResponse(
-        Long id,
-        String name,
-        String address,
-        String website,
-        String emailDomain,
+        CollegeResponse college,
         String docs,
         CompanyCollegeVerificationStatus status,
         String text

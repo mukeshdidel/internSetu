@@ -31,6 +31,7 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
             if(!res.success) {
                 throw new Error("Failed to fetch colleges");
             }
+            console.log(res.data);
             
             setColleges(res.data);
         }
