@@ -1,6 +1,6 @@
-package com.mukesh.internSetuBe.modules.identity.entity;
+package com.mukesh.internSetuBe.modules.identity.repo;
 
-import com.mukesh.internSetuBe.projection.UserOnlyProjection;
+import com.mukesh.internSetuBe.modules.identity.entity.User;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

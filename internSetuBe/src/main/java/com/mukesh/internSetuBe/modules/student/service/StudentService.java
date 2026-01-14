@@ -8,13 +8,13 @@ import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostReques
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
-import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.student.entity.*;
 import com.mukesh.internSetuBe.modules.student.mapper.StudentMapper;
+import com.mukesh.internSetuBe.modules.student.repo.*;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;

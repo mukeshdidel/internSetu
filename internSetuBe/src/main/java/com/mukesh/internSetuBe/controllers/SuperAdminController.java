@@ -3,9 +3,8 @@ package com.mukesh.internSetuBe.controllers;
 
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeRegisterRequest;
 import com.mukesh.internSetuBe.modules.identity.dto.request.InviteRequest;
-import com.mukesh.internSetuBe.modules.identity.entity.Role;
+import com.mukesh.internSetuBe.modules.identity.enums.Role;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.CollegeResponse;
-import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.identity.service.AuthService;
 import com.mukesh.internSetuBe.modules.placementCell.service.CollegeService;
 import jakarta.validation.Valid;

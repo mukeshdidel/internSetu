@@ -1,6 +1,7 @@
-package com.mukesh.internSetuBe.modules.placementCell.entity;
+package com.mukesh.internSetuBe.modules.placementCell.repo;
 
 
+import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,5 +1,6 @@
-package com.mukesh.internSetuBe.modules.identity.entity;
+package com.mukesh.internSetuBe.modules.identity.repo;
 
+import com.mukesh.internSetuBe.modules.identity.entity.Invitation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

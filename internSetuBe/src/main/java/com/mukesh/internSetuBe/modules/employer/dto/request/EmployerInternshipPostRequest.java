@@ -26,7 +26,9 @@ public record EmployerInternshipPostRequest(
 
         LocalDateTime deadline,
 
-        List<Long> skills,
+        List<Long> requiredSkills,
 
         List<String> applicationQuestions
+
+
 ) {}

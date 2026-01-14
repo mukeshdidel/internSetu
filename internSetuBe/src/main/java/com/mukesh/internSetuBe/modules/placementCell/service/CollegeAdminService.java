@@ -4,7 +4,7 @@ package com.mukesh.internSetuBe.modules.placementCell.service;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeAdminIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
-import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCellRepo;
+import com.mukesh.internSetuBe.modules.placementCell.repo.PlacementCellRepo;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.PlacementCellMapper;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;

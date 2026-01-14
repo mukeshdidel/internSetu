@@ -2,12 +2,12 @@ package com.mukesh.internSetuBe.modules.employer.service;
 
 
 import com.mukesh.internSetuBe.modules.employer.dto.request.CompanyCollegeVerificationPostRequest;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegesGetResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
-import com.mukesh.internSetuBe.modules.placementCell.entity.CollegeRepo;
+import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
 import jakarta.persistence.EntityNotFoundException;
@@ -25,7 +25,7 @@ public class HrService {
 
     private final CompanyCollegeVerificationMapper companyCollegeVerificationMapper;
 
-    public EmployerCollegesGetResponse verificationRequestToCollege(CompanyCollegeVerificationPostRequest companyCollegeVerificationPostRequest) {
+    public EmployerCollegeGetResponse verificationRequestToCollege(CompanyCollegeVerificationPostRequest companyCollegeVerificationPostRequest) {
         Long userId = userService.getCurrentUserId();
 
         Long companyId = companyRepo.findIdByUserId(userId).orElseThrow(()-> new EntityNotFoundException("company not found"));

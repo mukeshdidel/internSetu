@@ -1,9 +1,13 @@
-package com.mukesh.internSetuBe.modules.student.entity;
+package com.mukesh.internSetuBe.modules.student.repo;
 
+import com.mukesh.internSetuBe.modules.student.entity.Student;
+import com.mukesh.internSetuBe.modules.student.entity.StudentSkill;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.stereotype.Repository;
 
+
+@Repository
 public interface StudentSkillRepo extends JpaRepository<StudentSkill, Long> {
 
     @Transactional

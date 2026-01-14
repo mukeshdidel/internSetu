@@ -3,7 +3,7 @@ package com.mukesh.internSetuBe.modules.placementCell.service;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeRegisterRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.CollegeResponse;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
-import com.mukesh.internSetuBe.modules.placementCell.entity.CollegeRepo;
+import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.DuplicateMappingException;
 import org.springframework.stereotype.Service;

@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.modules.employer.dto.response;
 
-import com.mukesh.internSetuBe.modules.identity.entity.Role;
+import com.mukesh.internSetuBe.modules.identity.enums.Role;
 import java.time.LocalDateTime;
 
 public record EmployerRegisterResponse(

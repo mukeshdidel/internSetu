@@ -24,7 +24,7 @@ public class Employer {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(nullable = false, name = "compony_id")
+    @JoinColumn(nullable = false, name = "company_id")
     private Company company;
 
     private String linkedinProfile;

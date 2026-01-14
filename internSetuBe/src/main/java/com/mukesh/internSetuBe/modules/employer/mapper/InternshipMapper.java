@@ -9,8 +9,11 @@ import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipG
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.student.entity.Skill;
+import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
@@ -29,7 +32,12 @@ public interface InternshipMapper {
     @Mapping(target = "status", constant = "PENDING")
     @Mapping(target = "company", source = "company")
     @Mapping(target = "college", source = "college")
-    InternshipPosting toInternshipPosting(EmployerInternshipPostRequest employerInternshipPostRequest, College college, Company company);
+    @Mapping(target = "description", source = "request.description")
+    @Mapping(target = "location", source = "request.location")
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "applications", ignore = true)
+    @Mapping(target = "requiredSkills", source = "requiredSkills")
+    InternshipPosting toInternshipPosting(EmployerInternshipPostRequest request, College college, Company company, List<Skill> requiredSkills);
 
 
     // entity -> dto (Internship -> EmployerInternshipGetResponse)

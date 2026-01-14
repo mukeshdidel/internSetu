@@ -2,19 +2,20 @@ package com.mukesh.internSetuBe.modules.employer.service;
 
 
 import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
 import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.modules.employer.mapper.EmployerMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
-import com.mukesh.internSetuBe.modules.placementCell.dto.response.CollegeResponse;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegesGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
-import com.mukesh.internSetuBe.modules.identity.entity.User;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
-import com.mukesh.internSetuBe.modules.placementCell.entity.CollegeRepo;
+import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
 import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.student.entity.Skill;
+import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,20 +27,23 @@ import java.util.List;
 public class EmployerService {
 
     private final UserService userService;
+
     private final InternshipPostingRepo internshipPostingRepo;
     private final CollegeRepo collegeRepo;
     private final CompanyRepo companyRepo;
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
+    private final SkillRepo skillRepo;
 
 
     private final EmployerMapper employerMapper;
     private final InternshipMapper internshipMapper;
+    private final CompanyCollegeVerificationMapper companyCollegeVerificationMapper;
 
 
-    public List<EmployerCollegesGetResponse> getColleges() {
+    public List<EmployerCollegeGetResponse> getColleges() {
         Long userId =  userService.getCurrentUserId();
         List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId);
-        return employerMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
+        return companyCollegeVerificationMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
     }
 
     public void postInternship(EmployerInternshipPostRequest employerInternshipPostRequest) {
@@ -49,11 +53,14 @@ public class EmployerService {
         }
         Long companyId = companyRepo.findIdByUserId(userId).orElseThrow(()-> new EntityNotFoundException("company not found"));
 
+        List<Skill> requiredSkills = skillRepo.findAllById(employerInternshipPostRequest.requiredSkills());
+
         internshipPostingRepo.save(
                 internshipMapper.toInternshipPosting(
                         employerInternshipPostRequest,
                         collegeRepo.getReferenceById(employerInternshipPostRequest.collegeId()),
-                        companyRepo.getReferenceById(companyId)
+                        companyRepo.getReferenceById(companyId),
+                        requiredSkills
                 )
         );
 

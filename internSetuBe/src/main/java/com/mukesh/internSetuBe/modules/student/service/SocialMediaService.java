@@ -3,7 +3,7 @@ package com.mukesh.internSetuBe.modules.student.service;
 
 import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformResponse;
 import com.mukesh.internSetuBe.modules.student.entity.SocialMediaPlatform;
-import com.mukesh.internSetuBe.modules.student.entity.SocialMediaPlatformRepo;
+import com.mukesh.internSetuBe.modules.student.repo.SocialMediaPlatformRepo;
 import com.mukesh.internSetuBe.modules.student.mapper.SocialMediaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

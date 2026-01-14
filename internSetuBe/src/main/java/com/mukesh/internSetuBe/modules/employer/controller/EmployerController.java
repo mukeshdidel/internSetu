@@ -2,7 +2,7 @@ package com.mukesh.internSetuBe.modules.employer.controller;
 
 
 import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegesGetResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.service.EmployerService;
 import jakarta.validation.Valid;
@@ -22,7 +22,7 @@ public class EmployerController {
     private final EmployerService employerService;
 
     @GetMapping("/college")
-    public ResponseEntity<List<EmployerCollegesGetResponse>> getColleges() {
+    public ResponseEntity<List<EmployerCollegeGetResponse>> getColleges() {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getColleges());
     }
 

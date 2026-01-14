@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.placementCell.controller;
 
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeAdminIdentityPutRequest;
-import com.mukesh.internSetuBe.modules.identity.entity.Role;
+import com.mukesh.internSetuBe.modules.identity.enums.Role;
 import com.mukesh.internSetuBe.modules.identity.service.AuthService;
 import com.mukesh.internSetuBe.modules.placementCell.service.CollegeAdminService;
 import jakarta.validation.Valid;

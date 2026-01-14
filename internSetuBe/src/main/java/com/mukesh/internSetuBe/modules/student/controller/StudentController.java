@@ -5,6 +5,7 @@ import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostReques
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.student.service.StudentService;
@@ -82,7 +83,7 @@ public class StudentController {
     }
 
     @PostMapping("/profile/certificate")
-    public ResponseEntity<CertificatePostResponse> addCertificate(@Valid @RequestBody CertificatePostRequest certificatePostReqDto) {
+    public ResponseEntity<CertificateResponse> addCertificate(@Valid @RequestBody CertificatePostRequest certificatePostReqDto) {
         return  ResponseEntity.status(HttpStatus.CREATED).body(studentService.addCertificate(certificatePostReqDto));
     }
 

@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.modules.identity.entity;
 
 
+import com.mukesh.internSetuBe.modules.identity.enums.Role;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import jakarta.persistence.*;

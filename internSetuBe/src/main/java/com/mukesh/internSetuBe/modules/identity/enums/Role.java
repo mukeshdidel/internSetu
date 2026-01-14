@@ -1,4 +1,4 @@
-package com.mukesh.internSetuBe.modules.identity.entity;
+package com.mukesh.internSetuBe.modules.identity.enums;
 
 public enum Role {
     STUDENT,

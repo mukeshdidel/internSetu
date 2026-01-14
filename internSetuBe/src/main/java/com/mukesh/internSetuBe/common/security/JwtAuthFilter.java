@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.common.security;
 
-import com.mukesh.internSetuBe.modules.identity.entity.UserRepo;
+import com.mukesh.internSetuBe.modules.identity.repo.UserRepo;
 import com.mukesh.internSetuBe.modules.identity.service.AppUserDetailService;
 import com.mukesh.internSetuBe.common.utils.JwtUtils;
 import jakarta.servlet.FilterChain;
