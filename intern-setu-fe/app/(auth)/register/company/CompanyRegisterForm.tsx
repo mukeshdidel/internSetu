@@ -4,6 +4,7 @@ import Input from "../../../../components/ui/Input"
 import Button from "../../../../components/ui/Button";
 import Link from "next/link";
 import { callBackend } from "@/actions/backend-proxy";
+import { useRouter } from "next/navigation";
 
 type ErrorState = {
     email: string;
@@ -29,6 +30,8 @@ const CompanyRegisterForm  = () => {
 
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
+
+    const router = useRouter();
 
     const [form, setForm] = useState<FormState>({
         email: "",
@@ -91,6 +94,7 @@ const CompanyRegisterForm  = () => {
         
             if(res.success) {
                 console.log("Registration successful");
+                router.push("/auth/login");
             }
             else {
                 throw {

@@ -5,6 +5,7 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/dist/client/link";
 import { callBackend } from "@/actions/backend-proxy";
+import { useRouter } from "next/navigation";
 
 type ErrorState = {
     email: string;
@@ -30,6 +31,7 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
 
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
+    const router = useRouter();
 
     const [form, setForm] = useState<FormState>({
         email: "",
@@ -55,6 +57,8 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
 
         setLoading(true);
         setErrorMessage("");
+        
+
 
         if(!form.email) {
             setErrors((prev) => ({...prev, email: "*Email is required"}));
@@ -92,6 +96,7 @@ const StudentRegisterForm = ({colleges}: {colleges: {label: string, value: numbe
             
             if(res.success) {
                 console.log("Registration successful");
+                router.push("/auth/login");
             }
             else {
                 throw {
