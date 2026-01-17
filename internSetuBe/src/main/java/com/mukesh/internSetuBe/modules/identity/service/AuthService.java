@@ -149,7 +149,7 @@ public class AuthService {
 
         userRepo.updatePassTokenByEmail(resetPassToken, LocalDateTime.now().plusMinutes(5), email);
 
-        String link  = "http://localhost:8080/api/v1/auth/reset-password?token=" + resetPassToken;
+        String link  = frontendUrl + "/reset-password?token=" + resetPassToken;
 
         String subject = "Password Reset OTP for Intern Setu";
         String body = "Reset password Click here " + link  + "\nValid for 5 minutes.";
