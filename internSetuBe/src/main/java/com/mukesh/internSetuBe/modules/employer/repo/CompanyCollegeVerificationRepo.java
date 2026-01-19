@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.employer.repo;
 
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
+import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -23,9 +24,9 @@ public interface CompanyCollegeVerificationRepo extends JpaRepository<CompanyCol
             JOIN FETCH v.college
             JOIN v.company c
             JOIN Employer e ON e.company = c
-            WHERE e.id = :userId
+            WHERE e.id = :userId and v.status = :status
     """)
-    List<CompanyCollegeVerification> findByEmployerUserId(Long userId);
+    List<CompanyCollegeVerification> findByEmployerUserId(Long userId, CompanyCollegeVerificationStatus status);
 
 
     @Query("""

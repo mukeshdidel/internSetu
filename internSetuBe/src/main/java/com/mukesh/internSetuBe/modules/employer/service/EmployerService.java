@@ -4,6 +4,7 @@ package com.mukesh.internSetuBe.modules.employer.service;
 import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
 import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
@@ -42,7 +43,7 @@ public class EmployerService {
 
     public List<EmployerCollegeGetResponse> getColleges() {
         Long userId =  userService.getCurrentUserId();
-        List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId);
+        List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId, CompanyCollegeVerificationStatus.APPROVED);
         return companyCollegeVerificationMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
     }
 
