@@ -35,6 +35,8 @@ const loginAction = async (formData: {email: string, password: string}) => {
                 userId: number | string;
             } = jwtDecode(token) 
 
+        console.log(decodedToken);
+            
 
         redirectUrl = `/${decodedToken.role.toLowerCase()}/dashboard`
     }

@@ -5,8 +5,8 @@ import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Input from "@/components/ui/Input"
 import DropDownmenu from "@/components/ui/DropDownmenu"
-import { addCollege, selectHrColleges } from "@/lib/features/employer/employerSlice"
-import { useAppDispatch, useAppSelector } from "@/lib/hooks"
+import { addCompanyVerification } from "@/lib/features/employer/employerSlice"
+import { useAppDispatch } from "@/lib/hooks"
 import { X } from "lucide-react"
 import { useEffect, useState } from "react"
 
@@ -66,7 +66,7 @@ const AddCollegeModal = ({ onClose }: { onClose: () => void }) => {
                 throw new Error(res.data || "Failed to submit request")
             }
 
-            dispatch(addCollege(res.data));
+            dispatch(addCompanyVerification(res.data));
             
             onClose()
 
@@ -100,6 +100,7 @@ const AddCollegeModal = ({ onClose }: { onClose: () => void }) => {
                         onSelect={(value) => setCollegeId(value ? value.toString() : "")}
                         className="bg-neutral-200 dark:bg-neutral-700"
                         listClassName="bg-neutral-200 dark:bg-neutral-700"
+                        isSearchable
                     />
                     <Input 
                         type="text" 

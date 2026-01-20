@@ -104,8 +104,8 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
                         label="Select College"
                         placeholder="Select college"
                         optoins={colleges.map((college: any) => ({ 
-                            label: college.name, 
-                            value: college.id 
+                            label: college.college.name, 
+                            value: college.college.id 
                         }))}
                         selectedValue={collegeId}
                         onSelect={(value) => setCollegeId(value ? value.toString() : "")}

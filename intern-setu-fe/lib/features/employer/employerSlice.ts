@@ -2,45 +2,49 @@ import { RootState } from "@/lib/store";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 
-export interface HrCollegeState {
-    id: string | number;
-    name: string;
-    address: string | null;
-    website: string | null;
-    emailDomain: string | null;
-    docs: string | null;
-    status: "PENDING" | "APPROVED" | "REJECTED" | "BLACKLISTED";
-    text: string | null;
+export interface EmployerCompanyVerification {
+  college: {
+    address: string | null,
+    emailDomain: string | null,
+    id: number,
+    name: string,
+    website: string | null,
+  },
+  docs: string | null,
+  status: "APPROVED" | "PENDING" | "REJECTED" | "BLACKLISTED",
+  text: string | null,
 }
 
-interface HrState {
-    colleges: HrCollegeState[];
+
+
+interface EmployerState {
+    companyVerifications: EmployerCompanyVerification[];
 }
 
-const initialState: HrState = {
-    colleges: [],
+const initialState: EmployerState = {
+    companyVerifications: [],
 }
 
 const employerSlice = createSlice({
     name: "employer",
     initialState: initialState,
     reducers: {
-        setColleges(state, action: PayloadAction<HrCollegeState[]>) {
-            state.colleges = action.payload;
+        setCompanyVerifications(state, action: PayloadAction<EmployerCompanyVerification[]>) {
+            state.companyVerifications = action.payload;
         },
-        addCollege(state, action: PayloadAction<HrCollegeState>) {
-            state.colleges.push(action.payload);
+        addCompanyVerification(state, action: PayloadAction<EmployerCompanyVerification>) {
+            state.companyVerifications.push(action.payload);
         }
     },
 })
 
 export const selectEmployer = (state: RootState ) => state.employer;
-export const selectHrColleges = (state: RootState) => state.employer.colleges;
+export const selectCompanyVerifications = (state: RootState) => state.employer.companyVerifications;
 
 
 export const { 
-    setColleges,
-    addCollege
+    setCompanyVerifications,
+    addCompanyVerification
 } = employerSlice.actions;
 
 export default employerSlice.reducer;

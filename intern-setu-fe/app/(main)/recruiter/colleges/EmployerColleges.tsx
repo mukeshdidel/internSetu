@@ -3,11 +3,13 @@
 import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
-import { Plus, Globe, MapPin, Link2} from "lucide-react"
+import { Plus, MapPin, Link2} from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import AddCollegeModal from "./AddCollegeModal"
 import Tag from "@/components/ui/Tag"
 import Link from "next/link"
+import { useAppDispatch, useAppSelector } from "@/lib/hooks"
+import { selectCompanyVerifications, setCompanyVerifications } from "@/lib/features/employer/employerSlice"
 
 export interface EmployerCompanyVerification {
   college: {
@@ -25,7 +27,9 @@ export interface EmployerCompanyVerification {
 const EmployerColleges = ({ showAddButton = false }: { showAddButton?: boolean }) => {
   const [showAddModal, setShowAddModal] = useState(false)
   const [filter, setFilter] = useState("ALL")
-  const [companyVerifications, setCompanyVerifications] = useState<EmployerCompanyVerification[]>([])
+
+  const dispatch = useAppDispatch();
+  const companyVerifications = useAppSelector(selectCompanyVerifications)
 
   const filteredCompanyVerifications = useMemo(() => {
     if (filter === "ALL") return companyVerifications
@@ -35,15 +39,14 @@ const EmployerColleges = ({ showAddButton = false }: { showAddButton?: boolean }
   const fetchColleges = async () => {
     try {
       const res = await callBackend("/employer/college")
-      console.log(res.data);
       
-      if (res.success) setCompanyVerifications(res.data)
+      if (res.success) dispatch(setCompanyVerifications(res.data))
     } catch (error) { 
       console.error(error) 
     }
   }
 
-  useEffect(() => { fetchColleges() }, [])
+  useEffect(() => { fetchColleges() }, [dispatch])
 
   return (
     <div className="">

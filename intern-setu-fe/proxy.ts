@@ -24,7 +24,6 @@ export const proxy = async (req: NextRequest) => {
     }
 
     try {
-;
 
         const { payload } = await jwtVerify(token, key); 
         const decodedToken = payload as VerifyPayload;
@@ -40,6 +39,13 @@ export const proxy = async (req: NextRequest) => {
 
     }
     catch (err: any) {
+
+        if(isPublicPath) {
+            const res = NextResponse.next();
+            res.cookies.set("token", "", { maxAge: 0 });
+            return res;
+        }
+
         const res = NextResponse.redirect(new URL("/login", req.url));
         res.cookies.set("token", "", { maxAge: 0 });
         return res;
