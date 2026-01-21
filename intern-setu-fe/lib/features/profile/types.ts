@@ -35,7 +35,7 @@ export interface StudentProfile {
   id: number;
   prn: string;
   phoneNumber: string | null;
-  gender: string | null;
+  gender: "MALE" | "FEMALE" | "OTHER" | null;
   dateOfBirth: string | null;
   graduationYear: string | null;
   course: string | null;

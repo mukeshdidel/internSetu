@@ -1,9 +1,12 @@
 "use client"
+import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Tag from "@/components/ui/Tag"
+import { removeCertificate } from "@/lib/features/profile/studentProfileSlice"
 import { Certificate } from "@/lib/features/profile/types"
-import { Award, ExternalLink } from "lucide-react"
+import { useAppDispatch } from "@/lib/hooks"
+import { Award, ExternalLink, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 import AddCertificateModel from "./AddCertificateModel"
@@ -13,6 +16,24 @@ import AddCertificateModel from "./AddCertificateModel"
 const Certificates = ({certificates}: {certificates: Certificate[]}) => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isDeleting, setIsDeleting] = useState<number | string | null>(null);
+    const dispatch = useAppDispatch();
+
+    const handleDeleteCertificate = async (certificateId: number | string) => {
+        try {
+            setIsDeleting(certificateId);
+            const res = await callBackend("/student/profile/certificate/" + certificateId, "DELETE");
+            if(!res.success) {
+                throw new Error("Failed to delete certificate");
+            }
+            dispatch(removeCertificate(certificateId));
+        }
+        catch (error) {
+            console.error("Error deleting certificate:", error);
+        } finally {
+            setIsDeleting(null);
+        }
+    }
 
 
 
@@ -46,11 +67,25 @@ const Certificates = ({certificates}: {certificates: Certificate[]}) => {
                     </p>
                 </div>
 
-                <Link href={cert.url} target="_blank">
-                    <Tag>
-                        <ExternalLink className="size-4" />
-                    </Tag>
-                </Link>
+                <div className="flex gap-2">
+                    <Link href={cert.url} target="_blank">
+                        <Tag>
+                            <ExternalLink className="size-4" />
+                        </Tag>
+                    </Link>
+                    <Button 
+                        variant="secondary" 
+                        size="sm"
+                        onClick={() => handleDeleteCertificate(cert.id)}
+                        disabled={isDeleting === cert.id}
+                    >
+                        {isDeleting === cert.id ? (
+                            "Deleting..."
+                        ) : (
+                            <Trash2 className="size-4" />
+                        )}
+                    </Button>
+                </div>
             </Card>
             ))}
         </div>

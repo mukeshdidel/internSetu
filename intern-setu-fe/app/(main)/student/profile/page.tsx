@@ -14,7 +14,9 @@ import { useState } from "react";
 const Page = () => {
 
   const profileData = useAppSelector(selectStudentProfile);
-  const [edit, setEdit] = useState(false);
+
+  console.log(profileData);
+  
  
   if (!profileData || !profileData.profile) {
     return (

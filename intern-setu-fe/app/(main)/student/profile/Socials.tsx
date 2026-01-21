@@ -19,6 +19,9 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
     const [selectedSocialPlatform, setSelectedSocialPlatform] = useState<SocialMediaPlatform | null>(null);
     const [link, setLink] = useState<string>("");
     const [edit, setEdit] = useState(false);
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const [editingLink, setEditingLink] = useState<string>("");
+    const [isUpdating, setIsUpdating] = useState(false);
 
 
 
@@ -28,8 +31,6 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
             if(!res.success) {
                 throw new Error("Failed to fetch social media platforms");
             }        
-            console.log(res.data);
-            
             setAvailableSocials(res.data);
         }
         catch (error) {
@@ -60,6 +61,46 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
 
     const handleCancel = () => {
         setEdit(false);
+        setEditingId(null);
+        setEditingLink("");
+    }
+
+    const handleUpdateSocial = async (socialId: number) => {
+        if(!editingLink.trim()) return;
+
+        try {
+            setIsUpdating(true);
+            const res = await callBackend("/student/profile/social/" + socialId + "?link=" + editingLink, "PUT");
+            if(!res.success) {
+                throw new Error("Failed to update social link");
+            }
+            const updatedSocials = socials.map(s => 
+                s.id === socialId ? { ...s, link: editingLink } : s
+            );
+
+            dispatch(updateSocials(updatedSocials));
+            setEditingId(null);
+            setEditingLink("");
+        }
+        catch (error) {
+            console.error("Error updating social link:", error);
+        } finally {
+            setIsUpdating(false);
+        }
+    }
+
+    const handleDeleteSocial = async (socialId: number) => {
+        try {
+            const res = await callBackend("/student/profile/social/" + socialId, "DELETE");
+            if(!res.success) {
+                throw new Error("Failed to delete social link");
+            }
+            const updatedSocials = socials.filter(s => s.id !== socialId);
+            dispatch(updateSocials(updatedSocials));
+        }
+        catch (error) {
+            console.error("Error deleting social link:", error);
+        }
     }
 
   return (
@@ -80,21 +121,62 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
         </div>
         <div className="flex flex-wrap gap-3">
             {socials.map((social) => (
-             edit ? 
+             !edit ? 
                 <Link
                     key={social.id}
                     href={social.link}
                     target="_blank"
                 >
-                    <Tag className="flex gap-2" >
+                    <Tag className="flex gap-2"  >
                         <p>{social.socialMediaPlatform.name}</p>
                         <ExternalLink className="w-4 h-4 ml-1" />
                     </Tag>
                 </Link>
             :
-                <Tag className="hover-" onClick={()=>dispatch(updateSocials(socials.filter(s => s.id !== social.id)))}>
-                    <p>{social.socialMediaPlatform.name}</p>
-                </Tag>
+                <div key={social.id} className="flex gap-2 items-center">
+                    {editingId === social.id ? (
+                        <>
+                            <Input 
+                                value={editingLink} 
+                                onChange={(e) => setEditingLink(e.target.value)} 
+                                className="mt-0" 
+                                placeholder="Profile Link..."  
+                            />
+                            <Button 
+                                onClick={() => handleUpdateSocial(social.id)} 
+                                disabled={isUpdating}
+                                className="px-4" 
+                            >
+                                {isUpdating ? "Saving..." : "Save"}
+                            </Button>
+                            <Button 
+                                onClick={() => {
+                                    setEditingId(null);
+                                    setEditingLink("");
+                                }}
+                                variant="outline"
+                                className="px-4" 
+                            >
+                                Cancel
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Input value={social.link} onChange={(e) => {}} />
+                            <Button 
+                                onClick={() => {
+                                    setEditingId(social.id);
+                                    setEditingLink(social.link);
+                                }} 
+                                variant="outline"
+                                className="px-4" 
+                            >
+                                Edit
+                            </Button>
+                            <Button onClick={() => handleDeleteSocial(social.id)} variant="secondary" className="px-4" >Delete</Button>
+                        </>
+                    )}
+                </div>
             ))}
             {
                 edit &&  <div className="flex gap-2">
@@ -108,7 +190,7 @@ const Socials = ({socials}: {socials: StudentSocialLinks[]}) => {
                         selectedValue={null}
                     />
                     <Input value={link} onChange={(e) => setLink(e.target.value)} className="mt-0" placeholder="Profile Link..."  />
-                    <Button onClick={()=>handleAddSocial}  className="px-4" >Add</Button>
+                    <Button onClick={()=> handleAddSocial()}  className="px-4" >Add</Button>
                 </div>
             }
         </div>

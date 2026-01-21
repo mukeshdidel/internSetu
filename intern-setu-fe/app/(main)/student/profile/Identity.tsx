@@ -2,6 +2,7 @@
 import { callBackend } from "@/actions/backend-proxy"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
+import DropDownmenu from "@/components/ui/DropDownmenu"
 import Input from "@/components/ui/Input"
 import {  updateAbout, updateBranch, updateCourse, updateDateOfBirth, updateGender, updateGraduationYear, updatePanel, updatePhoneNumber, updatePrn, updateResumeLink } from "@/lib/features/profile/studentProfileSlice"
 import { useAppDispatch } from "@/lib/hooks"
@@ -9,13 +10,23 @@ import { Edit, FileText, Save, X } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
-const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,  graduationYear, resumeLink}: {prn: string, branch: string | null, gender: string | null, phoneNumber: string | null, dateOfBirth: string | null, course: string | null, panel: string | null, graduationYear: string | null, resumeLink?: string | null}) => {
 
+type Gender = "MALE" | "FEMALE" | "OTHER" | null;
+
+
+
+const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,  graduationYear, resumeLink}: {prn: string, branch: string | null, gender: Gender, phoneNumber: string | null, dateOfBirth: string | null, course: string | null, panel: string | null, graduationYear: string | null, resumeLink?: string | null}) => {
     const dispatch = useAppDispatch();
     const [edit, setEdit ] = useState(false);
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const genderOptions = [
+        {value: "MALE", label: "Male"},
+        {value: "FEMALE", label : "Female"},
+        {value: "OTHER", label: "Other"}
+    ];
 
     const [form, setForm] = useState({
         prn: prn || "",
@@ -151,7 +162,16 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                 {
                     edit ? (
                         <div className="flex flex-col gap-4">
-                            <Input size="sm" type="text" value={form.gender} label="Gender" onChange={(e)=> setForm({...form, gender: e.target.value})} />
+                            <DropDownmenu
+                                optoins={genderOptions.map((opt) => ({value: opt.value, label: opt.label}))}
+                                onSelect={(value)=> { 
+                                        setForm({...form, gender: value ? value as string : ""})
+                                }} 
+                                label="Gender"
+                                className="w-full bg-neutral-700"
+                                listClassName="h-20"
+                                selectedValue={form.gender || null} 
+                            />
                             <Input size="sm" type="text" value={form.phoneNumber} label="Phone Number" onChange={(e)=> setForm({...form, phoneNumber: e.target.value})} />
                             <Input size="sm" type="date" value={form.dateOfBirth} label="Date of Birth" onChange={(e)=> setForm({...form, dateOfBirth: e.target.value})} />
                         </div>
@@ -159,7 +179,7 @@ const Identity = ({prn, branch, course, panel, gender, phoneNumber, dateOfBirth,
                         <div className="space-y-2">
                             <p className="text-xs text-neutral-400 uppercase tracking-wide">Personal Info</p>
                             <div className="space-y-1.5">
-                                {gender && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">Gender:</span> {gender}</p>}
+                                {gender && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">Gender:</span> {gender.toLowerCase()}</p>}
                                 {phoneNumber && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">Phone:</span> {phoneNumber}</p>}
                                 {dateOfBirth && <p className="text-sm dark:text-gray-300"><span className="text-neutral-500">DOB:</span> {dateOfBirth}</p>}
                             </div>

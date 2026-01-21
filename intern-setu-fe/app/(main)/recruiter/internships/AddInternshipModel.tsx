@@ -7,8 +7,15 @@ import Input from "@/components/ui/Input"
 import DropDownmenu from "@/components/ui/DropDownmenu"
 import { X } from "lucide-react"
 import { useEffect, useState } from "react"
+import Tag from "@/components/ui/Tag"
+import { Skill } from "@/lib/features/profile/types"
+import { useAppDispatch } from "@/lib/hooks"
+import { addEmployerInternship } from "@/lib/features/employer/employerSlice"
 
 const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
+
+    const dispatch = useAppDispatch();
+
     const [collegeId, setCollegeId] = useState("")
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
@@ -17,6 +24,9 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
     const [duration, setDuration] = useState("")
     const [startDate, setStartDate] = useState("")
     const [deadline, setDeadline] = useState("")
+    const [availableSkills, setAvailableSkills] = useState<Skill[]>([]);
+    const [requiredSkills, setRequiredSkills] = useState<number[]>([])
+    const [applicationQuestions, setApplicationQuestions] = useState<string[]>([""])
 
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -42,8 +52,25 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
         }
     }
 
+    const fetchAvailableSkills = async () => {
+
+        try {
+            const res = await callBackend("public/skill");
+            if(!res.success) {
+                throw new Error("Failed to fetch skills");
+            }
+            setAvailableSkills(res.data);
+            console.log(res.data);
+            
+        }
+        catch (error) {
+            console.error("Error fetching skills:", error);
+        }   
+    }
+
     useEffect(()=> {
         fetchColleges()
+        fetchAvailableSkills()
     }, [])
     
 
@@ -62,6 +89,8 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
                 return
             }
 
+            const filteredQuestions = applicationQuestions.filter(q => q.trim())
+
             const res = await callBackend("/employer/internship", "POST", {
                 collegeId,
                 title,
@@ -70,14 +99,17 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
                 location,
                 duration,
                 startDate,
-                deadline
+                deadline,
+                requiredSkills,
+                applicationQuestions: filteredQuestions
             })
 
             if (!res.success) {
                 throw new Error(res.data || "Failed to submit internship")
             }
 
-            
+            dispatch(addEmployerInternship(res.data));
+
             onClose()
 
         } catch (error) {
@@ -173,6 +205,82 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
                         placeholder="Application Deadline"
                         className="bg-neutral-200 dark:bg-neutral-700"
                     />
+
+                    {/* Required Skills Section */}
+                    <div className="md:col-span-2">
+                        <label className="block text-sm font-medium mb-2">Required Skills</label>
+                        <div className="flex flex-wrap gap-2 mb-3 p-2 bg-neutral-100 dark:bg-neutral-800 rounded">
+                            {
+                                requiredSkills.map((skillId) => {
+                                    const skill = availableSkills.find(s => s.id === skillId);
+                                    if (!skill) return null;
+                                    return <Tag
+                                        key={skill.id}
+                                        onClick={()=>{
+                                            setRequiredSkills(requiredSkills.filter(id => id !== skill.id))
+                                        }}
+                                        className={`cursor-pointer hover:bg-red-500 text-white`}
+                                    >
+                                        {skill.name}
+                                        </Tag>
+                                })
+                            }
+                        </div>
+                        <DropDownmenu
+                            optoins={availableSkills.filter((option) => !requiredSkills.find((skill) => skill === option.id)).map((skill) => ({value: skill.id, label: skill.name}))}
+                            onSelect={(value)=> {
+                                if(value) {
+                                    setRequiredSkills(prev => [...prev, Number(value)])
+                                }
+                            }} 
+                            placeholder="+ Add Skill"
+                            isSearchable={true}
+                            className="w-full bg-neutral-700"
+                            listClassName="h-20"
+                            selectedValue={null} 
+                        />
+                    </div>
+
+                    {/* Application Questions Section */}
+                    <div className="md:col-span-2">
+                        <label className="block text-sm font-medium mb-2">Application Questions</label>
+                        <div className="space-y-2">
+                            {applicationQuestions.map((question, idx) => (
+                                <div key={idx} className="flex gap-2">
+                                    <Input 
+                                        type="text" 
+                                        value={question} 
+                                        onChange={(e) => {
+                                            const newQuestions = [...applicationQuestions]
+                                            newQuestions[idx] = e.target.value
+                                            setApplicationQuestions(newQuestions)
+                                        }}
+                                        placeholder={`Question ${idx + 1}`}
+                                        className="flex-1 bg-neutral-200 dark:bg-neutral-700"
+                                    />
+                                    {applicationQuestions.length > 1 && (
+                                        <Button 
+                                            size="sm"
+                                            variant="secondary"
+                                            onClick={() => setApplicationQuestions(applicationQuestions.filter((_, i) => i !== idx))}
+                                            className="px-4"
+                                        >
+                                            Remove
+                                        </Button>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                        <Button 
+                            variant="secondary"
+                            size="sm"
+                            className="mt-2"
+                            onClick={() => setApplicationQuestions([...applicationQuestions, ""])}
+                        >
+                            Add Question
+                        </Button>
+                    </div>
+
                     {error && (
                         <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
                     )}

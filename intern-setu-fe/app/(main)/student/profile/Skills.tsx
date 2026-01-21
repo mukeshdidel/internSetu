@@ -47,7 +47,6 @@ const Skills = ({skills}: {skills: Skill[]}) => {
         catch (error) {
             console.error("Error adding skill:", error);
         }
-
     }
 
     const removeSkill = async (skillId: number | string | null) => {

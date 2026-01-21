@@ -7,33 +7,19 @@ import AddInternshipModal from "./AddInternshipModel";
 import { callBackend } from "@/actions/backend-proxy";
 import Card from "@/components/ui/Card";
 import Tag from "@/components/ui/Tag";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { selectEmployerInternships, setEmployerInternships } from "@/lib/features/employer/employerSlice";
 
 
-interface EmployerInternshipsProps {
-    id: number | string;
-    college: {
-        id: number | string;
-        name: string;
-        logoUrl: string;
-        websiteUrl: string;
-        location: string;
-    };
-    title: string;
-    description: string;
-    salary: number;
-    location: "REMOTE" | "ON_SITE" | "HYBRID";
-    duration: string;
-    startDate: string;
-    deadline: string;
-    status: "LIVE" | "PENDING" | "CLOSED";
-}
 
 const EmployerInternships = () => {
 
     const [showAddModal, setShowAddModal] = useState(false);
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [locationFilter, setLocationFilter] = useState("ALL");
-    const [internships, setInternships] = useState<EmployerInternshipsProps[]>([]);
+
+    const dispatch = useAppDispatch();
+    const internships = useAppSelector(selectEmployerInternships);
 
 
     const filteredInternships = useMemo(
@@ -50,7 +36,7 @@ const EmployerInternships = () => {
         try {
             const res = await callBackend("/employer/internship");
             if(!res.success) throw new Error("Failed to fetch internships");
-            setInternships(res.data);
+            dispatch(setEmployerInternships(res.data) );
         } catch (error) {
             console.log(error);
         }
@@ -58,7 +44,7 @@ const EmployerInternships = () => {
 
     useEffect(()=>{
         fetchInternships();
-    }, [])
+    }, [dispatch])
 
     
     return (

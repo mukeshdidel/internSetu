@@ -62,7 +62,7 @@ export const studentProfileSlice = createSlice({
         state.profile.panel = action.payload
       }
     },
-    updateGender: (state, action: PayloadAction<string | null>) => {
+    updateGender: (state, action: PayloadAction<"MALE" | "FEMALE" | "OTHER" | null>) => {
       if (state.profile) {
         state.profile.gender = action.payload
       }

@@ -50,7 +50,6 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             label: "You",
             items: [
                 { name: "My Profile", href: "/student/profile", icon: <User /> },
-                { name: "My Skills", href: "/student/skills", icon: <Sparkles /> },
             ]
         }
     ],
@@ -66,7 +65,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
         { items: [{ name: "Profile", href: "/teacher/profile", icon: <User /> }] }
     ],
     TPO: [
-        { items: [{ name: "Overview", href: "/tpo/dashboard", icon: <LayoutDashboard /> }] },
+        { items: [{ name: "Dashboard", href: "/tpo/dashboard", icon: <LayoutDashboard /> }] },
         {
             label: "Verification",
             items: [
@@ -77,7 +76,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
         {
             label: "Drives",
             items: [
-                { name: "Active Internships", href: "/tpo/internships", icon: <Briefcase /> },
+                { name: "Internships", href: "/tpo/internships", icon: <Briefcase /> },
                 { name: "Placement Calendar", href: "/tpo/calendar", icon: <Calendar /> },
             ]
         }
