@@ -13,6 +13,7 @@ import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
+import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
 import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
@@ -47,24 +48,26 @@ public class EmployerService {
         return companyCollegeVerificationMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
     }
 
-    public void postInternship(EmployerInternshipPostRequest employerInternshipPostRequest) {
+    public EmployerInternshipGetResponse postInternship(EmployerInternshipPostRequest employerInternshipPostRequest) {
         Long userId = userService.getCurrentUserId();
-        if(!collegeRepo.existsById(employerInternshipPostRequest.collegeId())) {
-            throw new EntityNotFoundException("college not found");
-        }
-        Long companyId = companyRepo.findIdByUserId(userId).orElseThrow(()-> new EntityNotFoundException("company not found"));
+
+        College college = collegeRepo.findById(employerInternshipPostRequest.collegeId())
+                .orElseThrow(() -> new EntityNotFoundException("college not found"));
+
+        Long companyId = companyRepo.findIdByUserId(userId)
+                .orElseThrow(()-> new EntityNotFoundException("company not found"));
 
         List<Skill> requiredSkills = skillRepo.findAllById(employerInternshipPostRequest.requiredSkills());
 
-        internshipPostingRepo.save(
+        InternshipPosting internshipPosting = internshipPostingRepo.save(
                 internshipMapper.toInternshipPosting(
                         employerInternshipPostRequest,
-                        collegeRepo.getReferenceById(employerInternshipPostRequest.collegeId()),
+                        college,
                         companyRepo.getReferenceById(companyId),
                         requiredSkills
                 )
         );
-
+        return internshipMapper.toEmployerInternshipGetResponse(internshipPosting);
     }
 
     public List<EmployerInternshipGetResponse> getInternships() {

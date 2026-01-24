@@ -2,7 +2,6 @@ package com.mukesh.internSetuBe.modules.student.entity;
 
 
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
-import com.mukesh.internSetuBe.models.InternshipApplication;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,7 +33,7 @@ public class Student {
 
     private String phoneNumber;
 
-    private String gender;
+    private Gender gender;
 
     private LocalDate dateOfBirth;
 

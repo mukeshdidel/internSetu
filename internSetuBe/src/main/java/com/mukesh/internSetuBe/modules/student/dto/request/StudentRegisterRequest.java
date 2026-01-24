@@ -11,6 +11,7 @@ public record StudentRegisterRequest(
         @NotBlank(message = "email is required")
         String email,
 
+        @NotBlank(message = "password is required")
         @Size(min = 6, max = 20, message = "password must be of 6 to 20 character long")
         String password,
 

@@ -27,9 +27,8 @@ public class EmployerController {
     }
 
     @PostMapping("/internship")
-    public String postInternship(@Valid @RequestBody EmployerInternshipPostRequest employerInternshipPostRequest) {
-        employerService.postInternship(employerInternshipPostRequest);
-        return "posted";
+    public ResponseEntity<EmployerInternshipGetResponse> postInternship(@Valid @RequestBody EmployerInternshipPostRequest employerInternshipPostRequest) {
+        return ResponseEntity.status(HttpStatus.OK).body(employerService.postInternship(employerInternshipPostRequest));
     }
 
     @GetMapping("/internship")

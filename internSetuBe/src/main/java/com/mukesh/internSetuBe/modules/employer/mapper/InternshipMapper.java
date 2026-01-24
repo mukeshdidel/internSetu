@@ -52,6 +52,7 @@ public interface InternshipMapper {
 
     // entity -> dto (Internship -> StudentInternshipGetResponse)
     @Mapping(target = "company", source = "company")
+    @Mapping(target = "requiredSkills", source = "requiredSkills")
     StudentInternshipGetResponse toStudentInternshipGetResponse(InternshipPosting internshipPosting);
     List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<InternshipPosting> internshipPostings);
 

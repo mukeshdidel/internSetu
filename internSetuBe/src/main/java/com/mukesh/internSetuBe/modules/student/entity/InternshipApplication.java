@@ -1,9 +1,8 @@
-package com.mukesh.internSetuBe.models;
+package com.mukesh.internSetuBe.modules.student.entity;
 
 
-import com.mukesh.internSetuBe.enums.ApplicationStatus;
+import com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.student.entity.Student;
 import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,7 +25,7 @@ public class InternshipApplication {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(nullable = false, name = "internship_id")
-    private InternshipPosting internship;
+    private InternshipPosting internshipPosting;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id", nullable = false)
@@ -53,7 +52,7 @@ public class InternshipApplication {
     private Boolean isApproved;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(nullable = false, name = "approved_By_Teacher_id")
+    @JoinColumn(name = "approved_By_Teacher_id")
     private Teacher approvedByTeacher;
 
     private String reviewNote;

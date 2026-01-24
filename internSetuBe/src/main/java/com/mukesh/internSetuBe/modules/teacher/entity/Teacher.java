@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.teacher.entity;
 
 
-import com.mukesh.internSetuBe.models.InternshipApplication;
+import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import jakarta.persistence.*;

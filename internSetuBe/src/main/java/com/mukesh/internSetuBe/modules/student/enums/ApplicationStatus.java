@@ -1,4 +1,4 @@
-package com.mukesh.internSetuBe.enums;
+package com.mukesh.internSetuBe.modules.student.enums;
 
 public enum ApplicationStatus {
     APPLIED,

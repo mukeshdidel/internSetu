@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.employer.entity;
 
 
-import com.mukesh.internSetuBe.models.InternshipApplication;
+import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
@@ -64,7 +64,7 @@ public class InternshipPosting {
     @Column(name = "question_text")
     private List<String> applicationQuestions;
 
-    @OneToMany(mappedBy = "internship", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "internshipPosting", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<InternshipApplication> applications;
 
 }

@@ -6,35 +6,20 @@ import { useEffect, useMemo, useState } from "react";
 import { callBackend } from "@/actions/backend-proxy";
 import Card from "@/components/ui/Card";
 import Tag from "@/components/ui/Tag";
+import ApplyForInternship from "./ApplyForInternship";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { selectStudentInternships, setStudentInternships } from "@/lib/features/student/studentSlice";
 
 
-interface StudentInternshipsProps {
-    id: number | string;
-    company: {
-      id: number | string;
-      name: string;
-      logoUrl: string;
-      websiteUrl: string;
-      location: string;
-      description: string;
-      industryType: string;
-      isVerified: boolean;
-      hrEmail: string;
-      linkedinProfile: string;
-    }
-    title: string;
-    description: string;
-    salary: number;
-    location: "REMOTE" | "ON_SITE" | "HYBRID";
-    duration: string;
-    startDate: string;
-    deadline: string;
-}
+
 
 const StudentInternships = () => {
 
     const [locationFilter, setLocationFilter] = useState("ALL");
-    const [internships, setInternships] = useState<StudentInternshipsProps[]>([]);
+    const internships = useAppSelector(selectStudentInternships);
+    const [selectedInternship, setSelectedInternship] = useState<number | string | null>(null);
+
+    const dispatch = useAppDispatch();
 
 
     const filteredInternships = useMemo(
@@ -50,7 +35,7 @@ const StudentInternships = () => {
         try {
             const res = await callBackend("/student/internship");
             if(!res.success) throw new Error("Failed to fetch internships");
-            setInternships(res.data);
+            dispatch(setStudentInternships(res.data));
         } catch (error) {
             console.log(error);
         }
@@ -58,7 +43,7 @@ const StudentInternships = () => {
 
     useEffect(()=>{
         fetchInternships();
-    }, [])
+    }, [dispatch])
 
     
     return (
@@ -130,11 +115,28 @@ const StudentInternships = () => {
                                             Deadline: {internship.deadline}
                                         </span>
                                     </div>
+
+                                    <div className="mt-4">
+                                        <Button
+                                            size="sm"
+                                            onClick={() => setSelectedInternship(internship.id)}
+                                            className="px-2"
+                                        >
+                                            Apply
+                                        </Button>
+                                    </div>
                                 </div>
                             </Card>
                         ))}
                     </div>
                 </div>
+
+                {selectedInternship && (
+                    <ApplyForInternship
+                        internshipId={selectedInternship}
+                        onClose={() => setSelectedInternship(null)}
+                    />
+                )}
         </div>
     )
 }

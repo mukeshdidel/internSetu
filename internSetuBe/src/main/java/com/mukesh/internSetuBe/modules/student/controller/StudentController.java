@@ -2,12 +2,10 @@ package com.mukesh.internSetuBe.modules.student.controller;
 
 
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
+import com.mukesh.internSetuBe.modules.student.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificatePostResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.*;
 import com.mukesh.internSetuBe.modules.student.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -47,16 +45,17 @@ public class StudentController {
 
 
     @PostMapping("/profile/social/{id}")
-    public String addSocial(@RequestParam String link, @PathVariable Long id) {
-        studentService.addSocial(id, link);
-        return "link added";
+    public ResponseEntity<StudentSocialLinksResponse> addSocial(@RequestParam String link, @PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.addSocial(id, link));
+
     }
 
 
     @PutMapping("/profile/social/{id}")
     public String updateSocial(@RequestParam String link, @PathVariable Long id) {
         studentService.updateSocial(id, link);
-        return "link updated";
+        return "updated";
+
     }
 
     @DeleteMapping("/profile/social/{id}")
@@ -103,8 +102,8 @@ public class StudentController {
     }
 
     @PostMapping("/internship/{id}/apply")
-    public String applyForInternship() {
-        
+    public String applyForInternship(@RequestBody InternshipApplyPostRequest internshipApplyPostRequest) {
+        studentService.applyForInternship(internshipApplyPostRequest);
         return "applied";
     }
 

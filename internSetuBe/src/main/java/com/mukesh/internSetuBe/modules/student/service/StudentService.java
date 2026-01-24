@@ -5,6 +5,7 @@ import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
+import com.mukesh.internSetuBe.modules.student.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
@@ -12,6 +13,7 @@ import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksResponse;
 import com.mukesh.internSetuBe.modules.student.entity.*;
 import com.mukesh.internSetuBe.modules.student.mapper.StudentMapper;
 import com.mukesh.internSetuBe.modules.student.repo.*;
@@ -39,6 +41,7 @@ public class StudentService {
     private final ProjectRepo projectRepo;
     private final CertificateRepo certificateRepo;
     private final InternshipPostingRepo internshipPostingRepo;
+    private final InternshipApplicationRepo internshipApplicationRepo;
 
     // mappers
     private final StudentMapper studentMapper;
@@ -74,17 +77,23 @@ public class StudentService {
          studentSkillRepo.deleteByIdAndStudent(studentSkillId, studentRepo.getReferenceById(userId));
      }
 
-     public void addSocial(Long id, String link) {
+     public StudentSocialLinksResponse addSocial(Long id, String link) {
         Long userId = userService.getCurrentUserId();
 
-        studentSocialLinksRepo.save(
+        SocialMediaPlatform socialMediaPlatform = socialMediaPlatformRepo.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Social Media Platform not found"));
+
+         StudentSocialLink studentSocialLink = studentSocialLinksRepo.save(
             studentMapper.toStudentSocialLinkEntity(
                     studentRepo.getReferenceById(userId),
-                    socialMediaPlatformRepo.getReferenceById(id),
+                    socialMediaPlatform,
                     link
             )
         );
+
+        return studentMapper.toSocialResponse(studentSocialLink);
      }
+
 
      public void removeSocial(Long id) {
         Long userId = userService.getCurrentUserId();
@@ -145,5 +154,19 @@ public class StudentService {
         Long userId = userService.getCurrentUserId();
         List<InternshipPosting> internshipPostings = internshipPostingRepo.findByStudentUserIdAndStatus(userId, InternshipStatus.LIVE);
         return internshipMapper.toStudentInternshipGetResponseList(internshipPostings);
+    }
+
+    public void applyForInternship(InternshipApplyPostRequest internshipApplyPostRequest) {
+        Long userId = userService.getCurrentUserId();
+
+        InternshipPosting internshipPosting = internshipPostingRepo.findById(internshipApplyPostRequest.internshipId())
+                .orElseThrow(() -> new EntityNotFoundException("Internship posting not found"));
+
+        InternshipApplication internshipApplication = studentMapper.toInternshipApplication(
+                internshipApplyPostRequest,
+                internshipPosting,
+                studentRepo.getReferenceById(userId)
+        );
+        internshipApplicationRepo.save(internshipApplication);
     }
 }

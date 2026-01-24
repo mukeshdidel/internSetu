@@ -5,6 +5,7 @@ import teacherProfileReducer from './features/profile/teacherProfileSlice'
 import employerProfileReducer from './features/profile/employerProfileSlice'
 import sidebarReducer from './features/uiState/sidebarSlice'
 import employerReducer from './features/employer/employerSlice'
+import studentReducer from './features/student/studentSlice'
 
 export const makeStore = () => {
   return configureStore({
@@ -15,6 +16,7 @@ export const makeStore = () => {
       employerProfile: employerProfileReducer,
       sidebar: sidebarReducer,
       employer: employerReducer,
+      student: studentReducer,
     }
   })
 }
