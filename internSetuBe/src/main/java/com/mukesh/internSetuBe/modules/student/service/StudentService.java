@@ -8,12 +8,9 @@ import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostReques
 import com.mukesh.internSetuBe.modules.student.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
-import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.ProjectResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.*;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentSocialLinksResponse;
 import com.mukesh.internSetuBe.modules.student.entity.*;
 import com.mukesh.internSetuBe.modules.student.mapper.StudentMapper;
 import com.mukesh.internSetuBe.modules.student.repo.*;
@@ -152,8 +149,9 @@ public class StudentService {
 
     public List<StudentInternshipGetResponse> getInternships() {
         Long userId = userService.getCurrentUserId();
-        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByStudentUserIdAndStatus(userId, InternshipStatus.LIVE);
-        return internshipMapper.toStudentInternshipGetResponseList(internshipPostings);
+        List<StudentInternshipWithStatus> internshipWithStatuses = internshipPostingRepo.findByStudentUserIdAndStatus(userId, InternshipStatus.LIVE);
+
+        return internshipMapper.toStudentInternshipGetResponseList(internshipWithStatuses);
     }
 
     public void applyForInternship(InternshipApplyPostRequest internshipApplyPostRequest) {
@@ -161,6 +159,13 @@ public class StudentService {
 
         InternshipPosting internshipPosting = internshipPostingRepo.findById(internshipApplyPostRequest.internshipId())
                 .orElseThrow(() -> new EntityNotFoundException("Internship posting not found"));
+
+        if(internshipApplicationRepo.existsByInternshipPostingAndStudent(
+                internshipPosting,
+                studentRepo.getReferenceById(userId)
+        )) {
+            throw new IllegalStateException("You have already applied for this internship");
+        }
 
         InternshipApplication internshipApplication = studentMapper.toInternshipApplication(
                 internshipApplyPostRequest,

@@ -2,19 +2,25 @@ package com.mukesh.internSetuBe.modules.employer.mapper;
 
 
 import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
+import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Mapper(
@@ -50,10 +56,20 @@ public interface InternshipMapper {
     TpoInternshipGetResponse toTpoInternshipGetResponse(InternshipPosting internshipPosting);
     List<TpoInternshipGetResponse> toTpoInternshipGetResponseList(List<InternshipPosting> internshipPostings);
 
-    // entity -> dto (Internship -> StudentInternshipGetResponse)
-    @Mapping(target = "company", source = "company")
-    @Mapping(target = "requiredSkills", source = "requiredSkills")
-    StudentInternshipGetResponse toStudentInternshipGetResponse(InternshipPosting internshipPosting);
-    List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<InternshipPosting> internshipPostings);
+//    // entity -> dto (Internship -> StudentInternshipGetResponse)
+    @Mapping(target = "id", source = "internshipPosting.id")
+    @Mapping(target = "title", source = "internshipPosting.title")
+    @Mapping(target = "description", source = "internshipPosting.description")
+    @Mapping(target = "salary", source = "internshipPosting.salary")
+    @Mapping(target = "location", source = "internshipPosting.location")
+    @Mapping(target = "duration", source = "internshipPosting.duration")
+    @Mapping(target = "startDate", source = "internshipPosting.startDate")
+    @Mapping(target = "deadline", source = "internshipPosting.deadline")
+    @Mapping(target = "company", source = "internshipPosting.company")
+    @Mapping(target = "requiredSkills", source = "internshipPosting.requiredSkills")
+    @Mapping(target = "applicationQuestions", source = "internshipPosting.applicationQuestions")
+    @Mapping(target = "hasApplied", source = "hasApplied")
+    StudentInternshipGetResponse toStudentInternshipGetResponse(StudentInternshipWithStatus studentInternshipWithStatus);
+    List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<StudentInternshipWithStatus> studentInternshipWithStatuses);
 
 }

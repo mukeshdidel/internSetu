@@ -18,6 +18,11 @@ import java.util.Map;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk-internship_student", columnNames = {"internship_id", "student_id"})
+        }
+)
 public class InternshipApplication {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

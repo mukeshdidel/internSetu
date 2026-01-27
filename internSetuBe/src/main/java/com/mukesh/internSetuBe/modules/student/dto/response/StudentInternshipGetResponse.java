@@ -20,5 +20,6 @@ public record StudentInternshipGetResponse(
         LocalDate startDate,
         LocalDateTime deadline,
         List<SkillResponse> requiredSkills,
-        List<String> applicationQuestions
+        List<String> applicationQuestions,
+        Boolean hasApplied
 ) {}

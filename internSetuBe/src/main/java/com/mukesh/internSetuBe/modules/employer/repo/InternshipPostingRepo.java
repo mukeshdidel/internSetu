@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.modules.employer.repo;
 import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -51,11 +52,18 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
     void updateStatusByIdAndTpoUserId(InternshipStatus status, Long id, Long userId);
 
     @Query("""
-           SELECT i FROM InternshipPosting i
+           SELECT
+               i as internship,
+               (CASE WHEN (COUNT(app) > 0) THEN true ELSE false END) as isApplied
+           FROM InternshipPosting i
            JOIN FETCH i.company
            JOIN i.college c
            JOIN Student s ON s.college = c
-           WHERE s.id = :userId AND i.status = :internshipStatus
+           LEFT JOIN InternshipApplication app\s
+               ON app.internshipPosting = i AND app.student.id = :userId
+           WHERE s.id = :userId\s
+           AND i.status = :internshipStatus
+           GROUP BY i
            """)
-    List<InternshipPosting> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
+    List<StudentInternshipWithStatus> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
 }
