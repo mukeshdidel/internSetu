@@ -174,4 +174,11 @@ public class StudentService {
         );
         internshipApplicationRepo.save(internshipApplication);
     }
+
+    public List<StudentApplicationGetResponse> getApplications() {
+        Long userId = userService.getCurrentUserId();
+        List<InternshipApplication> internshipApplications = internshipApplicationRepo.findByStudentUserId(userId);
+        return internshipMapper.toStudentApplicationGetResponseList(internshipApplications);
+
+    }
 }

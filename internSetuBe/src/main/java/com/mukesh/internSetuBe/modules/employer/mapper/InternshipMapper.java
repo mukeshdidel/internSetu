@@ -11,8 +11,10 @@ import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipG
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
 import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
+import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
@@ -28,6 +30,7 @@ import java.util.List;
         uses = {
                 CollegeMapper.class,
                 CompanyMapper.class
+
         }
 )
 public interface InternshipMapper {
@@ -72,4 +75,10 @@ public interface InternshipMapper {
     StudentInternshipGetResponse toStudentInternshipGetResponse(StudentInternshipWithStatus studentInternshipWithStatus);
     List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<StudentInternshipWithStatus> studentInternshipWithStatuses);
 
+    @Mapping(target = "approvedByTeacherId", source = "approvedByTeacher.id")
+    @Mapping(target = "approvedByTeacherEmail", source = "approvedByTeacher.user.email")
+    @Mapping(target = "internshipPosting", source = "internshipPosting")
+    StudentApplicationGetResponse toStudentApplicationGetResponse(InternshipApplication internshipApplication);
+
+    List<StudentApplicationGetResponse> toStudentApplicationGetResponseList(List<InternshipApplication> internshipApplications);
 }

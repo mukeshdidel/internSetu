@@ -52,18 +52,20 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
     void updateStatusByIdAndTpoUserId(InternshipStatus status, Long id, Long userId);
 
     @Query("""
-           SELECT
-               i as internship,
-               (CASE WHEN (COUNT(app) > 0) THEN true ELSE false END) as isApplied
-           FROM InternshipPosting i
-           JOIN FETCH i.company
-           JOIN i.college c
-           JOIN Student s ON s.college = c
-           LEFT JOIN InternshipApplication app\s
-               ON app.internshipPosting = i AND app.student.id = :userId
-           WHERE s.id = :userId\s
-           AND i.status = :internshipStatus
-           GROUP BY i
-           """)
+       SELECT
+           i as internship,
+           (CASE WHEN (
+               SELECT COUNT(app)
+               FROM InternshipApplication app
+               WHERE app.internshipPosting = i
+               AND app.student.id = :userId
+           ) > 0 THEN true ELSE false END) as isApplied
+       FROM InternshipPosting i
+       JOIN FETCH i.company
+       JOIN i.college c
+       JOIN Student s ON s.college = c
+       WHERE s.id = :userId
+       AND i.status = :internshipStatus
+       """)
     List<StudentInternshipWithStatus> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
 }

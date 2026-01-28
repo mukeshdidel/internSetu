@@ -121,8 +121,9 @@ const StudentInternships = () => {
                                             size="sm"
                                             onClick={() => setSelectedInternship(internship.id)}
                                             className="px-2"
+                                            disabled={internship.hasApplied}
                                         >
-                                            Apply
+                                            {internship.hasApplied ? "Already Applied" : "Apply"}
                                         </Button>
                                     </div>
                                 </div>

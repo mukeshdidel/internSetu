@@ -92,8 +92,6 @@ public class StudentController {
         return "certificate deleted";
     }
 
-
-
     // internships -----------------------------------------------------------------------------------------------------
 
     @GetMapping("/internship")
@@ -105,6 +103,11 @@ public class StudentController {
     public String applyForInternship(@RequestBody InternshipApplyPostRequest internshipApplyPostRequest) {
         studentService.applyForInternship(internshipApplyPostRequest);
         return "applied";
+    }
+
+    @GetMapping("/applications")
+    public ResponseEntity<List<StudentApplicationGetResponse>> getApplications() {
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.getApplications());
     }
 
 }

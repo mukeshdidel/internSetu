@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { init } from "next/dist/compiled/webpack/webpack";
 
 export interface StudentInternshipsProps {
     id: number | string;
@@ -27,15 +26,33 @@ export interface StudentInternshipsProps {
         name: string;
     }[];
     applicationQuestions: string[];
+    hasApplied: boolean;
 }
 
+export interface StudentInternshipApplicationProps {
+    id: number | string;
+    internshipPosting: StudentInternshipsProps;
+    appliedAt: string;
+    status: "APPLIED" | "SHORTLISTED" | "INTERVIEWING" | "SELECTED" | "REJECTED";
+    coverLetter: string;
+    appliedWithResumeUrl: string;
+    questionResponses: { [key: string]: string };
+    
+    isApproved: boolean | null;
+    approvedByTeacherId: number | string | null;
+    approvedByTeacherEmail: string | null;
+    reviewNote: string | null;
+    reviewedAt: string | null;
+}
 
 export interface StudentState {
     studentInternships: StudentInternshipsProps[];
+    studentInternshipApplications: StudentInternshipApplicationProps[];
 }
 
 const initialState: StudentState = {
     studentInternships: [],
+    studentInternshipApplications: [],
 }
 
 const studentSlice = createSlice({
@@ -45,14 +62,22 @@ const studentSlice = createSlice({
         setStudentInternships(state, action) {
             state.studentInternships = action.payload;
         },
+        setStudentApplications(state, action) {
+            state.studentInternshipApplications = action.payload;
+        }
     },
 })
 
-export const { setStudentInternships } = studentSlice.actions;
+export const { setStudentInternships, setStudentApplications } = studentSlice.actions;
 export default studentSlice.reducer;
 
-export const selectStudentInternships = (state: { student: StudentState }) => state.student.studentInternships;
 
+// internship selectors
+export const selectStudentInternships = (state: { student: StudentState }) => state.student.studentInternships;
 export const selectStudentInternshipById = (internshipId: number | string) => (state: { student: StudentState }) => {
     return state.student.studentInternships.find(internship => internship.id === internshipId);
 };
+
+
+// application selectors
+export const selectStudentInternshipApplications = (state: { student: StudentState }) => state.student.studentInternshipApplications;
