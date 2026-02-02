@@ -107,7 +107,6 @@ const StudentApplicationsPage = () => {
                     </div>
                   </div>
 
-                  {/* Status Badge */}
                   <div className="mb-4">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-neutral-100 dark:bg-neutral-800">
                       <span>{application.status}</span>
@@ -146,7 +145,7 @@ const StudentApplicationsPage = () => {
                     )}
                   </div>
 
-                  {/* Teacher Approval Status */}
+
                   {application.isApproved !== null && (
                     <div className="mt-3 pt-3 border-t border-neutral-100 dark:border-neutral-900">
                       <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-1">Teacher Review:</p>
@@ -161,7 +160,7 @@ const StudentApplicationsPage = () => {
                     </div>
                   )}
 
-                  {/* Skills */}
+              
                   {application.internshipPosting.requiredSkills.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-neutral-100 dark:border-neutral-900">
                       <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">Required Skills:</p>
@@ -180,7 +179,7 @@ const StudentApplicationsPage = () => {
                     </div>
                   )}
 
-                  {/* Resume Link */}
+                 
                   {application.appliedWithResumeUrl && (
                     <div className="mt-auto pt-4">
                       <Button
