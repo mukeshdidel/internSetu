@@ -18,8 +18,9 @@ import com.mukesh.internSetuBe.modules.student.entity.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface StudentMapper {
 
     // Entity -> dto (Student -> StudentResponse)
@@ -67,4 +68,11 @@ public interface StudentMapper {
     @Mapping(target = "appliedAt", expression = "java(java.time.LocalDateTime.now())")
     @Mapping(target = "status", expression = "java(com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus.APPLIED)")
     InternshipApplication toInternshipApplication(InternshipApplyPostRequest internshipApplyPostRequest, InternshipPosting internshipPosting, Student referenceById);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "internshipPosting", ignore = true)
+    @Mapping(target = "student", ignore = true)
+    @Mapping(target = "appliedAt", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    void updateInternshipApplication(@MappingTarget InternshipApplication entity, InternshipApplyPostRequest request);
 }

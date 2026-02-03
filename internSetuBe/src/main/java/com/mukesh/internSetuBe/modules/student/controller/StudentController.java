@@ -105,9 +105,17 @@ public class StudentController {
         return "applied";
     }
 
+    @PutMapping("/application/{id}")
+    public ResponseEntity<StudentApplicationGetResponse> updateApplication(@PathVariable Long id, @RequestBody InternshipApplyPostRequest internshipApplyPostRequest ) {
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.updateApplication(id, internshipApplyPostRequest));
+    }
+
     @GetMapping("/applications")
     public ResponseEntity<List<StudentApplicationGetResponse>> getApplications() {
         return ResponseEntity.status(HttpStatus.OK).body(studentService.getApplications());
     }
+
+
+
 
 }

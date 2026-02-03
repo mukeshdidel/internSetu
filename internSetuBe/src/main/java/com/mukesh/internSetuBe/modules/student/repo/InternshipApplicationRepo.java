@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface InternshipApplicationRepo extends JpaRepository<InternshipApplication, Long> {
 
@@ -19,7 +20,10 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         FROM InternshipApplication a
         LEFT JOIN FETCH a.approvedByTeacher t
         LEFT JOIN FETCH t.user u
+        LEFT JOIN FETCH a.internshipPosting
         WHERE a.student.id = :userId
     """)
     List<InternshipApplication> findByStudentUserId(Long userId);
+
+    Optional<InternshipApplication> findByIdAndStudent(Long id, Student referenceById);
 }

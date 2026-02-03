@@ -16,6 +16,7 @@ import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGet
 import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
 import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
+import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherInternshipGetResponse;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -75,10 +76,13 @@ public interface InternshipMapper {
     StudentInternshipGetResponse toStudentInternshipGetResponse(StudentInternshipWithStatus studentInternshipWithStatus);
     List<StudentInternshipGetResponse> toStudentInternshipGetResponseList(List<StudentInternshipWithStatus> studentInternshipWithStatuses);
 
+
+    TeacherInternshipGetResponse toTeacherInternshipGetResponse(InternshipPosting internshipPosting);
+    List<TeacherInternshipGetResponse> toTeacherInternshipGetResponseList(List<InternshipPosting> internshipPostings);
+
     @Mapping(target = "approvedByTeacherId", source = "approvedByTeacher.id")
     @Mapping(target = "approvedByTeacherEmail", source = "approvedByTeacher.user.email")
     @Mapping(target = "internshipPosting", source = "internshipPosting")
     StudentApplicationGetResponse toStudentApplicationGetResponse(InternshipApplication internshipApplication);
-
     List<StudentApplicationGetResponse> toStudentApplicationGetResponseList(List<InternshipApplication> internshipApplications);
 }

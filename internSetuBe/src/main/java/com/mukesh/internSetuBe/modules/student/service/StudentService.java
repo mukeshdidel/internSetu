@@ -181,4 +181,14 @@ public class StudentService {
         return internshipMapper.toStudentApplicationGetResponseList(internshipApplications);
 
     }
+
+    @Transactional
+    public StudentApplicationGetResponse updateApplication(Long id, InternshipApplyPostRequest internshipApplyPostRequest) {
+        Long userId = userService.getCurrentUserId();
+        InternshipApplication internshipApplication = internshipApplicationRepo.findByIdAndStudent(id, studentRepo.getReferenceById(userId))
+                .orElseThrow(() -> new EntityNotFoundException("Internship application not found"));
+        studentMapper.updateInternshipApplication(internshipApplication, internshipApplyPostRequest);
+        return internshipMapper.toStudentApplicationGetResponse(internshipApplication);
+    }
+
 }

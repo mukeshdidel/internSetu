@@ -1,7 +1,6 @@
 package com.mukesh.internSetuBe.modules.placementCell.controller;
 
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.CollegeResponse;
-import com.mukesh.internSetuBe.projection.CollegeOnlyProjection;
 import com.mukesh.internSetuBe.modules.placementCell.service.CollegeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

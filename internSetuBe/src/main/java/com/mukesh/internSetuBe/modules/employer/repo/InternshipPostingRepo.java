@@ -68,4 +68,15 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
        AND i.status = :internshipStatus
        """)
     List<StudentInternshipWithStatus> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
+
+    @Query("""
+        SELECT i
+        FROM InternshipPosting i
+        JOIN FETCH i.company
+        JOIN i.college c
+        JOIN Teacher t ON t.college = c
+        WHERE t.id = :teacherId
+        AND i.status = :status
+    """)
+    List<InternshipPosting> findByTeacherIdAndStatus(Long teacherId, InternshipStatus status);
 }
