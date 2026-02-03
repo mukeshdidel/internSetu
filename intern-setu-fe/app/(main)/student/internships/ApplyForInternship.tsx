@@ -2,14 +2,13 @@ import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { callBackend } from "@/actions/backend-proxy";
-import { useAppSelector } from "@/lib/hooks";
-import { selectStudentInternshipById } from "@/lib/features/student/studentSlice";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { selectStudentInternshipById, setApplidToInternship } from "@/lib/features/student/studentSlice";
 
 
 interface ApplyForInternshipProps {
   internshipId: number | string;
   onClose: () => void;
-  onApplied?: () => void;
 }
 
 interface QuestionResponseRow {
@@ -17,7 +16,7 @@ interface QuestionResponseRow {
   answer: string;
 }
 
-const ApplyForInternship = ({ internshipId, onClose, onApplied }: ApplyForInternshipProps) => {
+const ApplyForInternship = ({ internshipId, onClose }: ApplyForInternshipProps) => {
 
   const [coverLetter, setCoverLetter] = useState("");
   const [resumeUrl, setResumeUrl] = useState("");
@@ -25,6 +24,9 @@ const ApplyForInternship = ({ internshipId, onClose, onApplied }: ApplyForIntern
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+
+  const dispatch = useAppDispatch();
+
 
   const internship = useAppSelector(selectStudentInternshipById(internshipId));
 
@@ -72,7 +74,7 @@ const ApplyForInternship = ({ internshipId, onClose, onApplied }: ApplyForIntern
       if (!res.success) throw new Error(res.data?.message || "Failed to apply");
 
       setSuccess("Application submitted successfully.");
-      onApplied?.();
+      dispatch(setApplidToInternship(internshipId));    
     } catch (err: any) {
       setError(err.message || "Failed to submit application.");
     } finally {

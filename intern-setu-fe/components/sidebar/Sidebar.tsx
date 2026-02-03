@@ -81,6 +81,32 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             ]
         }
     ],
+    COLLEGE_ADMIN: [
+        { items: [{ name: "Dashboard", href: "/college_admin/dashboard", icon: <LayoutDashboard /> }] },
+        {
+            label: "Management",
+            items: [
+                { name: "Invite", href: "/college_admin/invite", icon: <Users /> },
+            ],
+        },
+        {
+            label: "Verification",
+            items: [
+                { name: "Company Requests", href: "/college_admin/companies", icon: <ShieldCheck /> },
+                { name: "Student Directory", href: "/college_admin/students", icon: <Users /> },
+            ]
+        },
+        {
+            label: "Drives",
+            items: [
+                { name: "Internships", href: "/college_admin/internships", icon: <Briefcase /> },
+                { name: "Placement Calendar", href: "/college_admin/calendar", icon: <Calendar /> },
+            ]
+        },
+        { items: [
+            { name: "Profile", href: "/college_admin/profile", icon: <User /> }
+        ] },
+    ],
     HR: [
         { items: [
                 { name: "Dashboard", href: "/hr/dashboard", icon: <LayoutDashboard /> },
@@ -115,23 +141,6 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             ],
         },
         { items: [{ name: "Profile", href: "/recruiter/profile", icon: <User /> }] },
-    ],
-    COLLEGE_ADMIN: [
-        { items: [{ name: "Dashboard", href: "/college_admin/dashboard", icon: <LayoutDashboard /> }] },
-        {
-            label: "Management",
-            items: [
-                { name: "Invite", href: "/college_admin/invite", icon: <Users /> },
-            ],
-        },
-        {
-            label: "Verification",
-            items: [
-                { name: "Company Requests", href: "/college_admin/companies", icon: <ShieldCheck /> },
-                { name: "Student Directory", href: "/college_admin/students", icon: <Users /> },
-            ]
-        },
-        { items: [{ name: "Profile", href: "/college_admin/profile", icon: <User /> }] },
     ],
     SUPER_ADMIN: [
         { items: [{ name: "Dashboard", href: "/", icon: <LayoutDashboard /> }] },

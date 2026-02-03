@@ -8,10 +8,15 @@ import Card from '@/components/ui/Card';
 import Tag from '@/components/ui/Tag';
 import { CalendarDays, Clock3, Banknote } from 'lucide-react';
 import { callBackend } from '@/actions/backend-proxy';
+import ViewStudentApplication from './ViewStudentApplication';
+import EditStudentApplication from './EditStudentApplication';
 
 const StudentApplicationsPage = () => {
   const applications = useAppSelector(selectStudentInternshipApplications);
   const [statusFilter, setStatusFilter] = useState<'ALL' | "APPLIED" | "SHORTLISTED" | "INTERVIEWING" | "SELECTED" | "REJECTED">('ALL');
+
+  const [viewApplication, setViewApplication] = useState<number | string | null>(null);
+  const [editApplication, setEditApplication] = useState<number | string | null>(null);
 
   const dispatch = useAppDispatch();  
 
@@ -180,23 +185,51 @@ const StudentApplicationsPage = () => {
                   )}
 
                  
-                  {application.appliedWithResumeUrl && (
-                    <div className="mt-auto pt-4">
-                      <Button
-                        size="sm"
-                        onClick={() => window.open(application.appliedWithResumeUrl, '_blank')}
-                        className="w-full text-xs px-2"
-                      >
-                        View Application
-                      </Button>
-                    </div>
-                  )}
+                  <div className="mt-auto pt-4 flex gap-2">
+                    <Button
+                      onClick={() => {
+                        setViewApplication(application.id);
+                      }}
+                      className="w-full text-xs px-2"
+                      size="md"
+                    >
+                      View
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        setEditApplication(application.id);
+                      }}
+                      className="w-full text-xs px-2"
+                      size="md"
+                      variant="secondary"
+                    >
+                      Edit
+                    </Button>
+                  </div>
                 </div>
               </Card>
             ))}
           </div>
         )}
       </div>
+
+      {viewApplication && (
+        <ViewStudentApplication
+          applicationId={viewApplication}
+          onClose={() => setViewApplication(null)}
+          onEdit={() => {
+            setEditApplication(viewApplication);
+            setViewApplication(null);
+          }}
+        />
+      )}
+
+      {editApplication && (
+        <EditStudentApplication
+          applicationId={editApplication}
+          onClose={() => setEditApplication(null)}
+        />
+      )}
     </div>
   );
 };

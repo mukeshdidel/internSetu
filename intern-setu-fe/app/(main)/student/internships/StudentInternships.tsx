@@ -132,7 +132,7 @@ const StudentInternships = () => {
                     </div>
                 </div>
 
-                {selectedInternship && (
+                {selectedInternship !== null && (
                     <ApplyForInternship
                         internshipId={selectedInternship}
                         onClose={() => setSelectedInternship(null)}

@@ -64,11 +64,25 @@ const studentSlice = createSlice({
         },
         setStudentApplications(state, action) {
             state.studentInternshipApplications = action.payload;
-        }
+        },
+        setApplidToInternship(state, action) {
+            const internshipId = action.payload;
+            const internship = state.studentInternships.find(i => i.id === internshipId);
+            if (internship) {
+                internship.hasApplied = true;
+            }
+        },
+        updateApplication(state, action) {
+            const updatedApplication = action.payload;
+            const index = state.studentInternshipApplications.findIndex(app => app.id === updatedApplication.id);
+            if (index !== -1) {
+                state.studentInternshipApplications[index] = updatedApplication;
+            }
+        },
     },
 })
 
-export const { setStudentInternships, setStudentApplications } = studentSlice.actions;
+export const { setStudentInternships, setStudentApplications, setApplidToInternship, updateApplication } = studentSlice.actions;
 export default studentSlice.reducer;
 
 
@@ -81,3 +95,6 @@ export const selectStudentInternshipById = (internshipId: number | string) => (s
 
 // application selectors
 export const selectStudentInternshipApplications = (state: { student: StudentState }) => state.student.studentInternshipApplications;
+export const selectStudentInternshipApplicationById = (applicationId: number | string) => (state: { student: StudentState }) => {
+    return state.student.studentInternshipApplications.find(application => application.id === applicationId);
+};
