@@ -62,6 +62,13 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
                 { name: "My Batches", href: "/teacher/batches", icon: <GraduationCap /> },
             ]
         },
+        {
+            label: "Drives",
+            items: [
+                { name: "Internships", href: "/teacher/internships", icon: <Briefcase /> },
+                { name: "Placement Calendar", href: "/teacher/calendar", icon: <Calendar /> },
+            ]
+        },
         { items: [{ name: "Profile", href: "/teacher/profile", icon: <User /> }] }
     ],
     TPO: [
