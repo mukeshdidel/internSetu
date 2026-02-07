@@ -32,7 +32,7 @@ export interface StudentSocialLinks {
 }
 
 export interface StudentProfile {
-  id: number;
+  id: number | string;
   prn: string;
   phoneNumber: string | null;
   gender: "MALE" | "FEMALE" | "OTHER" | null;

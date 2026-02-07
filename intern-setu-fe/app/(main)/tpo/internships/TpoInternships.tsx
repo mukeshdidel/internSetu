@@ -8,7 +8,7 @@ import Card from "@/components/ui/Card";
 import Tag from "@/components/ui/Tag";
 
 
-interface EmployerInternshipsProps {
+export interface TpoInternshipsProps {
     id: number | string;
     company: {
       id: number | string;
@@ -36,7 +36,7 @@ const TpoInternships = () => {
 
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [locationFilter, setLocationFilter] = useState("ALL");
-    const [internships, setInternships] = useState<EmployerInternshipsProps[]>([]);
+    const [internships, setInternships] = useState<TpoInternshipsProps[]>([]);
     const [actionLoading, setActionLoading] = useState<{ id: number | string | null; status: "LIVE" | "CLOSED" | null }>({ id: null, status: null });
 
 

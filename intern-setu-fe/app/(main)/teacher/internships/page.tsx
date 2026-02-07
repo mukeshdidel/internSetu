@@ -1,10 +1,9 @@
-import React from 'react'
+import TeacherInternships from "./TeacherInternships"
+
 
 const page = () => {
   return (
-    <div>
-        
-    </div>
+    <TeacherInternships />
   )
 }
 
