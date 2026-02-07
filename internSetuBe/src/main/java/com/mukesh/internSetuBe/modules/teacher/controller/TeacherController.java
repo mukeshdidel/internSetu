@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.teacher.controller;
 
 
 import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
+import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.service.TeacherService;
 import jakarta.validation.Valid;
@@ -29,4 +30,13 @@ public class TeacherController {
     public ResponseEntity<List<TeacherInternshipGetResponse>> getAllInternships() {
         return ResponseEntity.status(HttpStatus.OK).body(teacherService.getAllInternships());
     }
+
+    @GetMapping("/application")
+    public ResponseEntity<List<TeacherApplicationGetResponse>> getAllApplications() {
+        return ResponseEntity.status(HttpStatus.OK).body(teacherService.getAllApplications());
+    }
+
+
+
+    /// ///// warning !!!!!!!! the applications are not showing on the fe i have to fix it friendly reminder to myself
 }

@@ -79,4 +79,6 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
         AND i.status = :status
     """)
     List<InternshipPosting> findByTeacherIdAndStatus(Long teacherId, InternshipStatus status);
+
+
 }

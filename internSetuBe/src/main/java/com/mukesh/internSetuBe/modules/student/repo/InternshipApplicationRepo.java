@@ -26,4 +26,15 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
     List<InternshipApplication> findByStudentUserId(Long userId);
 
     Optional<InternshipApplication> findByIdAndStudent(Long id, Student referenceById);
+
+    @Query("""
+        SELECT a
+        FROM InternshipApplication a
+        LEFT JOIN FETCH a.student s
+        LEFT JOIN FETCH a.internshipPosting i
+        JOIN i.college c
+        JOIN Teacher t ON c.id = t.college.id
+        WHERE t.id = :userId
+    """)
+    List<InternshipApplication> findByTeacherUserId(Long userId);
 }

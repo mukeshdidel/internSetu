@@ -1,0 +1,23 @@
+package com.mukesh.internSetuBe.modules.teacher.dto.response;
+
+import com.mukesh.internSetuBe.modules.identity.dto.response.StudentResponse;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+public record TeacherApplicationGetResponse(
+        Long id,
+        TpoInternshipGetResponse internship,
+        StudentResponse student,
+        LocalDateTime appliedAt,
+        ApplicationStatus status,
+        String coverLetter,
+        String appliedWithResumeUrl,
+        Map<String, String> questionResponses,
+        Boolean isApproved,
+        String reviewNote,
+        LocalDateTime reviewedAt
+) {
+}
