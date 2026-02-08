@@ -36,7 +36,13 @@ public class TeacherController {
         return ResponseEntity.status(HttpStatus.OK).body(teacherService.getAllApplications());
     }
 
+    @PutMapping("/application/{id}/approve")
+    public ResponseEntity<TeacherApplicationGetResponse> approveApplication(@PathVariable Long id, @RequestParam(required = false) String reviewNote) {
+        return ResponseEntity.ok(teacherService.approveApplication(id, reviewNote));
+    }
 
-
-    /// ///// warning !!!!!!!! the applications are not showing on the fe i have to fix it friendly reminder to myself
+    @PutMapping("/application/{id}/disapprove")
+    public ResponseEntity<TeacherApplicationGetResponse> disapproveApplication(@PathVariable Long id, @RequestParam(required = false) String reviewNote) {
+        return ResponseEntity.ok(teacherService.disapproveApplication(id, reviewNote));
+    }
 }

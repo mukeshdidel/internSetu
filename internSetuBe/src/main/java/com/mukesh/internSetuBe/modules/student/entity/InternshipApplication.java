@@ -63,4 +63,11 @@ public class InternshipApplication {
     private String reviewNote;
 
     private LocalDateTime reviewedAt;
+
+    @PrePersist
+    public void prePersist() {
+        if(isApproved == null) {
+            isApproved = false;
+        }
+    }
 }

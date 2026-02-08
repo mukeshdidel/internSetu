@@ -11,6 +11,7 @@ public record TeacherApplicationGetResponse(
         Long id,
         TpoInternshipGetResponse internship,
         StudentResponse student,
+        String studentEmail,
         LocalDateTime appliedAt,
         ApplicationStatus status,
         String coverLetter,

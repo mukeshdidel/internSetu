@@ -14,6 +14,7 @@ import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.teacher.repo.TeacherRepo;
 import com.mukesh.internSetuBe.modules.teacher.mapper.TeacherMapper;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -53,5 +54,23 @@ public class TeacherService {
         Long userId = userService.getCurrentUserId();
         List<InternshipApplication> applications = internshipApplicationRepo.findByTeacherUserId(userId);
         return internshipMapper.toTeacherApplicationGetResponseList(applications);
+    }
+
+
+    @Transactional
+    public TeacherApplicationGetResponse approveApplication(Long id, String reviewNote) {
+        Long userId = userService.getCurrentUserId();
+        InternshipApplication application = internshipApplicationRepo.findByIdAndTeacherUserId(id, userId);
+        application.setIsApproved(true);
+        application.setReviewNote(reviewNote);
+        return internshipMapper.toTeacherApplicationGetResponse(internshipApplicationRepo.save(application));
+    }
+
+    public TeacherApplicationGetResponse disapproveApplication(Long id, String reviewNote) {
+        Long userId = userService.getCurrentUserId();
+        InternshipApplication application = internshipApplicationRepo.findByIdAndTeacherUserId(id, userId);
+        application.setIsApproved(false);
+        application.setReviewNote(reviewNote);
+        return internshipMapper.toTeacherApplicationGetResponse(internshipApplicationRepo.save(application));
     }
 }

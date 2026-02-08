@@ -90,6 +90,7 @@ public interface InternshipMapper {
 
     @Mapping(target = "internship", source = "internshipPosting")
     @Mapping(target = "student", source = "student")
+    @Mapping(target = "studentEmail", source = "student.user.email")
     TeacherApplicationGetResponse toTeacherApplicationGetResponse(InternshipApplication internshipApplication);
     List<TeacherApplicationGetResponse> toTeacherApplicationGetResponseList(List<InternshipApplication> applications);
 }
