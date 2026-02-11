@@ -5,7 +5,7 @@ import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyV
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.placementCell.service.TpoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

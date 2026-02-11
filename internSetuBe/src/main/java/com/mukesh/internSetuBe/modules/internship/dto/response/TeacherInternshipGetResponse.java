@@ -1,7 +1,7 @@
-package com.mukesh.internSetuBe.modules.teacher.dto.response;
+package com.mukesh.internSetuBe.modules.internship.dto.response;
 
 import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipLocationType;
 import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
 
 import java.time.LocalDate;

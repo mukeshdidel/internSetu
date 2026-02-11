@@ -1,9 +1,10 @@
 package com.mukesh.internSetuBe.modules.employer.controller;
 
 
-import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.service.EmployerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,11 @@ public class EmployerController {
     @GetMapping("/internship")
     public ResponseEntity<List<EmployerInternshipGetResponse>> getInternships() {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getInternships());
+    }
+
+    @GetMapping("/applications")
+    public ResponseEntity<List<EmployerApplicationGetResponse>> getApplications() {
+        return ResponseEntity.status(HttpStatus.OK).body(employerService.getApplications());
     }
 
 

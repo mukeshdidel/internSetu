@@ -2,20 +2,20 @@ package com.mukesh.internSetuBe.modules.placementCell.service;
 
 
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
-import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.identity.repo.UserRepo;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
-import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.placementCell.repo.PlacementCellRepo;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.PlacementCellMapper;
 import jakarta.persistence.EntityNotFoundException;

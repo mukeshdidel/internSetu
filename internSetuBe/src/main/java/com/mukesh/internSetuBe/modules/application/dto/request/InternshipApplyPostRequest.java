@@ -1,6 +1,5 @@
-package com.mukesh.internSetuBe.modules.student.dto.request;
+package com.mukesh.internSetuBe.modules.application.dto.request;
 
-import com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

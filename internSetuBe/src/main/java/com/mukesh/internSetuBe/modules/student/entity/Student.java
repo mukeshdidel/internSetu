@@ -1,8 +1,10 @@
 package com.mukesh.internSetuBe.modules.student.entity;
 
 
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
+import com.mukesh.internSetuBe.modules.student.enums.Gender;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,6 +1,6 @@
 package com.mukesh.internSetuBe.modules.student.dto.request;
 
-import com.mukesh.internSetuBe.modules.student.entity.Gender;
+import com.mukesh.internSetuBe.modules.student.enums.Gender;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 

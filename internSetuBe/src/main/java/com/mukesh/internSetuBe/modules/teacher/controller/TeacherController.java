@@ -3,7 +3,7 @@ package com.mukesh.internSetuBe.modules.teacher.controller;
 
 import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
-import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.TeacherInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.service.TeacherService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

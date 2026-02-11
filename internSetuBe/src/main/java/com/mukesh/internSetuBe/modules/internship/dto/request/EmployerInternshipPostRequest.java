@@ -1,6 +1,6 @@
-package com.mukesh.internSetuBe.modules.employer.dto.request;
+package com.mukesh.internSetuBe.modules.internship.dto.request;
 
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipLocationType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;

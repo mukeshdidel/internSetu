@@ -1,4 +1,4 @@
-package com.mukesh.internSetuBe.modules.student.entity;
+package com.mukesh.internSetuBe.modules.student.enums;
 
 public enum Gender {
     MALE,

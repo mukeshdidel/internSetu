@@ -1,21 +1,24 @@
 package com.mukesh.internSetuBe.modules.employer.service;
 
 
-import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
+import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
-import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.modules.employer.mapper.EmployerMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
-import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
 import jakarta.persistence.EntityNotFoundException;
@@ -35,6 +38,7 @@ public class EmployerService {
     private final CompanyRepo companyRepo;
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
     private final SkillRepo skillRepo;
+    private final InternshipApplicationRepo internshipApplicationRepo;
 
 
     private final EmployerMapper employerMapper;
@@ -74,5 +78,12 @@ public class EmployerService {
         Long userId = userService.getCurrentUserId();
         List<InternshipPosting> internshipPostings = internshipPostingRepo.findByEmployerUserId(userId);
         return internshipMapper.toEmployerInternshipGetResponseList(internshipPostings);
+    }
+
+    public List<EmployerApplicationGetResponse> getApplications() {
+        Long userId = userService.getCurrentUserId();
+        List<InternshipApplication> applications = internshipApplicationRepo.findByEmployerUserIdAndIsApproved(userId, true);
+        return internshipMapper.toEmployerApplicationGetResponseList(applications);
+
     }
 }

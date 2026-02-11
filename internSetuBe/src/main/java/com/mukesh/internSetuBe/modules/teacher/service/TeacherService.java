@@ -1,15 +1,15 @@
 package com.mukesh.internSetuBe.modules.teacher.service;
 
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
-import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
-import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
-import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
-import com.mukesh.internSetuBe.modules.student.repo.InternshipApplicationRepo;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
 import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
-import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.TeacherInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.teacher.repo.TeacherRepo;

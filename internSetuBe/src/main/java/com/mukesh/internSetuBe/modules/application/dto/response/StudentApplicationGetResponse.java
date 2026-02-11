@@ -1,7 +1,7 @@
-package com.mukesh.internSetuBe.modules.student.dto.response;
+package com.mukesh.internSetuBe.modules.application.dto.response;
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 
 
 import java.time.LocalDateTime;

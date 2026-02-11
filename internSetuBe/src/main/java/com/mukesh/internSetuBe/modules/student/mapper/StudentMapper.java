@@ -1,10 +1,10 @@
 package com.mukesh.internSetuBe.modules.student.mapper;
 
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.employer.mapper.CompanyMapper;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
-import com.mukesh.internSetuBe.modules.student.dto.request.InternshipApplyPostRequest;
+import com.mukesh.internSetuBe.modules.application.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.CertificateResponse;
@@ -66,7 +66,7 @@ public interface StudentMapper {
     @Mapping(target = "internshipPosting", source = "internshipPosting")
     @Mapping(target = "student", source = "referenceById")
     @Mapping(target = "appliedAt", expression = "java(java.time.LocalDateTime.now())")
-    @Mapping(target = "status", expression = "java(com.mukesh.internSetuBe.modules.student.enums.ApplicationStatus.APPLIED)")
+    @Mapping(target = "status", expression = "java(com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus.APPLIED)")
     InternshipApplication toInternshipApplication(InternshipApplyPostRequest internshipApplyPostRequest, InternshipPosting internshipPosting, Student referenceById);
 
     @Mapping(target = "id", ignore = true)

@@ -1,38 +1,34 @@
-package com.mukesh.internSetuBe.modules.employer.mapper;
+package com.mukesh.internSetuBe.modules.internship.mapper;
 
 
-import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerInternshipPostRequest;
-import com.mukesh.internSetuBe.modules.employer.dto.response.CompanyResponse;
-import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
+import com.mukesh.internSetuBe.modules.employer.mapper.CompanyMapper;
+import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
+import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.mapper.CollegeMapper;
-import com.mukesh.internSetuBe.modules.student.dto.response.SkillResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentApplicationGetResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipGetResponse;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
-import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.dto.response.StudentApplicationGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipWithStatus;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
+import com.mukesh.internSetuBe.modules.student.mapper.StudentMapper;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
-import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherInternshipGetResponse;
-import org.mapstruct.Context;
+import com.mukesh.internSetuBe.modules.internship.dto.response.TeacherInternshipGetResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.ReportingPolicy;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Mapper(
         componentModel = "spring",
         uses = {
                 CollegeMapper.class,
-                CompanyMapper.class
-
+                CompanyMapper.class,
+                StudentMapper.class
         }
 )
 public interface InternshipMapper {
@@ -93,4 +89,11 @@ public interface InternshipMapper {
     @Mapping(target = "studentEmail", source = "student.user.email")
     TeacherApplicationGetResponse toTeacherApplicationGetResponse(InternshipApplication internshipApplication);
     List<TeacherApplicationGetResponse> toTeacherApplicationGetResponseList(List<InternshipApplication> applications);
+
+
+    @Mapping(target = "internship", source = "internshipPosting")
+    @Mapping(target = "student", source = "student")
+    @Mapping(target = "studentEmail", source = "student.user.email")
+    EmployerApplicationGetResponse toEmployerApplicationGetResponse(InternshipApplication internshipApplication);
+    List<EmployerApplicationGetResponse> toEmployerApplicationGetResponseList(List<InternshipApplication> applications);
 }

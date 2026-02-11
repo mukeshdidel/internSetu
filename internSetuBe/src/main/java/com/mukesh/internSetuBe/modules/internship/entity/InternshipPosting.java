@@ -1,9 +1,10 @@
-package com.mukesh.internSetuBe.modules.employer.entity;
+package com.mukesh.internSetuBe.modules.internship.entity;
 
 
-import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipLocationType;
+import com.mukesh.internSetuBe.modules.employer.entity.Company;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipLocationType;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import jakarta.persistence.*;

@@ -1,7 +1,7 @@
 package com.mukesh.internSetuBe.modules.placementCell.entity;
 
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.student.entity.Student;

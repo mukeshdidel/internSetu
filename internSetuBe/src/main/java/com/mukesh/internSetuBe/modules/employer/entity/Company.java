@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.employer.entity;
 
 
 import com.mukesh.internSetuBe.modules.employer.enums.IndustryType;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,9 +1,9 @@
-package com.mukesh.internSetuBe.modules.employer.repo;
+package com.mukesh.internSetuBe.modules.internship.mapper;
 
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.student.dto.response.StudentInternshipWithStatus;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipWithStatus;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

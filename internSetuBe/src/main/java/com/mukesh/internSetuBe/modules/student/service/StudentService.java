@@ -1,15 +1,20 @@
 package com.mukesh.internSetuBe.modules.student.service;
 
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.employer.mapper.InternshipMapper;
-import com.mukesh.internSetuBe.modules.employer.repo.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.application.dto.response.StudentApplicationGetResponse;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipGetResponse;
+import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipWithStatus;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
+import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
-import com.mukesh.internSetuBe.modules.student.dto.request.InternshipApplyPostRequest;
+import com.mukesh.internSetuBe.modules.application.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.*;
-import com.mukesh.internSetuBe.modules.employer.enums.InternshipStatus;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.student.entity.*;
 import com.mukesh.internSetuBe.modules.student.mapper.StudentMapper;

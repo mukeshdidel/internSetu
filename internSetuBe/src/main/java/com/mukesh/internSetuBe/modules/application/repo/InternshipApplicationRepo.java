@@ -1,7 +1,7 @@
-package com.mukesh.internSetuBe.modules.student.repo;
+package com.mukesh.internSetuBe.modules.application.repo;
 
-import com.mukesh.internSetuBe.modules.employer.entity.InternshipPosting;
-import com.mukesh.internSetuBe.modules.student.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -50,4 +50,18 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         AND a.id = :id
     """)
     InternshipApplication findByIdAndTeacherUserId(Long id, Long userId);
+
+    @Query("""
+        SELECT a
+        FROM InternshipApplication a
+        LEFT JOIN FETCH a.student s
+        LEFT JOIN FETCH s.user u
+        LEFT JOIN FETCH a.internshipPosting i
+        LEFT JOIN FETCH i.college c
+        JOIN i.company comp
+        JOIN Employer e ON comp.id = e.company.id
+        WHERE e.id = :userId
+        AND a.isApproved = :b
+    """)
+    List<InternshipApplication> findByEmployerUserIdAndIsApproved(Long userId, boolean b);
 }
