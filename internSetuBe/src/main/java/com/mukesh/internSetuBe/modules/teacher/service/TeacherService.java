@@ -18,6 +18,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -63,6 +64,7 @@ public class TeacherService {
         InternshipApplication application = internshipApplicationRepo.findByIdAndTeacherUserId(id, userId);
         application.setIsApproved(true);
         application.setReviewNote(reviewNote);
+        application.setAppliedAt(LocalDateTime.now());
         return internshipMapper.toTeacherApplicationGetResponse(internshipApplicationRepo.save(application));
     }
 

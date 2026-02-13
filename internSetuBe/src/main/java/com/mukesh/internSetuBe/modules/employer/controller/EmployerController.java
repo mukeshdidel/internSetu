@@ -37,7 +37,7 @@ public class EmployerController {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getInternships());
     }
 
-    @GetMapping("/applications")
+    @GetMapping("/application")
     public ResponseEntity<List<EmployerApplicationGetResponse>> getApplications() {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getApplications());
     }

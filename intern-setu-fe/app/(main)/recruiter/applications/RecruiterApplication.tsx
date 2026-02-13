@@ -54,7 +54,7 @@ const RecruiterApplications = () => {
         try {
             setLoading(true);
             const res = await callBackend("/employer/application");
-            if (!res.success) throw new Error("Failed to fetch applications");
+            if (!res.success) throw new Error("Failed to fetch applications");           
             setApplications(res.data || []);
         } catch (error) {
             console.log(error);
