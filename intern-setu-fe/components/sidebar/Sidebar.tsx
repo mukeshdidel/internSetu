@@ -130,6 +130,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             label: "Work",
             items: [
                 { name: "Internships", href: "/hr/internships", icon: <Briefcase /> },
+                { name: "Applications", href: "/hr/applications", icon: <FileText /> },
             ],
         },
         { items: [{ name: "Profile", href: "/hr/profile", icon: <User /> }] },
@@ -145,6 +146,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             label: "Work",
             items: [
                 { name: "Internships", href: "/recruiter/internships", icon: <Briefcase /> },
+                { name: "Applications", href: "/recruiter/applications", icon: <FileText /> },
             ],
         },
         { items: [{ name: "Profile", href: "/recruiter/profile", icon: <User /> }] },
