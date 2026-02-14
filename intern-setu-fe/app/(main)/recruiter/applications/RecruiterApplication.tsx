@@ -1,6 +1,6 @@
 "use client"
 
-import { FileText, Mail, CalendarDays, User, Download } from "lucide-react";
+import { FileText, Mail, CalendarDays, User, Download, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { callBackend } from "@/actions/backend-proxy";
 import Card from "@/components/ui/Card";
@@ -9,6 +9,9 @@ import Modal from "@/components/ui/Modal";
 import { EmployerInternshipsProps } from "@/lib/features/employer/employerSlice"
 import { StudentProfile } from "@/lib/features/profile/types"
 import Button from "@/components/ui/Button";
+import StatusChangeModal from "./StatusChangeModal";
+import ScheduleInterviewModal from "./ScheduleInterviewModal";
+import SendEmailModal from "./SendEmailModal";
 
 export interface RecruiterInternshipApplication {
     id: number,
@@ -30,6 +33,19 @@ const RecruiterApplications = () => {
     const [loading, setLoading] = useState(false);
     const [selectedApplication, setSelectedApplication] = useState<RecruiterInternshipApplication | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    
+    // Action Modal States
+    const [actionModal, setActionModal] = useState<number | null>(null);
+    const [showStatusModal, setShowStatusModal] = useState(false);
+    const [showInterviewModal, setShowInterviewModal] = useState(false);
+    const [showEmailModal, setShowEmailModal] = useState(false);
+    
+    const [newStatus, setNewStatus] = useState<string>('');
+    const [interviewDate, setInterviewDate] = useState<string>('');
+    const [interviewTime, setInterviewTime] = useState<string>('');
+    const [interviewNotes, setInterviewNotes] = useState<string>('');
+    const [emailMessage, setEmailMessage] = useState<string>('');
+    const [isActionLoading, setIsActionLoading] = useState(false);
 
     const filteredApplications = useMemo(
         () => {
@@ -48,6 +64,91 @@ const RecruiterApplications = () => {
     const handleCloseModal = () => {
         setIsModalOpen(false);
         setSelectedApplication(null);
+    }
+
+    const closeAllActionModals = () => {
+        setActionModal(null);
+        setShowStatusModal(false);
+        setShowInterviewModal(false);
+        setShowEmailModal(false);
+        setNewStatus('');
+        setInterviewDate('');
+        setInterviewTime('');
+        setInterviewNotes('');
+        setEmailMessage('');
+    }
+
+    const openActionMenu = (applicationId: number, status: string) => {
+        setActionModal(applicationId);
+        setNewStatus(status);
+        setShowStatusModal(false);
+        setShowInterviewModal(false);
+        setShowEmailModal(false);
+    }
+
+    const handleStatusChange = async (applicationId: number, newApplicationStatus: string) => {
+        setIsActionLoading(true);
+        try {
+            const res = await callBackend(`/employer/application/${applicationId}/status`, "PUT", {status: newApplicationStatus});
+            if (!res.success) {
+                throw new Error(res.data || "Failed to update status");
+            }
+            // Refetch applications
+            await fetchApplications();
+            closeAllActionModals();
+        } catch (error) {
+            console.error("Error updating application status:", error);
+            alert("Failed to update status");
+        } finally {
+            setIsActionLoading(false);
+        }
+    }
+
+    const handleScheduleInterview = async (applicationId: number) => {
+        if (!interviewDate || !interviewTime) {
+            alert("Please fill in all required fields");
+            return;
+        }
+        setIsActionLoading(true);
+        try {
+            const res = await callBackend(`/employer/application/${applicationId}/schedule-interview`, "POST", { 
+                interviewDate,
+                interviewTime,
+                notes: interviewNotes 
+            });
+            if (!res.success) {
+                throw new Error(res.data || "Failed to schedule interview");
+            }
+            // Refetch applications
+            await fetchApplications();
+            closeAllActionModals();
+        } catch (error) {
+            console.error("Error scheduling interview:", error);
+            alert("Failed to schedule interview");
+        } finally {
+            setIsActionLoading(false);
+        }
+    }
+
+    const handleSendEmail = async (applicationId: number, email: string, message: string) => {
+        setIsActionLoading(true);
+        try {
+            const res = await callBackend(`/employer/application/${applicationId}/send-email`, "POST", { 
+                recipientEmail: email,
+                subject: 'Update on Your Application',
+                message: message || 'Thank you for your application. We will get back to you soon.'
+            });
+            if (!res.success) {
+                throw new Error(res.data || "Failed to send email");
+            }
+            alert("Email sent successfully!");
+            closeAllActionModals();
+        } catch (error) {
+            console.error("Error sending email:", error);
+            alert("Failed to send email");
+        } finally {
+            setIsActionLoading(false);
+        }
     }
 
     const fetchApplications = async () => {
@@ -141,10 +242,15 @@ const RecruiterApplications = () => {
                                             <span className="font-medium">Cover Letter:</span> {application.coverLetter}
                                         </p>
                                     )}
-                                    <Button variant="secondary" size="md" onClick={() => handleViewDetails(application)} className="flex items-center gap-2">
-                                        <FileText className="w-4 h-4" />
-                                        View Details
-                                    </Button>
+                                    <div className="flex gap-2">
+                                        <Button variant="secondary" size="md" onClick={() => handleViewDetails(application)} className="flex-1 flex items-center justify-center gap-2">
+                                            <FileText className="w-4 h-4" />
+                                            View
+                                        </Button>
+                                        <Button size="md" onClick={() => openActionMenu(application.id, application.status)} className="flex-1">
+                                            Action
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
                         </Card>
@@ -239,6 +345,84 @@ const RecruiterApplications = () => {
                     </div>
                 </Modal>
             )}
+
+            {/* Action Menu - Choose what to do */}
+            {actionModal && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <Card className="w-full max-w-sm p-6">
+                        <div className="flex justify-between items-center mb-6">
+                            <h2 className="text-lg font-bold">Application Actions</h2>
+                            <button
+                                onClick={closeAllActionModals}
+                                className="p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded"
+                            >
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <div className="space-y-3">
+                            <Button
+                                onClick={() => setShowStatusModal(true)}
+                                className="w-full justify-center"
+                                size="md"
+                            >
+                                Change Status
+                            </Button>
+                            <Button
+                                onClick={() => setShowInterviewModal(true)}
+                                className="w-full justify-center bg-green-600 hover:bg-green-700"
+                                size="md"
+                            >
+                                Schedule Interview
+                            </Button>
+                            <Button
+                                onClick={() => setShowEmailModal(true)}
+                                className="w-full justify-center bg-blue-600 hover:bg-blue-700"
+                                size="md"
+                            >
+                                Send Email
+                            </Button>
+                        </div>
+                    </Card>
+                </div>
+            )}
+
+            {/* Status Change Modal */}
+            <StatusChangeModal
+                isOpen={showStatusModal}
+                newStatus={newStatus}
+                isLoading={isActionLoading}
+                onClose={() => setShowStatusModal(false)}
+                onStatusSelect={setNewStatus}
+                onStatusChange={(status) => handleStatusChange(actionModal!, status)}
+            />
+
+            {/* Schedule Interview Modal */}
+            <ScheduleInterviewModal
+                isOpen={showInterviewModal}
+                interviewDate={interviewDate}
+                interviewTime={interviewTime}
+                interviewNotes={interviewNotes}
+                isLoading={isActionLoading}
+                onClose={() => setShowInterviewModal(false)}
+                onDateChange={setInterviewDate}
+                onTimeChange={setInterviewTime}
+                onNotesChange={setInterviewNotes}
+                onSchedule={() => handleScheduleInterview(actionModal!)}
+            />
+
+            {/* Send Email Modal */}
+            <SendEmailModal
+                isOpen={showEmailModal}
+                message={emailMessage}
+                isLoading={isActionLoading}
+                onClose={() => setShowEmailModal(false)}
+                onMessageChange={setEmailMessage}
+                onSend={() => {
+                    const app = applications.find(a => a.id === actionModal);
+                    if (app) handleSendEmail(actionModal!, app.studentEmail, emailMessage);
+                }}
+            />
         </div>
     )
 }
