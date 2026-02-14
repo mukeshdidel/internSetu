@@ -64,4 +64,16 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         AND a.isApproved = :b
     """)
     List<InternshipApplication> findByEmployerUserIdAndIsApproved(Long userId, boolean b);
+
+
+    @Query("""
+        SELECT a
+        FROM InternshipApplication a
+        JOIN a.internshipPosting i
+        JOIN i.company comp
+        JOIN Employer e ON comp.id = e.company.id
+        WHERE e.id = :userId
+        AND a.id = :applicationId
+    """)
+    Optional<InternshipApplication> findByIdAndEmployerUserId(Long applicationId, Long userId);
 }

@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.employer.service;
 
 
 import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
@@ -22,6 +23,7 @@ import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -85,5 +87,15 @@ public class EmployerService {
         List<InternshipApplication> applications = internshipApplicationRepo.findByEmployerUserIdAndIsApproved(userId, true);
         return internshipMapper.toEmployerApplicationGetResponseList(applications);
 
+    }
+
+
+    @Transactional
+    public void updateApplicationStatus(Long applicationId, ApplicationStatus status) {
+        Long userId = userService.getCurrentUserId();
+        InternshipApplication application = internshipApplicationRepo.findByIdAndEmployerUserId(applicationId, userId)
+                .orElseThrow(() -> new EntityNotFoundException("Application not found"));
+        application.setStatus(status);
+        return;
     }
 }

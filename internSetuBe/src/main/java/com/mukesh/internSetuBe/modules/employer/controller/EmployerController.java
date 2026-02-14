@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.modules.employer.controller;
 
 
+import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
@@ -41,6 +42,16 @@ public class EmployerController {
     public ResponseEntity<List<EmployerApplicationGetResponse>> getApplications() {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getApplications());
     }
+
+    @PutMapping("/application/{applicationId}/status")
+    public String updateApplicationStatus(@PathVariable Long applicationId, @RequestParam ApplicationStatus status) {
+        employerService.updateApplicationStatus(applicationId, status);
+        return "Application status updated successfully";
+    }
+
+
+
+    
 
 
 }
