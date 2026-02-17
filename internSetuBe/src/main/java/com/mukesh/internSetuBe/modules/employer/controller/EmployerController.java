@@ -7,6 +7,8 @@ import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplication
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
 import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.service.EmployerService;
+import com.mukesh.internSetuBe.modules.interview.dto.response.EmployerInterviewScheduleResponse;
+import com.mukesh.internSetuBe.modules.interview.service.InterviewScheduleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,6 +24,7 @@ public class EmployerController {
 
 
     private final EmployerService employerService;
+    private final InterviewScheduleService interviewScheduleService;
 
     @GetMapping("/college")
     public ResponseEntity<List<EmployerCollegeGetResponse>> getColleges() {
@@ -49,7 +52,13 @@ public class EmployerController {
         return "Application status updated successfully";
     }
 
+    @GetMapping("/application/{applicationId}/schedule-interview")
+    public ResponseEntity<List<EmployerInterviewScheduleResponse>> getInterviewSchedule(@PathVariable Long applicationId) {
+        return ResponseEntity.status(HttpStatus.OK).body(interviewScheduleService.getEmployerInterviewSchedule(applicationId));
+    }
 
+//    @PostMapping("/application/{applicationId}/schedule-interview")
+//    public
 
     
 

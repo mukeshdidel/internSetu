@@ -2,11 +2,14 @@ package com.mukesh.internSetuBe.modules.employer.entity;
 
 
 import com.mukesh.internSetuBe.modules.identity.entity.User;
+import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -28,5 +31,8 @@ public class Employer {
     private Company company;
 
     private String linkedinProfile;
+
+    @OneToMany(mappedBy = "interviewer", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<InterviewSchedule> interviewSchedules;
 
 }

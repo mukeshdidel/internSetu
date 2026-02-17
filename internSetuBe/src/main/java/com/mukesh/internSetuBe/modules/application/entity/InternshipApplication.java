@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.modules.application.entity;
 
 
+import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
 import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
@@ -12,6 +13,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -71,4 +73,8 @@ public class InternshipApplication {
             isApproved = false;
         }
     }
+
+    @OneToMany(mappedBy = "application", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<InterviewSchedule> interviewSchedules;
+
 }
