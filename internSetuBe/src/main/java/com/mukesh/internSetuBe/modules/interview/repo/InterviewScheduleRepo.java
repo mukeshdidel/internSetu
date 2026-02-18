@@ -10,9 +10,13 @@ public interface InterviewScheduleRepo extends JpaRepository<InterviewSchedule, 
 
     @Query("""
             SELECT is
-            FROM interviewSchedule is
+            FROM InterviewSchedule is
             JOIN FETCH is.application a
-            JOIN FETCH 
+            JOIN FETCh a.internship i
+            JOIN FETCH i.student s
+            JOIN FETCH s.user u
+            JOIN FETCH i.college c
+            WHERE i.employer.user.id = :userId
         """)
     List<InterviewSchedule> findByEmployerUserId(Long userId);
 }
