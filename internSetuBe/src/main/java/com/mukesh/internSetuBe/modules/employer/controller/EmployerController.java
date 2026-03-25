@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.employer.controller;
 
 
 import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
+import com.mukesh.internSetuBe.modules.interview.dto.request.EmployerInterviewScheduleRequest;
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
@@ -56,11 +57,5 @@ public class EmployerController {
     public ResponseEntity<List<EmployerInterviewScheduleResponse>> getInterviewSchedule(@PathVariable Long applicationId) {
         return ResponseEntity.status(HttpStatus.OK).body(interviewScheduleService.getEmployerInterviewSchedule(applicationId));
     }
-
-//    @PostMapping("/application/{applicationId}/schedule-interview")
-//    public
-
-    
-
 
 }
