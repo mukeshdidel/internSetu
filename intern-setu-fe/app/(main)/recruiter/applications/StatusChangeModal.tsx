@@ -43,7 +43,9 @@ const StatusChangeModal = ({
                         </label>
                         <select
                             value={newStatus}
-                            onChange={(e) => onStatusSelect(e.target.value)}
+                            onChange={(e) => {
+                                onStatusSelect(e.target.value);
+                            }}
                             className="w-full px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-sm"
                         >
                             <option value="">Select Status</option>

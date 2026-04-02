@@ -41,9 +41,12 @@ const RecruiterApplications = () => {
     const [showEmailModal, setShowEmailModal] = useState(false);
     
     const [newStatus, setNewStatus] = useState<string>('');
+    const [interviewTitle, setInterviewTitle] = useState<string>('');
+    const [interviewType, setInterviewType] = useState<string>('');
     const [interviewDate, setInterviewDate] = useState<string>('');
     const [interviewTime, setInterviewTime] = useState<string>('');
-    const [interviewNotes, setInterviewNotes] = useState<string>('');
+    const [interviewEndTime, setInterviewEndTime] = useState<string>('');
+    const [interviewMeetingLink, setInterviewMeetingLink] = useState<string>('');
     const [emailMessage, setEmailMessage] = useState<string>('');
     const [isActionLoading, setIsActionLoading] = useState(false);
 
@@ -72,9 +75,12 @@ const RecruiterApplications = () => {
         setShowInterviewModal(false);
         setShowEmailModal(false);
         setNewStatus('');
+        setInterviewTitle('');
+        setInterviewType('');
         setInterviewDate('');
         setInterviewTime('');
-        setInterviewNotes('');
+        setInterviewEndTime('');
+        setInterviewMeetingLink('');
         setEmailMessage('');
     }
 
@@ -89,7 +95,10 @@ const RecruiterApplications = () => {
     const handleStatusChange = async (applicationId: number, newApplicationStatus: string) => {
         setIsActionLoading(true);
         try {
-            const res = await callBackend(`/employer/application/${applicationId}/status`, "PUT", {status: newApplicationStatus});
+            const res = await callBackend(
+                `/employer/application/${applicationId}/status?status=${encodeURIComponent(newApplicationStatus)}`,
+                "PUT"
+            );
             if (!res.success) {
                 throw new Error(res.data || "Failed to update status");
             }
@@ -105,16 +114,22 @@ const RecruiterApplications = () => {
     }
 
     const handleScheduleInterview = async (applicationId: number) => {
-        if (!interviewDate || !interviewTime) {
+        if (!interviewTitle || !interviewType || !interviewDate || !interviewTime || !interviewEndTime || !interviewMeetingLink) {
             alert("Please fill in all required fields");
             return;
         }
         setIsActionLoading(true);
         try {
+            // Format LocalDateTime for backend (ISO 8601 format: YYYY-MM-DDTHH:mm:ss)
+            const startTime = `${interviewDate}T${interviewTime}:00`;
+            const endTime = `${interviewDate}T${interviewEndTime}:00`;
+
             const res = await callBackend(`/employer/application/${applicationId}/schedule-interview`, "POST", { 
-                interviewDate,
-                interviewTime,
-                notes: interviewNotes 
+                title: interviewTitle,
+                interviewType,
+                startTime,
+                endTime,
+                meetingLink: interviewMeetingLink
             });
             if (!res.success) {
                 throw new Error(res.data || "Failed to schedule interview");
@@ -329,8 +344,7 @@ const RecruiterApplications = () => {
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all"
                                 >
-                                    <Download className="w-4 h-4" />
-                                    Download Resume
+                                    Resume
                                 </a>
                             </div>
                         )}
@@ -400,14 +414,20 @@ const RecruiterApplications = () => {
             {/* Schedule Interview Modal */}
             <ScheduleInterviewModal
                 isOpen={showInterviewModal}
+                title={interviewTitle}
+                interviewType={interviewType}
                 interviewDate={interviewDate}
                 interviewTime={interviewTime}
-                interviewNotes={interviewNotes}
+                endTime={interviewEndTime}
+                meetingLink={interviewMeetingLink}
                 isLoading={isActionLoading}
                 onClose={() => setShowInterviewModal(false)}
+                onTitleChange={setInterviewTitle}
+                onTypeChange={setInterviewType}
                 onDateChange={setInterviewDate}
                 onTimeChange={setInterviewTime}
-                onNotesChange={setInterviewNotes}
+                onEndTimeChange={setInterviewEndTime}
+                onMeetingLinkChange={setInterviewMeetingLink}
                 onSchedule={() => handleScheduleInterview(actionModal!)}
             />
 

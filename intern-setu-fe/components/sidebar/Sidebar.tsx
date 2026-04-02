@@ -67,6 +67,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             items: [
                 { name: "Internships", href: "/teacher/internships", icon: <Briefcase /> },
                 { name: "Placement Calendar", href: "/teacher/calendar", icon: <Calendar /> },
+                { name: 'Applications', href: '/teacher/applications', icon: <FileText /> }
             ]
         },
         { items: [{ name: "Profile", href: "/teacher/profile", icon: <User /> }] }
