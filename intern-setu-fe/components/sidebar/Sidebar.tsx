@@ -12,14 +12,13 @@ import {
     CheckCircle,
     GraduationCap,
     ShieldCheck,
-    Heart,
     History,
     Settings,
     HelpCircle,
-    X,
     Menu,
     Building
 } from "lucide-react"
+
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ReactNode, useMemo } from "react"
@@ -132,14 +131,16 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             items: [
                 { name: "Internships", href: "/hr/internships", icon: <Briefcase /> },
                 { name: "Applications", href: "/hr/applications", icon: <FileText /> },
+                { name: "Interviews", href: "/hr/interviews", icon: <Calendar /> },
             ],
         },
         { items: [{ name: "Profile", href: "/hr/profile", icon: <User /> }] },
     ],
     RECRUITER: [
-        { items: [
-            { name: "Dashboard", href: "/recruiter/dashboard", icon: <LayoutDashboard /> },
-            { name: "Colleges", href: "/recruiter/colleges", icon: <Building /> }
+        { 
+            items: [
+                { name: "Dashboard", href: "/recruiter/dashboard", icon: <LayoutDashboard /> },
+                { name: "Colleges", href: "/recruiter/colleges", icon: <Building /> }
             ] 
         },
         
@@ -148,6 +149,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             items: [
                 { name: "Internships", href: "/recruiter/internships", icon: <Briefcase /> },
                 { name: "Applications", href: "/recruiter/applications", icon: <FileText /> },
+                { name: "Interviews", href: "/recruiter/interviews", icon: <Calendar /> },
             ],
         },
         { items: [{ name: "Profile", href: "/recruiter/profile", icon: <User /> }] },
