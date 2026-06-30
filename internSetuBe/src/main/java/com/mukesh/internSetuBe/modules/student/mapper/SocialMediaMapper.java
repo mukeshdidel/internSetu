@@ -4,10 +4,11 @@ package com.mukesh.internSetuBe.modules.student.mapper;
 import com.mukesh.internSetuBe.modules.student.dto.response.SocialMediaPlatformResponse;
 import com.mukesh.internSetuBe.modules.student.entity.SocialMediaPlatform;
 import org.mapstruct.Mapper;
+import org.mapstruct.MappingConstants;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface SocialMediaMapper {
 
     // entity -> dto (SocialMediaPlatform -> SocialMediaPlatformResponse)

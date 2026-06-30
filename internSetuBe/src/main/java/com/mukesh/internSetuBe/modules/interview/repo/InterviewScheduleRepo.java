@@ -9,14 +9,16 @@ import java.util.List;
 public interface InterviewScheduleRepo extends JpaRepository<InterviewSchedule, Long> {
 
     @Query("""
-            SELECT is
-            FROM InterviewSchedule is
-            JOIN FETCH is.application a
-            JOIN FETCh a.internship i
-            JOIN FETCH i.student s
-            JOIN FETCH s.user u
-            JOIN FETCH i.college c
-            WHERE i.employer.user.id = :userId
-        """)
+    SELECT i
+    FROM InterviewSchedule i
+    JOIN FETCH i.application a
+    JOIN FETCH a.internshipPosting p
+    JOIN FETCH a.student s
+    JOIN FETCH s.user
+    JOIN FETCH p.college
+    JOIN FETCH i.interviewer e
+    JOIN FETCH e.user
+    WHERE e.user.id = :userId
+""")
     List<InterviewSchedule> findByEmployerUserId(Long userId);
 }
