@@ -34,40 +34,40 @@ public class StudentController {
     }
 
     @PostMapping("/profile/skill/{id}")
-    public String addSkill(@PathVariable Long id ){
+    public String addSkill(@PathVariable("id") Long id ){
         studentService.addSkill(id);
         return "skill Added";
     }
 
     @DeleteMapping("/profile/skill/{id}")
-    public String deleteSkill(@PathVariable Long id) {
+    public String deleteSkill(@PathVariable("id") Long id) {
         studentService.removeSkill(id);
         return "skilled removed";
     }
 
 
     @PostMapping("/profile/social/{id}")
-    public ResponseEntity<StudentSocialLinksResponse> addSocial(@RequestParam String link, @PathVariable Long id) {
+    public ResponseEntity<StudentSocialLinksResponse> addSocial(@RequestParam("link") String link, @PathVariable("id") Long id) {
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.addSocial(id, link));
 
     }
 
 
     @PutMapping("/profile/social/{id}")
-    public String updateSocial(@RequestParam String link, @PathVariable Long id) {
+    public String updateSocial(@RequestParam("link") String link, @PathVariable("id") Long id) {
         studentService.updateSocial(id, link);
         return "updated";
 
     }
 
     @DeleteMapping("/profile/social/{id}")
-    public String deleteSocial(@PathVariable Long id) {
+    public String deleteSocial(@PathVariable("id") Long id) {
         studentService.removeSocial(id);
         return "link deleted";
     }
 
     @PutMapping("/profile/about")
-    public String updateAbout(@RequestParam String about) {
+    public String updateAbout(@RequestParam("about") String about) {
         studentService.updateAbout(about);
         return "about updated";
     }
@@ -78,7 +78,7 @@ public class StudentController {
     }
 
     @DeleteMapping("/profile/project/{id}")
-    public String deleteProject(@PathVariable Long id){
+    public String deleteProject(@PathVariable("id") Long id){
         studentService.deleteProject(id);
         return "project deleted";
     }
@@ -89,7 +89,7 @@ public class StudentController {
     }
 
     @DeleteMapping("/profile/certificate/{id}")
-    public String deleteCertificate(@PathVariable Long id) {
+    public String deleteCertificate(@PathVariable("id") Long id) {
         studentService.deleteCertificate(id);
         return "certificate deleted";
     }
@@ -101,14 +101,14 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.OK).body(studentService.getInternships());
     }
 
-    @PostMapping("/internship/{id}/apply")
+    @PostMapping("/internship/apply")
     public String applyForInternship(@RequestBody InternshipApplyPostRequest internshipApplyPostRequest) {
         studentService.applyForInternship(internshipApplyPostRequest);
         return "applied";
     }
 
     @PutMapping("/application/{id}")
-    public ResponseEntity<StudentApplicationGetResponse> updateApplication(@PathVariable Long id, @RequestBody InternshipApplyPostRequest internshipApplyPostRequest ) {
+    public ResponseEntity<StudentApplicationGetResponse> updateApplication(@PathVariable("id") Long id, @RequestBody InternshipApplyPostRequest internshipApplyPostRequest ) {
         return ResponseEntity.status(HttpStatus.OK).body(studentService.updateApplication(id, internshipApplyPostRequest));
     }
 

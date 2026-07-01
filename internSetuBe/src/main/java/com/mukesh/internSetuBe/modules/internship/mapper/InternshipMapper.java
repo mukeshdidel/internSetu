@@ -44,6 +44,12 @@ public interface InternshipMapper {
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "applications", ignore = true)
     @Mapping(target = "requiredSkills", source = "requiredSkills")
+    @Mapping(target = "applicationQuestions", source = "request.applicationQuestions")
+    @Mapping(target = "title", source = "request.title")
+    @Mapping(target = "salary", source = "request.salary")
+    @Mapping(target = "duration", source = "request.duration")
+    @Mapping(target = "startDate", source = "request.startDate")
+    @Mapping(target = "deadline", source = "request.deadline")
     InternshipPosting toInternshipPosting(EmployerInternshipPostRequest request, College college, Company company, List<Skill> requiredSkills);
 
 

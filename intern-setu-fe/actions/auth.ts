@@ -19,6 +19,7 @@ const loginAction = async (formData: {email: string, password: string}) => {
 
         const {token} = res.data
 
+
         const cookieStore = await cookies()
         cookieStore.set("token", token, {
             httpOnly: true,

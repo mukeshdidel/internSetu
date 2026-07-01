@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.modules.placementCell.repo;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -20,9 +21,9 @@ public interface CollegeRepo extends JpaRepository<College, Long> {
     <T> List<T> findBy(Class<T> type);
 
     @Query("SELECT c.id FROM PlacementCell p JOIN p.college c WHERE p.id = :userId")
-    Optional<Long> findIdByPlacementCellUserId(Long userId);
+    Optional<Long> findIdByPlacementCellUserId(@Param("userId") Long userId);
 
 
     @Query("SELECT c.emailDomain FROM College c WHERE c.id = :id")
-    Optional<String> findEmailDomainById(Long id);
+    Optional<String> findEmailDomainById(@Param("id") Long id);
 }

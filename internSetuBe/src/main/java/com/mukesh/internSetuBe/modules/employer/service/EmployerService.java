@@ -22,6 +22,8 @@ import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
+import com.mukesh.internSetuBe.modules.identity.service.EmailService;
+import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerApplicationSendEmailRequest;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +43,7 @@ public class EmployerService {
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
     private final SkillRepo skillRepo;
     private final InternshipApplicationRepo internshipApplicationRepo;
+    private final EmailService emailService;
 
 
     private final EmployerMapper employerMapper;
@@ -50,7 +53,7 @@ public class EmployerService {
 
     public List<EmployerCollegeGetResponse> getColleges() {
         Long userId =  userService.getCurrentUserId();
-        List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId, CompanyCollegeVerificationStatus.APPROVED);
+        List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId);
         return companyCollegeVerificationMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
     }
 
@@ -97,5 +100,20 @@ public class EmployerService {
                 .orElseThrow(() -> new EntityNotFoundException("Application not found"));
         application.setStatus(status);
         return;
+    }
+
+    public void sendEmailToApplicant(Long applicationId, EmployerApplicationSendEmailRequest request) {
+        Long userId = userService.getCurrentUserId();
+
+        InternshipApplication application = internshipApplicationRepo.findByIdAndEmployerUserId(applicationId, userId)
+                .orElseThrow(() -> new EntityNotFoundException("Application not found"));
+
+        // prefer provided recipientEmail but fallback to student's email if necessary
+        String to = request.recipientEmail();
+        if(to == null || to.isBlank()){
+            to = application.getStudent().getUser().getEmail();
+        }
+
+        emailService.sendMail(to, request.subject(), request.message());
     }
 }

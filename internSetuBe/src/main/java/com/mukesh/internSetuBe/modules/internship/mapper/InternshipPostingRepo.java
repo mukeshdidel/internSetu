@@ -8,6 +8,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
     @Modifying
     @Transactional
     @Query("UPDATE InternshipPosting i SET i.status = :status WHERE i.id = :id AND i.college = :college")
-    void updateStatusByIdAndTpo(InternshipStatus status, Long id, College college);
+    void updateStatusByIdAndTpo(@Param("status") InternshipStatus status, @Param("id") Long id, @Param("college") College college);
 
     List<InternshipPosting> findByCollege(College college);
 
@@ -34,7 +35,7 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
            JOIN Employer e ON e.company = c
            WHERE e.id = :userId
            """)
-    List<InternshipPosting> findByEmployerUserId(Long userId);
+    List<InternshipPosting> findByEmployerUserId(@Param("userId") Long userId);
 
     @Query("""
            SELECT i
@@ -44,12 +45,12 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
            JOIN PlacementCell p ON p.college = c
            WHERE p.id = :userId
            """)
-    List<InternshipPosting> findByTpoUserId(Long userId);
+    List<InternshipPosting> findByTpoUserId(@Param("userId") Long userId);
 
     @Modifying
     @Transactional
     @Query("UPDATE InternshipPosting i SET i.status = :status WHERE i.id = :id AND i.college IN (SELECT p.college FROM PlacementCell p WHERE p.id = :userId)")
-    void updateStatusByIdAndTpoUserId(InternshipStatus status, Long id, Long userId);
+    void updateStatusByIdAndTpoUserId(@Param("status") InternshipStatus status, @Param("id") Long id, @Param("userId") Long userId);
 
     @Query("""
        SELECT
@@ -67,7 +68,7 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
        WHERE s.id = :userId
        AND i.status = :internshipStatus
        """)
-    List<StudentInternshipWithStatus> findByStudentUserIdAndStatus(Long userId, InternshipStatus internshipStatus);
+    List<StudentInternshipWithStatus> findByStudentUserIdAndStatus(@Param("userId") Long userId, @Param("internshipStatus") InternshipStatus internshipStatus);
 
     @Query("""
         SELECT i
@@ -78,7 +79,7 @@ public interface InternshipPostingRepo extends JpaRepository<InternshipPosting, 
         WHERE t.id = :teacherId
         AND i.status = :status
     """)
-    List<InternshipPosting> findByTeacherIdAndStatus(Long teacherId, InternshipStatus status);
+    List<InternshipPosting> findByTeacherIdAndStatus(@Param("teacherId") Long teacherId, @Param("status") InternshipStatus status);
 
 
 }

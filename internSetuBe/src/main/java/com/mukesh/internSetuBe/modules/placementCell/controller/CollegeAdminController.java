@@ -19,13 +19,13 @@ public class CollegeAdminController {
 
 
     @GetMapping("/invite/teacher")
-    public ResponseEntity<String> inviteTeacher(@Valid @RequestParam String email ){
+    public ResponseEntity<String> inviteTeacher(@Valid @RequestParam("email") String email ){
         authService.inviteTpoOrTeacher(email, Role.TEACHER);
         return ResponseEntity.ok("invitation sent to teacher's email");
     }
 
     @GetMapping("/invite/tpo")
-    public ResponseEntity<String> inviteTpo(@Valid @RequestParam String email){
+    public ResponseEntity<String> inviteTpo(@Valid @RequestParam("email") String email){
         authService.inviteTpoOrTeacher(email, Role.TPO);
         return ResponseEntity.ok("invitation sent to tpo's email");
     }

@@ -35,7 +35,7 @@ public class AuthController {
     }
 
     @GetMapping("/activate")
-    public ResponseEntity<String> activateAccount(@RequestParam  String token) {
+    public ResponseEntity<String> activateAccount(@RequestParam("token")  String token) {
         boolean isActivated = authService.activateAccount(token);
         if(isActivated){
             return ResponseEntity.ok("your profile is activated");

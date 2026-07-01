@@ -6,6 +6,7 @@ import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerification
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,9 +25,9 @@ public interface CompanyCollegeVerificationRepo extends JpaRepository<CompanyCol
             JOIN FETCH v.college
             JOIN v.company c
             JOIN Employer e ON e.company = c
-            WHERE e.id = :userId and v.status = :status
+            WHERE e.id = :userId
     """)
-    List<CompanyCollegeVerification> findByEmployerUserId(Long userId, CompanyCollegeVerificationStatus status);
+    List<CompanyCollegeVerification> findByEmployerUserId(@Param("userId") Long userId);
 
 
     @Query("""
@@ -37,7 +38,7 @@ public interface CompanyCollegeVerificationRepo extends JpaRepository<CompanyCol
         JOIN PlacementCell p ON p.college = c
         WHERE p.id = :userId
     """)
-    List<CompanyCollegeVerification> findByPlacementCellUserId(Long userId);
+    List<CompanyCollegeVerification> findByPlacementCellUserId(@Param("userId") Long userId);
 
 //    @Query("SELECT v FROM PlacementCell p JOIN p.college c JOIN c.companyCollegeVerification v WHERE p.id = :userId AND v.company.id = :companyId ")
     @Query("""
@@ -47,6 +48,6 @@ public interface CompanyCollegeVerificationRepo extends JpaRepository<CompanyCol
         JOIN PlacementCell p ON p.college = c
         WHERE p.id = :userId AND v.company.id = :companyId
     """)
-    Optional<CompanyCollegeVerification> findByTpoUserIdAndCompanyId(Long userId, Long companyId);
+    Optional<CompanyCollegeVerification> findByTpoUserIdAndCompanyId(@Param("userId") Long userId, @Param("companyId") Long companyId);
 
 }

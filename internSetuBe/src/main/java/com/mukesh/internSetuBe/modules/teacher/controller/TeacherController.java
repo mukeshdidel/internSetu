@@ -37,12 +37,12 @@ public class TeacherController {
     }
 
     @PutMapping("/application/{id}/approve")
-    public ResponseEntity<TeacherApplicationGetResponse> approveApplication(@PathVariable Long id, @RequestParam(required = false) String reviewNote) {
+    public ResponseEntity<TeacherApplicationGetResponse> approveApplication(@PathVariable("id") Long id, @RequestParam(required = false, value = "reviewNote") String reviewNote) {
         return ResponseEntity.ok(teacherService.approveApplication(id, reviewNote));
     }
 
     @PutMapping("/application/{id}/disapprove")
-    public ResponseEntity<TeacherApplicationGetResponse> disapproveApplication(@PathVariable Long id, @RequestParam(required = false) String reviewNote) {
+    public ResponseEntity<TeacherApplicationGetResponse> disapproveApplication(@PathVariable("id") Long id, @RequestParam(required = false, value = "reviewNote") String reviewNote) {
         return ResponseEntity.ok(teacherService.disapproveApplication(id, reviewNote));
     }
 }

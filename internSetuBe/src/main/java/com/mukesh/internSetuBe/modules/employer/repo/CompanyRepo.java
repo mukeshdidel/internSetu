@@ -4,6 +4,7 @@ package com.mukesh.internSetuBe.modules.employer.repo;
 import com.mukesh.internSetuBe.modules.employer.entity.Company;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -14,6 +15,6 @@ public interface CompanyRepo extends JpaRepository<Company, Long> {
 
 
     @Query("SELECT e.company.id FROM Employer e WHERE e.id = :userId")
-    Optional<Long> findIdByUserId(Long userId);
+    Optional<Long> findIdByUserId(@Param("userId") Long userId);
 
 }

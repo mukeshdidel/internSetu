@@ -34,7 +34,7 @@ public class TpoController {
     }
 
     @PostMapping("/company/{id}/verify")
-    public String verifyCompany(@Valid @RequestBody CollegeCompanyVerifyPostRequest collegeCompanyVerifyPostRequest, @PathVariable Long id) {
+    public String verifyCompany(@Valid @RequestBody CollegeCompanyVerifyPostRequest collegeCompanyVerifyPostRequest, @PathVariable("id") Long id) {
         tpoService.verifyCompany(id, collegeCompanyVerifyPostRequest);
         return "verification done";
     }
@@ -45,7 +45,7 @@ public class TpoController {
     }
 
     @PostMapping("/internship/{id}/status")
-    public String updateInternshipStatus(@RequestParam InternshipStatus status, @PathVariable Long id) {
+    public String updateInternshipStatus(@RequestParam("status") InternshipStatus status, @PathVariable("id") Long id) {
         tpoService.updateInternshipStatus(id, status);
         return "status updated";
     }

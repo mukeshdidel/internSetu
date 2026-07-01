@@ -16,7 +16,7 @@ public class CompanyController {
     private final AuthService authService;
 
     @GetMapping("/invite/recruiter")
-    public String inviteRecruiter(@RequestParam String email) {
+    public String inviteRecruiter(@RequestParam("email") String email) {
         authService.inviteRecruiter(email);
         return "invitation sent to the recruiter";
     }

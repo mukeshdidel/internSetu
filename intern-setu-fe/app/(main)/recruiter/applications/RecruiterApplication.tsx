@@ -124,7 +124,8 @@ const RecruiterApplications = () => {
             const startTime = `${interviewDate}T${interviewTime}:00`;
             const endTime = `${interviewDate}T${interviewEndTime}:00`;
 
-            const res = await callBackend(`/employer/application/${applicationId}/schedule-interview`, "POST", { 
+            const res = await callBackend(`/employer/application/schedule-interview`, "POST", { 
+                applicationId,
                 title: interviewTitle,
                 interviewType,
                 startTime,

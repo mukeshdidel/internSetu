@@ -135,7 +135,8 @@ const AddInternshipModal = ({ onClose }: { onClose: () => void }) => {
                     <DropDownmenu
                         label="Select College"
                         placeholder="Select college"
-                        optoins={colleges.map((college: any) => ({ 
+                        // @ts-ignore
+                        optoins={colleges.filter(college => college.status === "APPROVED").map((college: any) => ({ 
                             label: college.college.name, 
                             value: college.college.id 
                         }))}

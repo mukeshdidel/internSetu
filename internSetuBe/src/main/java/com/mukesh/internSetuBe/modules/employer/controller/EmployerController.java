@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.modules.employer.controller;
 
 import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.interview.dto.request.EmployerInterviewScheduleRequest;
+import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerApplicationSendEmailRequest;
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
@@ -48,14 +49,25 @@ public class EmployerController {
     }
 
     @PutMapping("/application/{applicationId}/status")
-    public String updateApplicationStatus(@PathVariable Long applicationId, @RequestParam ApplicationStatus status) {
+    public String updateApplicationStatus(@PathVariable("applicationId") Long applicationId, @RequestParam("status") ApplicationStatus status) {
         employerService.updateApplicationStatus(applicationId, status);
         return "Application status updated successfully";
     }
 
-    @GetMapping("/application/{applicationId}/schedule-interview")
-    public ResponseEntity<List<EmployerInterviewScheduleResponse>> getInterviewSchedule(@PathVariable Long applicationId) {
-        return ResponseEntity.status(HttpStatus.OK).body(interviewScheduleService.getEmployerInterviewSchedule(applicationId));
+    @GetMapping("/interview")
+    public ResponseEntity<List<EmployerInterviewScheduleResponse>> getInterviewSchedule() {
+        return ResponseEntity.status(HttpStatus.OK).body(interviewScheduleService.getEmployerInterviewSchedule());
+    }
+
+    @PostMapping("/application/schedule-interview")
+    public ResponseEntity<EmployerInterviewScheduleResponse> createInterviewSchedule(@Valid @RequestBody EmployerInterviewScheduleRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(interviewScheduleService.createInterviewSchedule(request));
+    }
+
+    @PostMapping("/application/{applicationId}/send-email")
+    public ResponseEntity<String> sendEmailToApplicant(@PathVariable("applicationId") Long applicationId, @Valid @RequestBody EmployerApplicationSendEmailRequest request) {
+        employerService.sendEmailToApplicant(applicationId, request);
+        return ResponseEntity.status(HttpStatus.OK).body("Email sent successfully");
     }
 
 }

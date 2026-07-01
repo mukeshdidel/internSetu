@@ -3,9 +3,11 @@ package com.mukesh.internSetuBe.modules.application.repo;
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.student.entity.Student;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,7 +25,7 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         LEFT JOIN FETCH a.internshipPosting
         WHERE a.student.id = :userId
     """)
-    List<InternshipApplication> findByStudentUserId(Long userId);
+    List<InternshipApplication> findByStudentUserId(@Param("userId") Long userId);
 
     Optional<InternshipApplication> findByIdAndStudent(Long id, Student referenceById);
 
@@ -37,7 +39,7 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         JOIN Teacher t ON c.id = t.college.id
         WHERE t.id = :userId
     """)
-    List<InternshipApplication> findByTeacherUserId(Long userId);
+    List<InternshipApplication> findByTeacherUserId(@Param("userId") Long userId);
 
     @Query("""
         SELECT a
@@ -49,7 +51,7 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         WHERE t.id = :userId
         AND a.id = :id
     """)
-    InternshipApplication findByIdAndTeacherUserId(Long id, Long userId);
+    InternshipApplication findByIdAndTeacherUserId(@Param("id") Long id, @Param("userId") Long userId);
 
     @Query("""
         SELECT a
@@ -63,7 +65,7 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         WHERE e.id = :userId
         AND a.isApproved = :b
     """)
-    List<InternshipApplication> findByEmployerUserIdAndIsApproved(Long userId, boolean b);
+    List<InternshipApplication> findByEmployerUserIdAndIsApproved(@Param("userId") Long userId, @Param("b") boolean b);
 
 
     @Query("""
@@ -75,5 +77,5 @@ public interface InternshipApplicationRepo extends JpaRepository<InternshipAppli
         WHERE e.id = :userId
         AND a.id = :applicationId
     """)
-    Optional<InternshipApplication> findByIdAndEmployerUserId(Long applicationId, Long userId);
+    Optional<InternshipApplication> findByIdAndEmployerUserId(@Param("applicationId") Long applicationId, @Param("userId") Long userId);
 }

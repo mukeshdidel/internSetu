@@ -70,7 +70,7 @@ const ApplyForInternship = ({ internshipId, onClose }: ApplyForInternshipProps) 
         questionResponses: payloadQuestionResponses,
       };
 
-      const res = await callBackend("/student/internship/" + internshipId + "/apply", "POST", body);
+      const res = await callBackend("/student/internship/apply", "POST", body);
       if (!res.success) throw new Error(res.data?.message || "Failed to apply");
 
       setSuccess("Application submitted successfully.");

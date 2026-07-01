@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.modules.interview.repo;
 import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -20,5 +21,5 @@ public interface InterviewScheduleRepo extends JpaRepository<InterviewSchedule, 
     JOIN FETCH e.user
     WHERE e.user.id = :userId
 """)
-    List<InterviewSchedule> findByEmployerUserId(Long userId);
+    List<InterviewSchedule> findByEmployerUserId(@Param("userId") Long userId);
 }
