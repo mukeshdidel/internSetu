@@ -9,6 +9,7 @@ import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.StudentIdentityUpdateRequest;
 import com.mukesh.internSetuBe.modules.student.dto.response.*;
 import com.mukesh.internSetuBe.modules.student.service.StudentService;
+import com.mukesh.internSetuBe.modules.interview.service.InterviewScheduleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ import java.util.List;
 public class StudentController {
 
     private final StudentService studentService;
+    private final InterviewScheduleService interviewScheduleService;
 
 
     // profile --------------------------------------------------------------------------------------------------------
@@ -117,7 +119,9 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.OK).body(studentService.getApplications());
     }
 
-
-
+    @GetMapping("/interview")
+    public ResponseEntity<List<StudentInterviewGetResponse>> getInterviews() {
+        return ResponseEntity.status(HttpStatus.OK).body(interviewScheduleService.getStudentInterviewSchedule());
+    }
 
 }

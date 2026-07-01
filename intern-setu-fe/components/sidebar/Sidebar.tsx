@@ -42,7 +42,7 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             items: [
                 { name: "Internships", href: "/student/internships", icon: <Briefcase /> },
                 { name: "Applications", href: "/student/applications", icon: <FileText /> },
-                { name: "Calendar", href: "/student/calendar", icon: <Calendar /> },
+                { name: "Interviews", href: "/student/interviews", icon: <Calendar /> },
             ]
         },
         {
@@ -55,17 +55,9 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
     TEACHER: [
         { items: [{ name: "Dashboard", href: "/teacher/dashboard", icon: <LayoutDashboard /> }] },
         {
-            label: "Management",
-            items: [
-                { name: "Verify Skills", href: "/teacher/verify", icon: <CheckCircle /> },
-                { name: "My Batches", href: "/teacher/batches", icon: <GraduationCap /> },
-            ]
-        },
-        {
             label: "Drives",
             items: [
                 { name: "Internships", href: "/teacher/internships", icon: <Briefcase /> },
-                { name: "Placement Calendar", href: "/teacher/calendar", icon: <Calendar /> },
                 { name: 'Applications', href: '/teacher/applications', icon: <FileText /> }
             ]
         },
@@ -77,15 +69,18 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             label: "Verification",
             items: [
                 { name: "Company Requests", href: "/tpo/companies", icon: <ShieldCheck /> },
-                { name: "Student Directory", href: "/tpo/students", icon: <Users /> },
             ]
         },
         {
             label: "Drives",
             items: [
                 { name: "Internships", href: "/tpo/internships", icon: <Briefcase /> },
-                { name: "Placement Calendar", href: "/tpo/calendar", icon: <Calendar /> },
+                { name: "Applications", href: "/tpo/applications", icon: <FileText /> },
+                { name: "Interviews", href: "/tpo/interviews", icon: <Calendar /> },
             ]
+        },
+        { 
+            items: [{ name: "Profile", href: "/tpo/profile", icon: <User /> }] 
         }
     ],
     COLLEGE_ADMIN: [
@@ -100,14 +95,14 @@ const navByRole: Record<UserRole | "DEFAULT", NavSection[]> = {
             label: "Verification",
             items: [
                 { name: "Company Requests", href: "/college_admin/companies", icon: <ShieldCheck /> },
-                { name: "Student Directory", href: "/college_admin/students", icon: <Users /> },
             ]
         },
         {
             label: "Drives",
             items: [
-                { name: "Internships", href: "/college_admin/internships", icon: <Briefcase /> },
-                { name: "Placement Calendar", href: "/college_admin/calendar", icon: <Calendar /> },
+                { name: "Internships", href: "/college_admin/internships", icon: <Briefcase /> },                
+                { name: "Applications", href: "/college_admin/applications", icon: <FileText /> },
+                { name: "Interviews", href: "/college_admin/interviews", icon: <Calendar /> },
             ]
         },
         { items: [

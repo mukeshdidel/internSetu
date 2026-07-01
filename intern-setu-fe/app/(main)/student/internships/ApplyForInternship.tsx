@@ -84,7 +84,7 @@ const ApplyForInternship = ({ internshipId, onClose }: ApplyForInternshipProps) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-neutral-900 shadow-2xl">
+      <div className="w-full max-w-3xl max-h-[90vh] rounded-2xl bg-white dark:bg-neutral-900 shadow-2xl flex flex-col">
         <div className="flex items-start justify-between border-b border-neutral-200 dark:border-neutral-800 p-4">
           <div>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">Applying to</p>
@@ -96,7 +96,7 @@ const ApplyForInternship = ({ internshipId, onClose }: ApplyForInternshipProps) 
           </Button>
         </div>
 
-        <div className="space-y-6 p-4">
+        <div className="flex-1 overflow-y-auto space-y-6 p-4">          
           <div>
             <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">Cover Letter</p>
             <textarea

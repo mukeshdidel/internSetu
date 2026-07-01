@@ -11,6 +11,7 @@ import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
 import com.mukesh.internSetuBe.modules.interview.enums.ScheduleStatus;
 import com.mukesh.internSetuBe.modules.interview.mapper.InterviewScheduleMapper;
 import com.mukesh.internSetuBe.modules.interview.repo.InterviewScheduleRepo;
+import com.mukesh.internSetuBe.modules.student.dto.response.StudentInterviewGetResponse;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,12 @@ public class InterviewScheduleService {
         Long userId = userService.getCurrentUserId();
         List<InterviewSchedule> interviewSchedules =  interviewScheduleRepo.findByEmployerUserId(userId);
         return interviewScheduleMapper.toEmployerInterviewScheduleResponseList(interviewSchedules);
+    }
+
+    public List<StudentInterviewGetResponse> getStudentInterviewSchedule() {
+        Long userId = userService.getCurrentUserId();
+        List<InterviewSchedule> interviewSchedules = interviewScheduleRepo.findByStudentUserId(userId);
+        return interviewScheduleMapper.toStudentInterviewGetResponseList(interviewSchedules);
     }
 
     public EmployerInterviewScheduleResponse createInterviewSchedule(EmployerInterviewScheduleRequest request) {

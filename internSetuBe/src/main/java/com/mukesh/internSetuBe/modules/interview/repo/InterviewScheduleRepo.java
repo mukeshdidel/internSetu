@@ -22,4 +22,21 @@ public interface InterviewScheduleRepo extends JpaRepository<InterviewSchedule, 
     WHERE e.user.id = :userId
 """)
     List<InterviewSchedule> findByEmployerUserId(@Param("userId") Long userId);
+
+    @Query("""
+    SELECT i
+    FROM InterviewSchedule i
+    JOIN FETCH i.application a
+    LEFT JOIN FETCH a.questionResponses
+    LEFT JOIN FETCH a.approvedByTeacher t
+    LEFT JOIN FETCH t.user
+    JOIN FETCH a.internshipPosting p
+    JOIN FETCH a.student s
+    JOIN FETCH s.user
+    JOIN FETCH p.college
+    JOIN FETCH i.interviewer e
+    JOIN FETCH e.user
+    WHERE s.user.id = :userId
+""")
+    List<InterviewSchedule> findByStudentUserId(@Param("userId") Long userId);
 }

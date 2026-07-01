@@ -187,6 +187,7 @@ public class StudentService {
 
     }
 
+
     @Transactional
     public StudentApplicationGetResponse updateApplication(Long id, InternshipApplyPostRequest internshipApplyPostRequest) {
         Long userId = userService.getCurrentUserId();
