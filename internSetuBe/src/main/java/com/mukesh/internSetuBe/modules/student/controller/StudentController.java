@@ -26,6 +26,11 @@ public class StudentController {
     private final StudentService studentService;
     private final InterviewScheduleService interviewScheduleService;
 
+    @GetMapping("/dashboard")
+    public ResponseEntity<StudentDashboardResponse> getDashboard() {
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.getDashboardSummary());
+    }
+
 
     // profile --------------------------------------------------------------------------------------------------------
 

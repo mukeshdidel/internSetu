@@ -3,6 +3,7 @@ package com.mukesh.internSetuBe.modules.teacher.controller;
 
 import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
+import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherDashboardResponse;
 import com.mukesh.internSetuBe.modules.internship.dto.response.TeacherInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.service.TeacherService;
 import jakarta.validation.Valid;
@@ -19,6 +20,11 @@ import java.util.List;
 public class TeacherController {
 
     private final TeacherService teacherService;
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<TeacherDashboardResponse> getDashboard() {
+        return ResponseEntity.status(HttpStatus.OK).body(teacherService.getDashboardSummary());
+    }
 
     @PutMapping("/profile/identity")
     public String updateIdentity(@Valid @RequestBody TeacherIdentityPutRequest teacherIdentityPutRequest) {

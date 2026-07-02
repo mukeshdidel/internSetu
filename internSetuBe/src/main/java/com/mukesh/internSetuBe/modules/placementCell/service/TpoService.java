@@ -7,9 +7,11 @@ import com.mukesh.internSetuBe.modules.identity.repo.UserRepo;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoDashboardResponse;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
+import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.placementCell.entity.PlacementCell;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
@@ -44,6 +46,34 @@ public class TpoService {
     private final PlacementCellMapper placementCellMapper;
     private final CompanyCollegeVerificationMapper companyCollegeVerificationMapper;
     private final InternshipMapper internshipMapper;
+
+    public TpoDashboardResponse getDashboardSummary() {
+        Long userId = userService.getCurrentUserId();
+
+        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByTpoUserId(userId);
+        List<CompanyCollegeVerification> companyRequests = companyCollegeVerificationRepo.findByPlacementCellUserId(userId);
+
+        long internshipsLive = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.LIVE).count();
+        long internshipsPending = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.PENDING).count();
+        long internshipsClosed = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.CLOSED).count();
+
+        long companyRequestsPending = companyRequests.stream().filter(c -> c.getStatus() == CompanyCollegeVerificationStatus.PENDING).count();
+        long companyRequestsApproved = companyRequests.stream().filter(c -> c.getStatus() == CompanyCollegeVerificationStatus.APPROVED).count();
+        long companyRequestsRejected = companyRequests.stream().filter(c -> c.getStatus() == CompanyCollegeVerificationStatus.REJECTED).count();
+        long companyRequestsBlacklisted = companyRequests.stream().filter(c -> c.getStatus() == CompanyCollegeVerificationStatus.BLACKLISTED).count();
+
+        return new TpoDashboardResponse(
+                internshipPostings.size(),
+                internshipsLive,
+                internshipsPending,
+                internshipsClosed,
+                companyRequests.size(),
+                companyRequestsPending,
+                companyRequestsApproved,
+                companyRequestsRejected,
+                companyRequestsBlacklisted
+        );
+    }
 
 
     public void updateIdentity(TpoIdentityPutRequest tpoIdentityPutRequest) {

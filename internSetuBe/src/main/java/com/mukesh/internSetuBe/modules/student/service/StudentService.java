@@ -3,12 +3,16 @@ package com.mukesh.internSetuBe.modules.student.service;
 
 import com.mukesh.internSetuBe.modules.application.dto.response.StudentApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
+import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
 import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.internship.dto.response.StudentInternshipWithStatus;
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
+import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
+import com.mukesh.internSetuBe.modules.interview.enums.ScheduleStatus;
+import com.mukesh.internSetuBe.modules.interview.repo.InterviewScheduleRepo;
 import com.mukesh.internSetuBe.modules.student.dto.request.CertificatePostRequest;
 import com.mukesh.internSetuBe.modules.application.dto.request.InternshipApplyPostRequest;
 import com.mukesh.internSetuBe.modules.student.dto.request.ProjectPostRequest;
@@ -44,10 +48,35 @@ public class StudentService {
     private final CertificateRepo certificateRepo;
     private final InternshipPostingRepo internshipPostingRepo;
     private final InternshipApplicationRepo internshipApplicationRepo;
+    private final InterviewScheduleRepo interviewScheduleRepo;
 
     // mappers
     private final StudentMapper studentMapper;
     private final InternshipMapper internshipMapper;
+
+    public StudentDashboardResponse getDashboardSummary() {
+        Long userId = userService.getCurrentUserId();
+
+        List<StudentInternshipWithStatus> availableInternships = internshipPostingRepo.findByStudentUserIdAndStatus(userId, InternshipStatus.LIVE);
+        List<InternshipApplication> applications = internshipApplicationRepo.findByStudentUserId(userId);
+        List<InterviewSchedule> interviews = interviewScheduleRepo.findByStudentUserId(userId);
+
+        long shortlistedApplications = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.SHORTLISTED).count();
+        long interviewingApplications = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.INTERVIEWING).count();
+        long selectedApplications = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.SELECTED).count();
+        long rejectedApplications = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.REJECTED).count();
+        long upcomingInterviews = interviews.stream().filter(i -> i.getScheduleStatus() == ScheduleStatus.SCHEDULED).count();
+
+        return new StudentDashboardResponse(
+                availableInternships.size(),
+                applications.size(),
+                shortlistedApplications,
+                interviewingApplications,
+                selectedApplications,
+                rejectedApplications,
+                upcomingInterviews
+        );
+    }
 
     public void updateProfileIdentity(StudentIdentityUpdateRequest studentIdentityUpdateRequest){
 

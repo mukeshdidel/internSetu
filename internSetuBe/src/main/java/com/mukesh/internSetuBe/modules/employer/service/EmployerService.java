@@ -4,9 +4,13 @@ package com.mukesh.internSetuBe.modules.employer.service;
 import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
+import com.mukesh.internSetuBe.modules.interview.entity.InterviewSchedule;
+import com.mukesh.internSetuBe.modules.interview.enums.ScheduleStatus;
+import com.mukesh.internSetuBe.modules.interview.repo.InterviewScheduleRepo;
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerDashboardResponse;
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
 import com.mukesh.internSetuBe.modules.employer.enums.CompanyCollegeVerificationStatus;
 import com.mukesh.internSetuBe.modules.employer.mapper.CompanyCollegeVerificationMapper;
@@ -19,6 +23,7 @@ import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerificatio
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
 import com.mukesh.internSetuBe.modules.placementCell.entity.College;
 import com.mukesh.internSetuBe.modules.placementCell.repo.CollegeRepo;
+import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
 import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
@@ -43,6 +48,7 @@ public class EmployerService {
     private final CompanyCollegeVerificationRepo companyCollegeVerificationRepo;
     private final SkillRepo skillRepo;
     private final InternshipApplicationRepo internshipApplicationRepo;
+    private final InterviewScheduleRepo interviewScheduleRepo;
     private final EmailService emailService;
 
 
@@ -55,6 +61,43 @@ public class EmployerService {
         Long userId =  userService.getCurrentUserId();
         List<CompanyCollegeVerification> companyCollegeVerifications = companyCollegeVerificationRepo.findByEmployerUserId(userId);
         return companyCollegeVerificationMapper.toEmployerCollegeGetResponseList(companyCollegeVerifications);
+    }
+
+    public EmployerDashboardResponse getDashboardSummary() {
+        Long userId = userService.getCurrentUserId();
+
+        List<InternshipPosting> internshipPostings = internshipPostingRepo.findByEmployerUserId(userId);
+        List<InternshipApplication> applications = internshipApplicationRepo.findByEmployerUserIdAndIsApproved(userId, true);
+        List<InterviewSchedule> interviews = interviewScheduleRepo.findByEmployerUserId(userId);
+
+        long internshipsLive = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.LIVE).count();
+        long internshipsPending = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.PENDING).count();
+        long internshipsClosed = internshipPostings.stream().filter(i -> i.getStatus() == InternshipStatus.CLOSED).count();
+
+        long applicationsShortlisted = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.SHORTLISTED).count();
+        long applicationsInterviewing = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.INTERVIEWING).count();
+        long applicationsSelected = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.SELECTED).count();
+        long applicationsRejected = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.REJECTED).count();
+
+        long interviewsScheduled = interviews.stream().filter(i -> i.getScheduleStatus() == ScheduleStatus.SCHEDULED).count();
+        long interviewsCompleted = interviews.stream().filter(i -> i.getScheduleStatus() == ScheduleStatus.COMPLETED).count();
+        long interviewsCancelled = interviews.stream().filter(i -> i.getScheduleStatus() == ScheduleStatus.CANCELLED).count();
+
+        return new EmployerDashboardResponse(
+                internshipPostings.size(),
+                internshipsLive,
+                internshipsPending,
+                internshipsClosed,
+                applications.size(),
+                applicationsShortlisted,
+                applicationsInterviewing,
+                applicationsSelected,
+                applicationsRejected,
+                interviews.size(),
+                interviewsScheduled,
+                interviewsCompleted,
+                interviewsCancelled
+        );
     }
 
     public EmployerInternshipGetResponse postInternship(EmployerInternshipPostRequest employerInternshipPostRequest) {

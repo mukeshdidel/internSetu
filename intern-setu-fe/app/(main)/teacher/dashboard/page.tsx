@@ -1,8 +1,7 @@
+import TeacherDashboard from "./TeacherDashboard";
 
 const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+  return <TeacherDashboard />;
+};
 
-export default page
+export default page;

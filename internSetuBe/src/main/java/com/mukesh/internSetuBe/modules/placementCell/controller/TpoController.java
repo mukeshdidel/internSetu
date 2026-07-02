@@ -4,6 +4,7 @@ package com.mukesh.internSetuBe.modules.placementCell.controller;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.CollegeCompanyVerifyPostRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.request.TpoIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoCompanyCollegeVerificationResponse;
+import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoDashboardResponse;
 import com.mukesh.internSetuBe.modules.placementCell.dto.response.TpoInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.placementCell.service.TpoService;
@@ -21,6 +22,11 @@ import java.util.List;
 public class TpoController {
 
     private final TpoService tpoService;
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<TpoDashboardResponse> getDashboard() {
+        return ResponseEntity.status(HttpStatus.OK).body(tpoService.getDashboardSummary());
+    }
 
     @PutMapping("/profile/identity")
     public String updateIdentity(@Valid @RequestBody TpoIdentityPutRequest tpoIdentityPutRequest) {

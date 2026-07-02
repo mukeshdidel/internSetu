@@ -1,9 +1,7 @@
-import React from 'react'
+import TpoDashboard from "./TpoDashboard";
 
 const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+  return <TpoDashboard />;
+};
 
-export default page
+export default page;

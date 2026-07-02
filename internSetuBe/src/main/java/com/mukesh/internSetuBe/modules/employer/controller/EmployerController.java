@@ -7,6 +7,7 @@ import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerApplicationS
 import com.mukesh.internSetuBe.modules.internship.dto.request.EmployerInternshipPostRequest;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerApplicationGetResponse;
 import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerCollegeGetResponse;
+import com.mukesh.internSetuBe.modules.employer.dto.response.EmployerDashboardResponse;
 import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.service.EmployerService;
 import com.mukesh.internSetuBe.modules.interview.dto.response.EmployerInterviewScheduleResponse;
@@ -31,6 +32,11 @@ public class EmployerController {
     @GetMapping("/college")
     public ResponseEntity<List<EmployerCollegeGetResponse>> getColleges() {
         return ResponseEntity.status(HttpStatus.OK).body(employerService.getColleges());
+    }
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<EmployerDashboardResponse> getDashboard() {
+        return ResponseEntity.status(HttpStatus.OK).body(employerService.getDashboardSummary());
     }
 
     @PostMapping("/internship")

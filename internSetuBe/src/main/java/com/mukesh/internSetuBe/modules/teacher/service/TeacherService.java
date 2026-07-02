@@ -2,6 +2,7 @@ package com.mukesh.internSetuBe.modules.teacher.service;
 
 
 import com.mukesh.internSetuBe.modules.internship.entity.InternshipPosting;
+import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.internship.enums.InternshipStatus;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.internship.mapper.InternshipPostingRepo;
@@ -9,6 +10,7 @@ import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
 import com.mukesh.internSetuBe.modules.teacher.dto.request.TeacherIdentityPutRequest;
 import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherApplicationGetResponse;
+import com.mukesh.internSetuBe.modules.teacher.dto.response.TeacherDashboardResponse;
 import com.mukesh.internSetuBe.modules.internship.dto.response.TeacherInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.teacher.entity.Teacher;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
@@ -33,6 +35,27 @@ public class TeacherService {
 
     private final TeacherMapper teacherMapper;
     private final InternshipMapper internshipMapper;
+
+        public TeacherDashboardResponse getDashboardSummary() {
+        Long userId = userService.getCurrentUserId();
+
+        List<InternshipPosting> internships = internshipPostingRepo.findByTeacherIdAndStatus(userId, InternshipStatus.LIVE);
+        List<InternshipApplication> applications = internshipApplicationRepo.findByTeacherUserId(userId);
+
+        long approved = applications.stream().filter(a -> Boolean.TRUE.equals(a.getIsApproved())).count();
+        long pendingReview = applications.stream()
+            .filter(a -> !Boolean.TRUE.equals(a.getIsApproved()) && a.getStatus() == ApplicationStatus.APPLIED)
+            .count();
+        long rejected = applications.stream().filter(a -> a.getStatus() == ApplicationStatus.REJECTED).count();
+
+        return new TeacherDashboardResponse(
+            internships.size(),
+            applications.size(),
+            approved,
+            pendingReview,
+            rejected
+        );
+        }
 
 
     public void updateIdentity(TeacherIdentityPutRequest teacherIdentityPutRequest) {

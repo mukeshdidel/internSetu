@@ -1,8 +1,7 @@
+import EmployerDashboard from "./EmployerDashboard";
 
 const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+  return <EmployerDashboard title="Recruiter Dashboard" />;
+};
 
-export default page
+export default page;
