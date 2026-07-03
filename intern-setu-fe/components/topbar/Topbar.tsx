@@ -21,6 +21,7 @@ const Topbar = () => {
 
   const [notifyDropDownOpen, setNotifyDropDownOpen] =  useState(false);
   const notifyDropDownRef = useRef<HTMLDivElement>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const dispatch = useAppDispatch();
 
@@ -79,6 +80,17 @@ const Topbar = () => {
     fetchProfile();
   }, [dispatch])
 
+  useEffect(() => {
+    const loadUnreadCount = async () => {
+      const res = await callBackend("/notifications/unread-count")
+      if (res.success && typeof res.data === "number") {
+        setUnreadCount(res.data)
+      }
+    }
+
+    void loadUnreadCount()
+  }, [])
+
 
   return (
     <div className="flex justify-between items-center px-2 lg:px-4 py-2  bg-white dark:bg-black  backdrop-blur-md relative">
@@ -94,9 +106,16 @@ const Topbar = () => {
       <div className="flex items-center gap-4">
         <div className="relative">
           <Button variant="ghost" onClick={()=> setNotifyDropDownOpen(!notifyDropDownOpen)}>
-           <Bell />
+           <div className="relative">
+             <Bell />
+             {unreadCount > 0 && (
+               <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-blue-600 text-white text-[10px] leading-4 text-center">
+                 {unreadCount > 99 ? "99+" : unreadCount}
+               </span>
+             )}
+           </div>
           </Button>
-          <NotificationDropDown NotificationDropDownOpen={notifyDropDownOpen} NotificationDropDownRef={notifyDropDownRef} /> 
+          <NotificationDropDown NotificationDropDownOpen={notifyDropDownOpen} NotificationDropDownRef={notifyDropDownRef} onUnreadCountChange={setUnreadCount} /> 
         </div>
         <div className="relative">
           <div 

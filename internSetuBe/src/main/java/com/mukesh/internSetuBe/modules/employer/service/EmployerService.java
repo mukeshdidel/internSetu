@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.modules.employer.service;
 
 
+import com.mukesh.internSetuBe.enums.NotificationType;
 import com.mukesh.internSetuBe.modules.application.entity.InternshipApplication;
 import com.mukesh.internSetuBe.modules.application.enums.ApplicationStatus;
 import com.mukesh.internSetuBe.modules.application.repo.InternshipApplicationRepo;
@@ -18,6 +19,7 @@ import com.mukesh.internSetuBe.modules.internship.mapper.InternshipMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyCollegeVerificationRepo;
 import com.mukesh.internSetuBe.modules.employer.mapper.EmployerMapper;
 import com.mukesh.internSetuBe.modules.employer.repo.CompanyRepo;
+import com.mukesh.internSetuBe.modules.employer.repo.EmployerRepo;
 import com.mukesh.internSetuBe.modules.internship.dto.response.EmployerInternshipGetResponse;
 import com.mukesh.internSetuBe.modules.employer.entity.CompanyCollegeVerification;
 import com.mukesh.internSetuBe.modules.identity.service.UserService;
@@ -29,6 +31,7 @@ import com.mukesh.internSetuBe.modules.student.entity.Skill;
 import com.mukesh.internSetuBe.modules.student.repo.SkillRepo;
 import com.mukesh.internSetuBe.modules.identity.service.EmailService;
 import com.mukesh.internSetuBe.modules.employer.dto.request.EmployerApplicationSendEmailRequest;
+import com.mukesh.internSetuBe.modules.notification.service.NotificationService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -49,7 +52,9 @@ public class EmployerService {
     private final SkillRepo skillRepo;
     private final InternshipApplicationRepo internshipApplicationRepo;
     private final InterviewScheduleRepo interviewScheduleRepo;
+    private final EmployerRepo employerRepo;
     private final EmailService emailService;
+    private final NotificationService notificationService;
 
 
     private final EmployerMapper employerMapper;
@@ -142,6 +147,14 @@ public class EmployerService {
         InternshipApplication application = internshipApplicationRepo.findByIdAndEmployerUserId(applicationId, userId)
                 .orElseThrow(() -> new EntityNotFoundException("Application not found"));
         application.setStatus(status);
+
+        notificationService.createNotification(
+            application.getStudent().getUser(),
+            "Application status updated",
+            "Your application for " + application.getInternshipPosting().getTitle() + " is now " + status.name().toLowerCase().replace('_', ' '),
+            NotificationType.APPLICATION_STATUS,
+            "/student/applications"
+        );
         return;
     }
 

@@ -1,6 +1,7 @@
 package com.mukesh.internSetuBe.models;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mukesh.internSetuBe.enums.NotificationType;
 import com.mukesh.internSetuBe.modules.identity.entity.User;
 import jakarta.persistence.*;
@@ -24,19 +25,29 @@ public class Notification {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private User user;
 
     private String title;
 
-    private String  message;
+    @Column(columnDefinition = "TEXT")
+    private String message;
 
+    @Enumerated(EnumType.STRING)
     private NotificationType type;
 
     private Boolean isRead;
 
-    private String actionURl;
+    private String actionUrl;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @PrePersist
+    public void prePersist() {
+        if (isRead == null) {
+            isRead = false;
+        }
+    }
 
 }
